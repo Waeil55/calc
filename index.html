@@ -1,0 +1,1845 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IREAD-3 Practice – Indiana Grade 3 Reading</title>
+  <style>
+    :root {
+      --navy: #163269;
+      --navy-light: #234994;
+      --gold: #F5B800;
+      --gold-soft: #FFF7D6;
+      --bg: #F3F7FD;
+      --card: #FFFFFF;
+      --ink: #17233C;
+      --muted: #526280;
+      --line: #D4E0F2;
+      --ok: #157347;
+      --ok-bg: #E6F6EE;
+      --no: #C92A2A;
+      --no-bg: #FDECEC;
+      --sky: #E8F1FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 18px;
+      border-bottom: 6px solid var(--gold);
+      box-shadow: 0 3px 10px rgba(22, 50, 105, 0.14);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: #DCE8FF;
+      font-size: 0.96rem;
+    }
+
+    /* Quiz Header */
+    header.quiz-bar {
+      padding: 12px 16px;
+    }
+
+    .quiz-bar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .exit-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .exit-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: rgba(11, 24, 64, 0.55);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 99px;
+      transition: width 0.28s ease;
+    }
+
+    .step-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+    }
+
+    main.wide {
+      max-width: 960px;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(23, 35, 60, 0.04);
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .welcome-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    input[type="text"] {
+      font: inherit;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--line);
+      background: #FAFBFD;
+      color: var(--ink);
+      width: 100%;
+      max-width: 300px;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #FFFFFF;
+    }
+
+    .star-badge {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .star-badge strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--navy);
+    }
+
+    .star-badge span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meter-wrap {
+      margin-top: 14px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .meter {
+      height: 14px;
+      background: #E4ECF8;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .meter > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #27AE60 0%, #2ECC71 100%);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* Quick Start Action Buttons */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(22, 50, 105, 0.18);
+    }
+
+    .action-btn.secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--navy);
+    }
+
+    .action-btn.review {
+      background: #FFF9E6;
+      color: var(--ink);
+      border: 2px solid #E5A500;
+      grid-column: 1 / -1;
+    }
+
+    .action-icon {
+      font-size: 1.8rem;
+      flex: none;
+    }
+
+    .action-btn strong {
+      display: block;
+      font-size: 1.08rem;
+    }
+
+    .action-btn small {
+      display: block;
+      font-size: 0.88rem;
+      opacity: 0.88;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* Organized Skill Sections */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 10px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+
+    .std-pill {
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 2px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .skill-tile:hover {
+      border-color: var(--navy);
+      background: #F8FBFF;
+    }
+
+    .skill-emoji {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--sky);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex: none;
+    }
+
+    .skill-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .skill-info strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .skill-info small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .mini-meter {
+      width: 64px;
+      height: 9px;
+      background: #E4ECF8;
+      border-radius: 99px;
+      overflow: hidden;
+      flex: none;
+    }
+
+    .mini-meter > i {
+      display: block;
+      height: 100%;
+      background: #27AE60;
+      border-radius: 99px;
+    }
+
+    /* Quiz Workspace */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .quiz-layout.split {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .quiz-layout.split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .passage-box {
+      background: #FFFFFF;
+      border: 2px solid var(--line);
+      border-top: 6px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 1.04rem;
+      line-height: 1.68;
+    }
+
+    .passage-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7A5800;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .passage-title {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .passage-box p {
+      margin: 0 0 12px;
+    }
+
+    .passage-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-box {
+      background: #FFFFFF;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .skill-chip {
+      background: var(--sky);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .audio-btn {
+      background: #F4F8FF;
+      border: 2px solid #BBD2F7;
+      color: var(--navy);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .audio-btn:hover {
+      background: #E4EEFF;
+    }
+
+    .q-title {
+      margin: 6px 0 14px;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 58px;
+      text-align: left;
+      background: #FFFFFF;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #F5F9FF;
+    }
+
+    .opt-btn b {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+
+    .opt-btn.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      font-weight: 700;
+    }
+
+    .opt-btn.ok b {
+      background: var(--ok);
+    }
+
+    .opt-btn.no {
+      background: var(--no-bg);
+      border-color: var(--no);
+    }
+
+    .opt-btn.no b {
+      background: var(--no);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 6px 0 12px;
+      font-size: 0.98rem;
+    }
+
+    .feedback-box.ok {
+      background: var(--ok-bg);
+      color: #0F5132;
+      border: 2px solid #A3CFBB;
+    }
+
+    .feedback-box.no {
+      background: var(--no-bg);
+      color: #842029;
+      border: 2px solid #F1AEB5;
+    }
+
+    .next-btn {
+      display: block;
+      width: 100%;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .next-btn:hover {
+      background: var(--navy-light);
+    }
+
+    /* Results Screen */
+    .result-hero {
+      text-align: center;
+      padding: 22px 16px;
+    }
+
+    .big-score {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .lvl-pass {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 2px solid #A3CFBB;
+    }
+
+    .lvl-practice {
+      background: var(--gold-soft);
+      color: #7A5800;
+      border: 2px solid var(--gold);
+    }
+
+    .miss-row {
+      border-top: 1px solid var(--line);
+      padding: 10px 0;
+      font-size: 0.96rem;
+    }
+
+    .fine-print {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 22px;
+      line-height: 1.5;
+    }
+
+    .reset-link {
+      background: #FFFFFF;
+      border: 2px solid var(--line);
+      color: var(--muted);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .reset-link:hover {
+      border-color: var(--no);
+      color: var(--no);
+    }
+
+    /* Custom Confirm Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 35, 60, 0.45);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 2px solid var(--line);
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--line);
+      background: #FFFFFF;
+    }
+
+    .modal-actions button.danger {
+      background: var(--no);
+      border-color: var(--no);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    (() => {
+      const $ = (sel) => document.querySelector(sel);
+      const esc = (str) =>
+        String(str).replace(/[&<>"]/g, (ch) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;"
+        }[ch]));
+
+      // Deterministic PRNG for clean item generation + Math.random for live sessions
+      let seed = 2026;
+      const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const shuffleWith = (arr, rng) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+      const detShuffle = (arr) => shuffleWith(arr, rnd);
+      const liveShuffle = (arr) => shuffleWith(arr, Math.random);
+      const pickDistractors = (pool, count, excludeArr) => {
+        const ex = new Set(Array.isArray(excludeArr) ? excludeArr : [excludeArr]);
+        return detShuffle([...new Set(pool)].filter((v) => !ex.has(v))).slice(0, count);
+      };
+
+      const Q = [];
+      const PASSAGES = {};
+
+      // Every item gets 4 choices (A, B, C, D) matching real Indiana IREAD-3 format
+      function add(cat, q, correct, wrongs, passageId = null, tip = "") {
+        const cleanWrongs = [...new Set(wrongs)].filter((w) => w && w !== correct).slice(0, 3);
+        const options = detShuffle([correct, ...cleanWrongs]);
+        Q.push({
+          id: Q.length,
+          c: cat,
+          q,
+          o: options,
+          a: options.indexOf(correct),
+          p: passageId,
+          tip
+        });
+      }
+
+      const AREAS = {
+        F: { title: "1. Reading Foundations & Phonics", std: "Indiana 1.RF.3 & 2.RF.2" },
+        V: { title: "2. Vocabulary & Word Meaning", std: "Indiana 3.RC.11 & 3.RC.12" },
+        R: { title: "3. Reading Comprehension", std: "Indiana 3.RC.1 – 3.RC.8" }
+      };
+
+      const CATS = {
+        sounds: ["Vowel & Letter Sounds", "🔤", "F"],
+        syl: ["Counting Syllables", "👏", "F"],
+        aff: ["Prefixes & Suffixes", "🧩", "F"],
+        comp: ["Compound Words", "🔗", "F"],
+        plur: ["Singular & Plural Nouns", "📚", "F"],
+        spell: ["Spelling Patterns", "✏️", "F"],
+        cont: ["Contractions", "✂️", "F"],
+        homo: ["Homophones", "👂", "F"],
+        syn: ["Synonyms (Same Meaning)", "🟰", "V"],
+        ant: ["Antonyms (Opposites)", "↔️", "V"],
+        mm: ["Multiple-Meaning Words", "🔀", "V"],
+        ctx: ["Context Clues", "🔎", "V"],
+        story: ["Stories & Fables (Literature)", "📖", "R"],
+        info: ["Nonfiction Passages", "🔬", "R"]
+      };
+
+      /* =====================================================================
+         1. READING FOUNDATIONS & PHONICS (1.RF.3, 2.RF.2)
+         ===================================================================== */
+      const SOUND_GROUPS = [
+        ["long a sound (as in cake)", ["cake", "rain", "play", "eight", "cape", "day", "sleigh", "brave"]],
+        ["long e sound (as in feet)", ["feet", "beach", "key", "tree", "eat", "green", "team", "shield"]],
+        ["long i sound (as in kite)", ["kite", "night", "fly", "pie", "bike", "light", "time", "sky"]],
+        ["long o sound (as in boat)", ["boat", "snow", "home", "toe", "road", "coat", "grow", "float"]],
+        ["long u sound (as in cube)", ["cube", "mule", "mute", "unit", "huge", "music", "human", "flute"]],
+        ["short a sound (as in cat)", ["cat", "hat", "bag", "map", "crab", "lamp", "hand", "black"]],
+        ["short e sound (as in bed)", ["bed", "pen", "red", "nest", "leg", "desk", "help", "bread"]],
+        ["short i sound (as in pin)", ["pin", "sit", "lips", "ship", "milk", "dish", "fish", "gym"]],
+        ["short o sound (as in hop)", ["hop", "box", "clock", "frog", "top", "sock", "stop", "pond"]],
+        ["short u sound (as in bus)", ["bus", "cup", "sun", "duck", "jump", "drum", "mud", "thumb"]],
+        ["ar sound (as in jar)", ["car", "farm", "star", "park", "shark", "barn", "yard", "march"]],
+        ["or sound (as in for)", ["fork", "corn", "horse", "storm", "sport", "north", "porch", "thorn"]],
+        ["oo sound (as in tooth)", ["moon", "spoon", "blue", "food", "glue", "school", "fruit", "broom"]],
+        ["ou sound (as in out)", ["cow", "house", "cloud", "brown", "town", "mouse", "owl", "flower"]],
+        ["aw sound (as in lawn)", ["saw", "paw", "ball", "talk", "draw", "yawn", "haul", "straw"]],
+        ["oi sound (as in boil)", ["coin", "boy", "soil", "toy", "oil", "joy", "point", "noise"]],
+        ["er sound (as in fur)", ["her", "bird", "turn", "girl", "fern", "burn", "nurse", "shirt"]]
+      ];
+
+      SOUND_GROUPS.forEach(([label, words]) => {
+        words.forEach((word) => {
+          const otherWords = SOUND_GROUPS
+            .filter(([otherLabel]) => otherLabel !== label)
+            .map(([, list]) => list[Math.floor(rnd() * list.length)]);
+          add(
+            "sounds",
+            `Which word has the ${label}?`,
+            word,
+            detShuffle(otherWords).slice(0, 3),
+            null,
+            `Listen closely to the vowel sound inside "${word}".`
+          );
+        });
+      });
+
+      // Syllables (40 items)
+      const SYLLABLES = [
+        ["dog", "1"], ["cat", "1"], ["frog", "1"], ["splash", "1"],
+        ["table", "2"], ["pencil", "2"], ["rabbit", "2"], ["sunshine", "2"],
+        ["garden", "2"], ["notebook", "2"], ["giraffe", "2"], ["spider", "2"],
+        ["mountain", "2"], ["popcorn", "2"], ["reread", "2"], ["basket", "2"],
+        ["butterfly", "3"], ["elephant", "3"], ["banana", "3"], ["computer", "3"],
+        ["umbrella", "3"], ["basketball", "3"], ["tomorrow", "3"], ["family", "3"],
+        ["important", "3"], ["beautiful", "3"], ["calendar", "3"], ["adventure", "3"],
+        ["dinosaur", "3"], ["hamburger", "3"], ["bicycle", "3"], ["telephone", "3"],
+        ["yesterday", "3"], ["kangaroo", "3"], ["strawberry", "3"], ["unhappy", "3"],
+        ["caterpillar", "4"], ["watermelon", "4"], ["helicopter", "4"], ["Indiana", "4"]
+      ];
+      SYLLABLES.forEach(([word, count]) => {
+        add(
+          "syl",
+          `Clap the word parts. How many syllables are in “${word}”?`,
+          count,
+          pickDistractors(["1", "2", "3", "4", "5"], 3, count),
+          null,
+          `Each syllable has one vowel sound when you say "${word}".`
+        );
+      });
+
+      // Prefixes & Suffixes (100+ items)
+      const AFFIXES = [
+        ["un-", "not", ["happy", "fair", "safe", "kind", "true", "clear"]],
+        ["re-", "again", ["do", "write", "play", "read", "build", "fill"]],
+        ["pre-", "before", ["view", "heat", "pay", "test", "school"]],
+        ["dis-", "the opposite of", ["like", "agree", "honest", "appear", "trust"]],
+        ["mis-", "wrongly", ["spell", "read", "place", "lead", "use"]],
+        ["-ful", "full of", ["care", "help", "joy", "pain", "thank", "color"]],
+        ["-less", "without", ["care", "help", "hope", "home", "fear", "pain"]],
+        ["-ly", "in a way that is", ["quick", "slow", "loud", "soft", "kind", "glad"]],
+        ["-er", "a person who", ["teach", "farm", "sing", "paint", "build"]],
+        ["-able", "able to be", ["wash", "break", "read", "enjoy"]],
+        ["-ness", "the state of being", ["kind", "sad", "dark", "good", "soft"]]
+      ];
+      const ALL_BASES = AFFIXES.flatMap((a) => a[2]);
+      const ALL_MEANINGS = AFFIXES.map((a) => a[1]);
+
+      AFFIXES.forEach(([affix, meaning, bases]) => {
+        bases.forEach((base) => {
+          const fullWord = affix.endsWith("-") ? affix.slice(0, -1) + base : base + affix.slice(1);
+          const cleanAffix = affix.replace(/-/g, "");
+          add(
+            "aff",
+            `What is the base (root) word in “${fullWord}”?`,
+            base,
+            [cleanAffix, ...pickDistractors(ALL_BASES, 2, [base, cleanAffix])],
+            null,
+            `Remove "${affix}" from "${fullWord}" to find the base word "${base}".`
+          );
+          add(
+            "aff",
+            `What does the word part “${affix}” mean in “${fullWord}”?`,
+            meaning,
+            pickDistractors(ALL_MEANINGS, 3, meaning),
+            null,
+            `The affix "${affix}" means "${meaning}".`
+          );
+        });
+      });
+
+      // Compound Words (30 items)
+      const COMPOUNDS = [
+        ["sun", "flower"], ["rain", "bow"], ["base", "ball"], ["tooth", "brush"],
+        ["butter", "fly"], ["snow", "man"], ["note", "book"], ["play", "ground"],
+        ["star", "fish"], ["bed", "room"], ["sail", "boat"], ["pop", "corn"],
+        ["cup", "cake"], ["fire", "fly"], ["door", "bell"], ["back", "pack"],
+        ["air", "plane"], ["gold", "fish"], ["news", "paper"], ["hair", "cut"],
+        ["bath", "tub"], ["foot", "print"], ["sea", "shell"], ["water", "melon"],
+        ["cow", "boy"], ["lady", "bug"], ["moon", "light"], ["side", "walk"],
+        ["week", "end"], ["sand", "box"]
+      ];
+      COMPOUNDS.forEach(([p1, p2]) => {
+        const w1 = pickDistractors(COMPOUNDS.map((x) => x[1]), 2, p2);
+        const w0 = pickDistractors(COMPOUNDS.map((x) => x[0]), 1, p1);
+        add(
+          "comp",
+          `Which two smaller words make the compound word “${p1 + p2}”?`,
+          `${p1} + ${p2}`,
+          [`${p1} + ${w1[0]}`, `${w0[0]} + ${p2}`, `${p1} + ${w1[1]}`],
+          null,
+          `A compound word joins two whole words: "${p1}" and "${p2}".`
+        );
+      });
+
+      // Plurals (25 items)
+      const PLURALS = [
+        ["baby", "babies", ["babys", "babyes", "babves"]],
+        ["box", "boxes", ["boxs", "boxies", "boxves"]],
+        ["dish", "dishes", ["dishs", "dishies", "dishves"]],
+        ["city", "cities", ["citys", "cityes", "citves"]],
+        ["leaf", "leaves", ["leafs", "leafes", "leafies"]],
+        ["wolf", "wolves", ["wolfs", "wolfes", "wolfies"]],
+        ["child", "children", ["childs", "childes", "childrens"]],
+        ["mouse", "mice", ["mouses", "mices", "mousies"]],
+        ["foot", "feet", ["foots", "feets", "footes"]],
+        ["tooth", "teeth", ["tooths", "teeths", "toothes"]],
+        ["man", "men", ["mans", "mens", "manes"]],
+        ["woman", "women", ["womans", "womens", "womanes"]],
+        ["goose", "geese", ["gooses", "geeses", "goosies"]],
+        ["fox", "foxes", ["foxs", "foxies", "foxves"]],
+        ["bus", "buses", ["buss", "busies", "busves"]],
+        ["party", "parties", ["partys", "partyes", "partves"]],
+        ["knife", "knives", ["knifes", "knifies", "knifees"]],
+        ["lady", "ladies", ["ladys", "ladyes", "ladves"]],
+        ["peach", "peaches", ["peachs", "peachies", "peachves"]],
+        ["story", "stories", ["storys", "storyes", "storves"]],
+        ["puppy", "puppies", ["puppys", "puppyes", "puppves"]],
+        ["glass", "glasses", ["glasss", "glassies", "glassves"]],
+        ["watch", "watches", ["watchs", "watchies", "watchves"]],
+        ["shelf", "shelves", ["shelfs", "shelfes", "shelfies"]],
+        ["penny", "pennies", ["pennys", "pennyes", "pennves"]]
+      ];
+      PLURALS.forEach(([sing, plur, bad]) => {
+        add(
+          "plur",
+          `What is the correct plural form of “${sing}”?`,
+          plur,
+          bad,
+          null,
+          `More than one "${sing}" is spelled "${plur}".`
+        );
+      });
+
+      // Spelling Patterns (30 items)
+      const SPELLING = [
+        ["because", ["becuase", "becaus", "becouse"]],
+        ["friend", ["freind", "frend", "friand"]],
+        ["people", ["peple", "peeple", "peopel"]],
+        ["where", ["wher", "wair", "whear"]],
+        ["school", ["scool", "skool", "schol"]],
+        ["eight", ["eigt", "eigth", "aight"]],
+        ["together", ["togethar", "togeather", "togather"]],
+        ["again", ["agen", "agian", "agane"]],
+        ["little", ["littel", "litle", "litel"]],
+        ["picture", ["pictur", "picktur", "pichure"]],
+        ["beautiful", ["beutiful", "beautifull", "butiful"]],
+        ["favorite", ["favrite", "faverit", "favoret"]],
+        ["sentence", ["sentance", "sentense", "sintence"]],
+        ["question", ["questin", "qestion", "queschun"]],
+        ["animal", ["animel", "anamal", "animle"]],
+        ["early", ["erly", "earley", "urly"]],
+        ["knife", ["nife", "knif", "knighf"]],
+        ["island", ["iland", "ilend", "islind"]],
+        ["neighbor", ["nieghbor", "naybor", "neighber"]],
+        ["through", ["throuh", "thruogh", "threwgh"]],
+        ["thought", ["thougt", "thawt", "thaught"]],
+        ["enough", ["enuff", "enugh", "enouf"]],
+        ["build", ["bild", "biuld", "byld"]],
+        ["clothes", ["clothez", "cloathes", "cloths"]],
+        ["mountain", ["mountin", "mowntain", "mountan"]],
+        ["surprise", ["suprise", "surprize", "serprise"]],
+        ["Wednesday", ["Wensday", "Wendsday", "Wedensday"]],
+        ["library", ["libary", "librery", "liberry"]],
+        ["calendar", ["calender", "calandar", "calinder"]],
+        ["bridge", ["brige", "bridg", "brij"]]
+      ];
+      SPELLING.forEach(([good, bad]) => {
+        add(
+          "spell",
+          "Which word is spelled correctly?",
+          good,
+          bad,
+          null,
+          `The correct Grade 3 spelling is "${good}".`
+        );
+      });
+
+      // Contractions (20 items)
+      const CONTRACTIONS = [
+        ["can’t", "cannot"], ["don’t", "do not"], ["isn’t", "is not"], ["I’m", "I am"],
+        ["it’s", "it is"], ["we’re", "we are"], ["they’ve", "they have"], ["she’ll", "she will"],
+        ["he’s", "he is"], ["won’t", "will not"], ["didn’t", "did not"], ["you’re", "you are"],
+        ["let’s", "let us"], ["wasn’t", "was not"], ["I’ll", "I will"], ["that’s", "that is"],
+        ["couldn’t", "could not"], ["we’ll", "we will"], ["hasn’t", "has not"], ["they’d", "they would"]
+      ];
+      CONTRACTIONS.forEach(([shortForm, expanded]) => {
+        add(
+          "cont",
+          `Which two words make the contraction “${shortForm}”?`,
+          expanded,
+          pickDistractors(CONTRACTIONS.map((x) => x[1]), 3, expanded),
+          null,
+          `The apostrophe replaces missing letters in "${expanded}".`
+        );
+      });
+
+      // Homophones (24 items)
+      const HOMOPHONES = [
+        ["I can ___ a cardinal in the oak tree.", "see", ["sea", "saw", "say"]],
+        ["Dolphins swim in the deep blue ___.", "sea", ["see", "say", "saw"]],
+        ["The students hung ___ backpacks on the hooks.", "their", ["there", "they’re", "them"]],
+        ["Please set the heavy box over ___.", "there", ["their", "they’re", "where"]],
+        ["___ going to visit the Indiana State Museum.", "They’re", ["Their", "There", "Where"]],
+        ["Maya adopted ___ fluffy kittens from the shelter.", "two", ["too", "to", "toe"]],
+        ["This winter coat is ___ small for me now.", "too", ["two", "to", "tow"]],
+        ["We walked ___ the library after lunch.", "to", ["two", "too", "toe"]],
+        ["The bright ___ warmed the playground.", "sun", ["son", "soon", "sum"]],
+        ["The happy puppy wagged its ___.", "tail", ["tale", "tall", "tell"]],
+        ["Grandpa told us an exciting ___ about pioneers.", "tale", ["tail", "tall", "tell"]],
+        ["Remember to ___ a warm jacket in January.", "wear", ["where", "were", "we’re"]],
+        ["___ did you put my library book?", "Where", ["Wear", "Were", "We’re"]],
+        ["Leo ate a juicy green ___ for his snack.", "pear", ["pair", "pare", "peer"]],
+        ["I need a new ___ of sneakers for gym class.", "pair", ["pear", "pare", "peer"]],
+        ["Do you ___ how to solve this math puzzle?", "know", ["no", "now", "new"]],
+        ["Please ___ your full name at the top of the page.", "write", ["right", "ride", "white"]],
+        ["Turn ___ at the stop sign to reach the park.", "right", ["write", "ride", "light"]],
+        ["Our family ___ dinner together at six o’clock.", "ate", ["eight", "eat", "at"]],
+        ["A spider has ___ legs.", "eight", ["ate", "eat", "late"]],
+        ["The pitcher ___ a fastball across home plate.", "threw", ["through", "throw", "thorough"]],
+        ["The train chugged ___ the dark mountain tunnel.", "through", ["threw", "throw", "though"]],
+        ["Can you ___ the school bell ringing?", "hear", ["here", "her", "hair"]],
+        ["Come stand over ___ by the window.", "here", ["hear", "her", "hair"]]
+      ];
+      HOMOPHONES.forEach(([sent, ans, bad]) => {
+        add(
+          "homo",
+          `Choose the word that fits the sentence: “${sent}”`,
+          ans,
+          bad,
+          null,
+          `"${ans}" is the spelling that matches the meaning of this sentence.`
+        );
+      });
+
+      /* =====================================================================
+         2. VOCABULARY & WORD MEANING (3.RC.11, 3.RC.12)
+         ===================================================================== */
+      const SYNONYMS = [
+        ["big", "large"], ["small", "tiny"], ["happy", "glad"], ["sad", "gloomy"],
+        ["fast", "quick"], ["begin", "start"], ["end", "finish"], ["shout", "yell"],
+        ["talk", "speak"], ["tired", "sleepy"], ["smart", "clever"], ["rich", "wealthy"],
+        ["brave", "bold"], ["scared", "afraid"], ["silent", "quiet"], ["error", "mistake"],
+        ["close", "near"], ["choose", "select"], ["simple", "easy"], ["strange", "odd"],
+        ["trip", "journey"], ["damp", "wet"], ["leave", "depart"], ["fix", "repair"],
+        ["grin", "smile"], ["ill", "sick"], ["jump", "leap"], ["throw", "toss"],
+        ["find", "discover"], ["mad", "angry"], ["chilly", "cold"], ["trash", "garbage"]
+      ];
+      const ALL_SYN_WORDS = SYNONYMS.flat();
+      SYNONYMS.forEach(([a, b]) => {
+        add("syn", `Which word means the SAME, or almost the same, as “${a}”?`, b, pickDistractors(ALL_SYN_WORDS, 3, [a, b]), null, `"${a}" and "${b}" are synonyms.`);
+        add("syn", `Which word means the SAME, or almost the same, as “${b}”?`, a, pickDistractors(ALL_SYN_WORDS, 3, [a, b]), null, `"${b}" and "${a}" are synonyms.`);
+      });
+
+      const ANTONYMS = [
+        ["hot", "cold"], ["up", "down"], ["day", "night"], ["open", "shut"],
+        ["full", "empty"], ["fast", "slow"], ["wet", "dry"], ["old", "new"],
+        ["light", "dark"], ["happy", "sad"], ["early", "late"], ["loud", "quiet"],
+        ["strong", "weak"], ["clean", "dirty"], ["inside", "outside"], ["always", "never"],
+        ["buy", "sell"], ["win", "lose"], ["push", "pull"], ["tall", "short"],
+        ["thick", "thin"], ["polite", "rude"], ["generous", "selfish"], ["arrive", "depart"],
+        ["north", "south"], ["true", "false"], ["sharp", "dull"], ["shallow", "deep"]
+      ];
+      const ALL_ANT_WORDS = ANTONYMS.flat();
+      ANTONYMS.forEach(([a, b]) => {
+        add("ant", `Which word means the OPPOSITE of “${a}”?`, b, pickDistractors(ALL_ANT_WORDS, 3, [a, b]), null, `"${b}" is the opposite (antonym) of "${a}".`);
+        add("ant", `Which word means the OPPOSITE of “${b}”?`, a, pickDistractors(ALL_ANT_WORDS, 3, [a, b]), null, `"${a}" is the opposite (antonym) of "${b}".`);
+      });
+
+      // Multiple-Meaning Words (22 items)
+      const MULTI_MEANING = [
+        ["bat", "A brown bat flew out of the cave at dusk.", "a flying mammal", ["a wooden baseball stick", "a loud whistle", "a garden shovel"]],
+        ["bank", "We ate a picnic lunch on the grassy river bank.", "the land beside a river", ["a building that holds money", "a tall mountain", "a wooden bridge"]],
+        ["bark", "Rough bark covers the trunk of the oak tree.", "the outer covering of a tree", ["the loud sound a dog makes", "a green leaf", "a tree root"]],
+        ["ring", "Did you hear the school bell ring at eight o’clock?", "to make a clear chiming sound", ["jewelry worn on a finger", "a square box", "a playground swing"]],
+        ["watch", "We like to watch the cardinals at the bird feeder.", "to look at closely", ["a small clock worn on the wrist", "a pair of glasses", "a window curtain"]],
+        ["spring", "Flowers bloom in the spring after winter ends.", "the season after winter", ["a coiled piece of metal", "a cold snowstorm", "a falling leaf"]],
+        ["light", "This empty cardboard box is very light to carry.", "not heavy", ["a lamp that shines", "a dark shadow", "a thick blanket"]],
+        ["duck", "Remember to duck your head under the low tree branch!", "to bend down quickly", ["a bird that swims in a pond", "a wooden boat", "a tall fence"]],
+        ["rock", "Dad will rock the baby gently in the chair.", "to move back and forth", ["a hard stone on the ground", "a loud song", "a soft pillow"]],
+        ["nail", "Dad used a hammer to tap the nail into the board.", "a thin metal fastener", ["the hard tip of a finger", "a wooden ruler", "a paintbrush"]],
+        ["sink", "Put the dirty breakfast dishes in the kitchen sink.", "a washbasin with a faucet", ["to drop below water", "a kitchen stove", "a wooden table"]],
+        ["wave", "Always wave hello to your neighbors across the street.", "to move a hand back and forth", ["a tall swell of ocean water", "a loud shout", "a bicycle bell"]],
+        ["pitcher", "Pour cold lemonade from the glass pitcher.", "a container with a spout for pouring", ["a baseball player who throws", "a drinking straw", "a dinner plate"]],
+        ["trunk", "The elephant lifted a heavy log with its trunk.", "an elephant’s long nose", ["a large storage chest", "a car tire", "a bushy tail"]],
+        ["pen", "The farmer kept the pigs inside a wooden pen.", "a fenced yard for animals", ["a tool used for writing with ink", "a red barn", "a water bucket"]],
+        ["fan", "Turn on the electric fan to cool down the room.", "a machine that blows air", ["a person who cheers for a team", "a warm heater", "a window screen"]],
+        ["row", "We sat in the front row at the school play.", "a straight line of seats", ["to paddle a boat with oars", "a round table", "a stage curtain"]],
+        ["stamp", "Put a postage stamp on the corner of the envelope.", "a small mailing sticker", ["to stomp a foot loudly", "a paper clip", "a mailbox key"]],
+        ["fly", "A tiny fly landed on the sunny windowsill.", "a small winged insect", ["to soar through the sky", "a spider web", "a green leaf"]],
+        ["foot", "Use a ruler to measure one foot of red ribbon.", "a unit of 12 inches", ["the body part inside a shoe", "a pair of scissors", "a spool of thread"]],
+        ["note", "Write a thank-you note to your aunt for the gift.", "a short written message", ["a musical sound", "a stamped envelope", "a colorful drawing"]],
+        ["bolt", "A bright bolt of lightning flashed across the sky.", "a sudden streak of lightning", ["a sliding lock on a door", "a rumble of thunder", "a heavy raindrop"]]
+      ];
+      MULTI_MEANING.forEach(([word, sent, ans, bad]) => {
+        add(
+          "mm",
+          `Read: “${sent}” What does the word “${word}” mean in this sentence?`,
+          ans,
+          bad,
+          null,
+          `In this sentence, "${word}" means "${ans}".`
+        );
+      });
+
+      // Context Clues (30 items)
+      const CONTEXT_CLUES = [
+        ["The desert is so arid that very few plants can grow without extra water.", "arid", "very dry", ["muddy and wet", "freezing cold", "windy"]],
+        ["The nocturnal owl sleeps during the sunny day and hunts for mice at night.", "nocturnal", "active at night", ["brightly colored", "unable to fly", "very noisy"]],
+        ["Because the glass ornament was fragile, it broke when it fell on the tile floor.", "fragile", "easily broken", ["very heavy", "made of rubber", "shiny and round"]],
+        ["A chameleon can camouflage itself by changing colors to match green leaves.", "camouflage", "hide by blending in", ["climb rapidly", "sleep upside down", "chirp loudly"]],
+        ["The frigid January air froze the puddles on the playground overnight.", "frigid", "freezing cold", ["warm and breezy", "dusty", "humid"]],
+        ["A beaver uses its sharp front teeth to gnaw through thick tree branches.", "gnaw", "chew steadily", ["leap over", "swim under", "paint"]],
+        ["The drowsy toddler rubbed his eyes and yawned before naptime.", "drowsy", "sleepy", ["hungry", "excited", "angry"]],
+        ["When the lights went out, we used a lantern to illuminate the dark hallway.", "illuminate", "light up", ["lock", "sweep", "measure"]],
+        ["Bees pollinate apple blossoms by carrying yellow dust from flower to flower.", "pollinate", "carry pollen to help plants make seeds", ["eat petals", "water roots", "build nests"]],
+        ["Bears hibernate in dens during winter, sleeping deeply until spring arrives.", "hibernate", "spend winter in a deep sleep", ["hunt for fish", "travel south", "gather acorns"]],
+        ["The jubilant crowd cheered and waved flags when their team won the trophy.", "jubilant", "full of joy", ["disappointed", "whispering", "exhausted"]],
+        ["Please discard your empty juice boxes in the recycling bin after lunch.", "discard", "throw away", ["refill", "wash", "hide"]],
+        ["The ancient oak tree had rings showing it was over three hundred years old.", "ancient", "very old", ["newly planted", "hollow", "short"]],
+        ["The hikers were exhausted after climbing the steep mountain trail all morning.", "exhausted", "very tired", ["energetic", "brave", "curious"]],
+        ["We must conserve water by turning off the faucet while brushing our teeth.", "conserve", "save and protect", ["waste", "spill", "boil"]],
+        ["The timid fawn stood frozen in the tall grass until the loud truck passed.", "timid", "shy and fearful", ["fierce", "clumsy", "playful"]],
+        ["Our teacher asked us to summarize the chapter in just three short sentences.", "summarize", "tell the main points briefly", ["copy every word", "draw a cover", "read aloud"]],
+        ["The torrential rain flooded the streets in less than twenty minutes.", "torrential", "heavy and pouring", ["light mist", "warm", "snowy"]],
+        ["The tranquil lake looked like a smooth mirror with not a single ripple.", "tranquil", "calm and peaceful", ["stormy", "muddy", "deep"]],
+        ["The vacant house on the corner had no furniture or people inside.", "vacant", "empty", ["crowded", "colorful", "wooden"]],
+        ["We observed the caterpillars spinning cocoons inside our classroom jar.", "observed", "watched carefully", ["fed", "released", "caught"]],
+        ["The courageous firefighter climbed the ladder to rescue the stranded kitten.", "courageous", "brave", ["nervous", "sleepy", "careless"]],
+        ["The scientist used a digital scale to make an accurate measurement.", "accurate", "exact and correct", ["wrong", "rough", "messy"]],
+        ["The enormous elephant sprayed cool water across its back with its trunk.", "enormous", "very large", ["tiny", "quiet", "fast"]],
+        ["Maya felt reluctant to jump off the high diving board for the first time.", "reluctant", "hesitant and unsure", ["eager", "proud", "silly"]],
+        ["The class will assemble in the gymnasium at noon for the school concert.", "assemble", "gather together", ["scatter", "whisper", "leave"]],
+        ["Please inspect your bicycle tires for air before riding down the trail.", "inspect", "look at closely", ["ignore", "paint", "wash"]],
+        ["A brief rain shower cooled the hot afternoon for just five minutes.", "brief", "short in time", ["endless", "freezing", "loud"]],
+        ["The swift rabbit darted into the bushes before the hawk could swoop down.", "swift", "very fast", ["slow", "sleepy", "heavy"]],
+        ["She gave a generous donation of twenty books to our school library.", "generous", "willing to share freely", ["selfish", "tiny", "late"]]
+      ];
+      CONTEXT_CLUES.forEach(([sent, word, ans, bad]) => {
+        add(
+          "ctx",
+          `Read: “${sent}” Based on the clues in the sentence, what does “${word}” mean?`,
+          ans,
+          bad,
+          null,
+          `Use the other words in the sentence as clues to figure out "${word}".`
+        );
+      });
+
+      /* =====================================================================
+         3. READING COMPREHENSION: LITERATURE & NONFICTION (3.RC.1 – 3.RC.8)
+         12 Engaging Indiana Grade 3 Passages x 5 Questions = 60 Passage Items
+         ===================================================================== */
+      const PASSAGE_DATA = [
+        {
+          id: "p_snow",
+          cat: "info",
+          tag: "Nonfiction • Life Science",
+          title: "Snow Hoppers: Tiny Winter Travelers",
+          body: [
+            "Take a walk in the woods on a sunny winter day and you might spot tiny insects called snow fleas hopping across the snow. Crowds of snow fleas travel together, looking like grains of black pepper popping up and down.",
+            "How do snow fleas jump so high? Each snow flea has two tiny tails tucked beneath its body and held in place by little hooks. When the hooks open, the tails snap downward like a spring, launching the snow flea into the air. Because of this spring-like tail, snow fleas are also called springtails.",
+            "During winter, snow fleas chew dead leaves and plants buried under the snow. When they run out of food in one spot, a million snow fleas may hop together to a new area—traveling up to 25 meters, about the length of a swimming pool!"
+          ],
+          qs: [
+            ["What is the main idea of this passage?", "Snow fleas are tiny winter insects that use spring-like tails to travel for food.", ["Black pepper looks like insects on white snow.", "Swimming pools are 25 meters long.", "All insects sleep underground all winter."], "Every paragraph explains how snow fleas hop, eat, and move in winter."],
+            ["What happens right before a snow flea leaps into the air?", "Little hooks open and its bent tails snap downward.", ["It eats a green leaf.", "It crawls onto a walker’s boot.", "It digs a deep tunnel."], "Paragraph 2 explains how the hooks open and the tails spring out."],
+            ["Why do crowds of snow fleas travel to a new spot?", "To find more dead leaves and plants to eat", ["To escape sunny weather", "To swim in pools", "To build nests in trees"], "Paragraph 3 says they hop somewhere new when they cannot find enough food."],
+            ["What is another name for a snow flea?", "Springtail", ["Pepper bug", "Snow beetle", "Winter hopper"], "Paragraph 2 states snow fleas are also called springtails."],
+            ["How far can a group of snow fleas travel in a few days?", "About 25 meters", ["About 100 miles", "About 2 inches", "About 500 miles"], "Paragraph 3 notes they may move 25 meters, the length of a swimming pool."]
+          ]
+        },
+        {
+          id: "p_indiana",
+          cat: "info",
+          tag: "Nonfiction • Indiana Social Studies",
+          title: "Welcome to the Hoosier State",
+          body: [
+            "Indiana is known as the Hoosier State. Its capital city is Indianapolis, located right in the center of the state. Every May, fans from around the world visit Indianapolis to watch the famous Indianapolis 500 car race.",
+            "Across Indiana’s rich farmland, tractors plant and harvest miles of corn and soybeans. In southern Indiana, rolling green hills hide deep limestone caves, while northern Indiana borders the sandy beaches of Lake Michigan.",
+            "Indiana also has special state symbols. The state bird is the bright red cardinal, and the state tree is the tall tulip tree, which blooms with yellow-orange cup-shaped flowers each spring."
+          ],
+          qs: [
+            ["What is this passage mostly about?", "Important facts, geography, and symbols of Indiana", ["How to drive a race car", "How to plant corn seeds", "Where cardinals build nests"], "The passage introduces Indiana’s capital, land, crops, and state symbols."],
+            ["Where is Indianapolis located?", "In the center of Indiana", ["Along Lake Michigan", "In southern Indiana hills", "Outside the state"], "Paragraph 1 says Indianapolis is located right in the center of the state."],
+            ["What two crops do many Indiana farms grow?", "Corn and soybeans", ["Oranges and rice", "Apples and cotton", "Wheat and bananas"], "Paragraph 2 mentions miles of corn and soybeans."],
+            ["What is Indiana’s state tree?", "The tulip tree", ["The oak tree", "The pine tree", "The maple tree"], "Paragraph 3 identifies the tall tulip tree as Indiana’s state tree."],
+            ["Which landform is found in northern Indiana?", "The sandy beaches of Lake Michigan", ["Deep limestone caves", "Tall snow-covered mountains", "Dry desert sand"], "Paragraph 2 states northern Indiana borders Lake Michigan’s sandy beaches."]
+          ]
+        },
+        {
+          id: "p_bees",
+          cat: "info",
+          tag: "Nonfiction • Animal Behavior",
+          title: "The Honeybee Waggle Dance",
+          body: [
+            "Honeybees live together in busy colonies of up to 50,000 bees. When a worker bee finds a patch of flowers full of sweet nectar, she flies straight back to the hive to share the news.",
+            "Since bees cannot speak with words, the worker bee performs a figure-eight movement called the waggle dance. She walks in a straight line while shaking her body from side to side, then circles back to repeat the run.",
+            "Other bees watch and feel the vibrations. The angle of her dance tells them which direction to fly compared to the sun, and the length of time she waggles tells them how far away the flowers are!"
+          ],
+          qs: [
+            ["What is the main idea of this passage?", "Honeybees use a special waggle dance to show other bees where to find flowers.", ["A colony can hold 50,000 bees.", "Flowers bloom in summer.", "Bees always fly toward the sun."], "All three paragraphs explain how the waggle dance shares food directions."],
+            ["How does a bee show how far away the flowers are?", "By the length of time she waggles", ["By buzzing loudly", "By flapping one wing", "By flying in wide circles"], "Paragraph 3 states the length of time she waggles shows the distance."],
+            ["What shape does the bee trace during the waggle dance?", "A figure-eight", ["A triangle", "A square", "A star"], "Paragraph 2 calls it a figure-eight movement."],
+            ["What tells watching bees which direction to fly?", "The angle of her straight run compared to the sun", ["The color of pollen on her legs", "The size of the hive", "The temperature outside"], "Paragraph 3 explains the angle compared to the sun shows direction."],
+            ["What does a worker bee do right after finding rich flowers?", "She flies straight back to the hive.", ["She goes to sleep on a leaf.", "She builds a new honeycomb.", "She chases other insects."], "Paragraph 1 says she flies straight back to the hive to share the news."]
+          ]
+        },
+        {
+          id: "p_wright",
+          cat: "info",
+          tag: "Nonfiction • Indiana Biography",
+          title: "Wilbur Wright: Born on an Indiana Farm",
+          body: [
+            "Long before airplanes flew across the sky, two brothers dreamed of human flight. Wilbur Wright was born on a small farm near Millville, Indiana, on April 16, 1867. Even as a boy, Wilbur loved watching how birds tilted and balanced their wings in the wind.",
+            "Later, Wilbur and his younger brother Orville opened a bicycle shop in Dayton, Ohio. Building lightweight, sturdy bicycles taught the brothers how to control balance and steer smoothly.",
+            "After years of testing gliders and building their own engine, Wilbur and Orville traveled to Kitty Hawk, North Carolina. On December 17, 1903, they made the world’s first controlled, powered airplane flights."
+          ],
+          qs: [
+            ["Where was Wilbur Wright born?", "Near Millville, Indiana", ["Dayton, Ohio", "Kitty Hawk, North Carolina", "Indianapolis, Indiana"], "Paragraph 1 states he was born on a farm near Millville, Indiana."],
+            ["How did building bicycles help the Wright brothers?", "It taught them how to build lightweight frames and control balance.", ["It gave them free plane tickets.", "It taught them how to train birds.", "It introduced them to famous pilots."], "Paragraph 2 explains bicycles taught lightweight construction and balance."],
+            ["What is the main idea of this biography?", "Wilbur Wright’s curiosity and hard work with his brother led to the first powered airplane flight.", ["Bicycles were invented in 1903.", "Kitty Hawk has ocean winds.", "Birds tilt their wings in the wind."], "The biography traces Wilbur’s path from Indiana to Kitty Hawk."],
+            ["When did the Wright brothers make their first powered flight?", "December 17, 1903", ["April 16, 1867", "July 4, 1910", "May 1, 1899"], "Paragraph 3 gives the date December 17, 1903."],
+            ["What did Wilbur enjoy studying as a boy?", "How birds tilted and balanced their wings in the wind", ["Steam trains", "Ocean sailboats", "Underground caves"], "Paragraph 1 mentions he loved watching birds balance in the wind."]
+          ]
+        },
+        {
+          id: "p_maple",
+          cat: "info",
+          tag: "Nonfiction • Science & How-To",
+          title: "From Tree Sap to Maple Syrup",
+          body: [
+            "In late February and early March, when Indiana days grow warm and nights stay freezing cold, sweet sap begins flowing inside sugar maple trees.",
+            "Syrup makers drill a small hole into the tree trunk and tap in a metal spout called a spile. Clear, watery sap drips from the spile into a hanging bucket.",
+            "Fresh sap looks just like water and is only about two percent sugar. Workers boil the sap in wide flat pans so water evaporates as steam. It takes about 40 gallons of tree sap to make just 1 gallon of pure maple syrup!"
+          ],
+          qs: [
+            ["What weather makes sap flow in sugar maple trees?", "Warm days and freezing cold nights", ["Hot summer nights", "Heavy autumn rain", "Snowstorms all day"], "Paragraph 1 explains sap flows when days are warm and nights freeze."],
+            ["What is a spile?", "A metal spout tapped into a tree trunk", ["A large boiling pan", "A maple leaf", "A wooden barrel"], "Paragraph 2 defines a spile as a metal spout."],
+            ["How many gallons of sap are needed to make 1 gallon of maple syrup?", "40 gallons", ["2 gallons", "10 gallons", "100 gallons"], "The final sentence states it takes about 40 gallons of sap."],
+            ["What happens when workers boil the sap in flat pans?", "Water evaporates as steam and the sugar thickens into syrup.", ["The sap freezes into ice.", "The sap turns green.", "Extra water is added."], "Paragraph 3 explains boiling evaporates water as steam."],
+            ["What does fresh maple sap look like when it drips from the tree?", "Clear water", ["Thick brown syrup", "White milk", "Yellow honey"], "Paragraph 3 states fresh sap looks just like water."]
+          ]
+        },
+        {
+          id: "p_bridges",
+          cat: "info",
+          tag: "Nonfiction • Engineering",
+          title: "Why Bridges Love Triangles",
+          body: [
+            "Look closely at the steel bars on a railroad bridge and you will see dozens of triangles connected together. Engineers use triangles because a triangle is the strongest geometric shape.",
+            "Imagine pinning four craft sticks into a square. If you push on one corner, the square easily leans and flattens into a diamond. Now pin three craft sticks into a triangle. When you push on any corner, the sides brace against each other and stay firm.",
+            "A bridge frame built from connected triangles is called a truss. Truss bridges spread the heavy weight of cars and trains safely across wide rivers."
+          ],
+          qs: [
+            ["What is the main idea of this passage?", "Engineers build truss bridges with triangles because triangles stay strong under heavy weight.", ["Craft sticks can be pinned together.", "Railroad bridges cross wide rivers.", "Squares can flatten into diamonds."], "The passage explains why triangles make bridges sturdy."],
+            ["What happens when you push on the corner of a pinned square?", "It leans and flattens into a diamond shape.", ["It stays completely stiff.", "It turns into a circle.", "It bounces upward."], "Paragraph 2 explains how a square leans and flattens."],
+            ["What is a bridge frame made of connected triangles called?", "A truss", ["A beam", "A diamond", "A corner"], "Paragraph 3 defines a truss."],
+            ["Why cannot a triangle bend easily when pushed?", "Its sides brace against each other.", ["It has four corners.", "It is made of rubber.", "It floats on water."], "Paragraph 2 states the sides brace against each other."],
+            ["How does a truss bridge handle heavy trains?", "It spreads the weight evenly across all the beams.", ["It bends down into the river.", "It holds all weight on one pole.", "It shakes until the train passes."], "Paragraph 3 explains how trusses spread heavy weight safely."]
+          ]
+        },
+        {
+          id: "p_mitten",
+          cat: "story",
+          tag: "Literature • Realistic Fiction",
+          title: "The Red Mitten on Seat Four",
+          body: [
+            "On a chilly Tuesday morning, Jada spotted a bright red mitten tucked beside Seat Four on the school bus. She knew someone’s hand would be freezing at recess without it.",
+            "Instead of leaving it on the floor, Jada slipped the mitten into her backpack so it wouldn’t get stepped on. After school, she handed it to Mr. Davis, the bus driver, who hung it right above the dashboard.",
+            "The next morning, a first-grade boy grinned when he saw his missing mitten. “Thank you!” he cheered, giving Jada a big high-five. Jada smiled all the way to class."
+          ],
+          qs: [
+            ["What is the central message (theme) of this story?", "Small acts of kindness make a big difference to others.", ["Buses are always cold in winter.", "Red is the best color for mittens.", "Backpacks hold many toys."], "Jada’s thoughtful action helps a younger student and brings joy to both."],
+            ["Where did Jada find the red mitten?", "Beside Seat Four on the school bus", ["On the playground slide", "In the school cafeteria", "Under her desk"], "Paragraph 1 states she spotted it beside Seat Four on the bus."],
+            ["Why did Jada put the mitten inside her backpack during school?", "To keep it safe so nobody would step on it", ["Because she wanted to keep it", "Because it matched her coat", "To hide it from Mr. Davis"], "Paragraph 2 says she put it in her backpack so it wouldn’t get stepped on."],
+            ["Who did Jada give the mitten to after school?", "Mr. Davis, the bus driver", ["Her classroom teacher", "The school nurse", "Her older brother"], "Paragraph 2 notes she handed it to Mr. Davis, the bus driver."],
+            ["How did Jada feel at the end of the story?", "Happy and proud", ["Angry and tired", "Nervous and shy", "Bored"], "She smiled all the way to class after the boy thanked her."]
+          ]
+        },
+        {
+          id: "p_pitcher",
+          cat: "story",
+          tag: "Literature • Realistic Fiction",
+          title: "The Broken Clay Pitcher",
+          body: [
+            "Elena stared at the pieces of her grandmother’s painted clay pitcher on the kitchen floor. She had reached too fast for the cookie jar, and her elbow had knocked the pitcher off the counter.",
+            "“I could sweep the pieces into the trash and say I don’t know what happened,” Elena whispered. Grandma was outside watering the tomatoes, and nobody else was inside.",
+            "Elena looked at the blue flowers painted on the broken pieces. Taking a deep breath, she walked out to the porch and told Grandma the truth. Grandma hugged Elena tightly. “Things can be glued back together, Elena. What matters most is that you were brave enough to be honest.”"
+          ],
+          qs: [
+            ["What lesson (theme) does this story teach?", "Telling the truth takes courage and matters more than hiding mistakes.", ["Cookies should stay on high shelves.", "Clay pitchers break easily.", "Watering tomatoes is hard work."], "Grandma’s final words highlight the value of honesty."],
+            ["How did the pitcher get broken?", "Elena’s elbow knocked it off the counter when she reached for the cookie jar.", ["Grandma dropped it on the porch.", "A cat jumped onto the table.", "The wind blew it down."], "Paragraph 1 explains how Elena’s elbow knocked it off."],
+            ["Which words best describe Elena at the end of the story?", "Honest and brave", ["Careless and angry", "Selfish and loud", "Sleepy and bored"], "Even though she was scared, she chose to tell Grandma the truth."],
+            ["Where was Grandma when the pitcher fell?", "Outside watering the tomatoes", ["At the grocery store", "In the living room", "Upstairs"], "Paragraph 2 says Grandma was outside watering the tomatoes."],
+            ["What will Elena and Grandma likely do next?", "Carefully glue the pieces of the pitcher back together", ["Throw the watering can away", "Never speak again", "Hide the pieces in the yard"], "Grandma mentions that things can be glued back together."]
+          ]
+        },
+        {
+          id: "p_wind",
+          cat: "story",
+          tag: "Literature • Traditional Fable",
+          title: "The North Wind and the Sun",
+          body: [
+            "One crisp autumn morning, the North Wind and the Sun argued over who was stronger. Just then, a traveler walked down the country road wearing a thick wool cloak.",
+            "“Watch me blow that cloak right off his back!” boasted the North Wind. He puffed his cheeks and blew a freezing gale. Yet the harder the wind blew, the tighter the traveler wrapped his cloak around himself.",
+            "Finally, the North Wind gave up. Then the Sun beamed gentle, golden warmth upon the road. Soon the traveler smiled, took off his cloak, and rested beneath a shady oak tree."
+          ],
+          qs: [
+            ["What is the moral of this fable?", "Gentle kindness works better than harsh force.", ["Always wear a wool cloak in autumn.", "Wind blows faster than sunlight.", "Oak trees give good shade."], "The Sun succeeds gently where the Wind’s force failed."],
+            ["What happened when the North Wind blew harder?", "The traveler wrapped his cloak even tighter around himself.", ["The cloak flew into a tree.", "The traveler ran into a house.", "The traveler took off his coat."], "Paragraph 2 explains he wrapped his cloak tighter."],
+            ["Which word best describes the North Wind at the start?", "Boastful", ["Shy", "Generous", "Sleepy"], "He bragged, 'Watch me blow that cloak right off his back!'"],
+            ["How did the Sun win the contest?", "By shining warm rays until the traveler took off his cloak", ["By hiding behind a mountain", "By blowing warm air", "By asking the traveler to stop"], "Paragraph 3 describes the Sun beaming gentle warmth."],
+            ["In Paragraph 2, what does the word “gale” mean?", "A very strong wind", ["A warm ray of light", "A gentle rain", "A singing bird"], "Context shows the North Wind blowing fiercely."]
+          ]
+        },
+        {
+          id: "p_fort",
+          cat: "story",
+          tag: "Literature • Realistic Fiction",
+          title: "Leo’s Indoor Star Show",
+          body: [
+            "Leo pressed his nose against the window and sighed. Thick gray clouds covered the night sky, hiding the meteor shower he had waited all month to see.",
+            "“Looks like the sky is closed tonight,” Leo muttered, tossing his flashlight onto the sofa.",
+            "His sister Maya walked in holding two blankets and a cardboard box. Using a pushpin, Maya poked tiny holes in the box in the shape of the Big Dipper. She draped a blanket over two chairs, crawled inside with Leo, and shone his flashlight through the holes onto the blanket ceiling. Bright pinprick stars twinkled above them, and Leo smiled."
+          ],
+          qs: [
+            ["Why was Leo disappointed at the beginning?", "Thick clouds hid the meteor shower he wanted to watch.", ["His flashlight was broken.", "He lost his notebook.", "Maya would not play with him."], "Paragraph 1 explains clouds covered the night sky."],
+            ["Which words best describe Maya?", "Creative and thoughtful", ["Impatient and strict", "Careless and noisy", "Shy and nervous"], "Maya invents an indoor star fort to cheer up her brother."],
+            ["How did Maya make stars inside the blanket fort?", "She poked holes in a cardboard box and shone a flashlight through them.", ["She glued glow stickers to the ceiling.", "She opened the window curtains.", "She drew stars with chalk."], "Paragraph 3 describes the cardboard box and flashlight."],
+            ["What did Leo mean when he said, “Looks like the sky is closed tonight”?", "The clouds blocked any view of the stars.", ["Someone locked a door in the clouds.", "It was daytime outside.", "The moon had disappeared forever."], "This nonliteral expression means the cloudy sky prevented stargazing."],
+            ["How do Leo’s feelings change by the end of the story?", "From disappointed to happy", ["From excited to angry", "From tired to frightened", "From proud to sad"], "He goes from sighing at the window to smiling under the indoor stars."]
+          ]
+        },
+        {
+          id: "p_seed",
+          cat: "story",
+          tag: "Literature • Mystery Fiction",
+          title: "The Missing Birdseed Mystery",
+          body: [
+            "Every morning, Noah filled the wooden bird feeder outside his window with sunflower seeds. Every afternoon, the feeder was empty—yet Noah rarely saw any birds near it!",
+            "“Something is eating all those seeds,” Noah said. He sprinkled a ring of white flour on the ground around the feeder pole. The next morning, tiny hand-shaped footprints led from the oak tree straight to the pole!",
+            "Looking up, Noah spotted a plump gray squirrel hanging upside down, stuffing its cheeks with seeds. Noah moved the feeder to a smooth metal pole far from tree branches, and by afternoon, red cardinals were finally eating lunch."
+          ],
+          qs: [
+            ["How did Noah discover what was taking the birdseed?", "He sprinkled flour around the pole to see footprints.", ["He stayed awake all night outside.", "He asked his neighbor.", "He bought a bigger feeder."], "Paragraph 2 shows Noah using flour to capture tracks."],
+            ["Who was eating all the sunflower seeds?", "A gray squirrel", ["Red cardinals", "Blue jays", "A neighborhood cat"], "Paragraph 3 reveals a plump gray squirrel hanging upside down."],
+            ["How did Noah solve the problem at the end?", "He moved the feeder onto a smooth metal pole away from tree branches.", ["He stopped buying sunflower seeds.", "He put the feeder inside the house.", "He sprayed water at the oak tree."], "Paragraph 3 states he moved it to a smooth metal pole."],
+            ["Which words best describe Noah?", "Clever and observant", ["Lazy and careless", "Angry and impatient", "Shy and fearful"], "Noah uses clues like a detective and solves the puzzle."],
+            ["What happened after Noah moved the feeder?", "Red cardinals finally ate from the feeder.", ["The squirrel knocked the pole down.", "No birds ever visited again.", "The flour turned into mud."], "The final sentence says red cardinals were enjoying lunch."]
+          ]
+        },
+        {
+          id: "p_checkers",
+          cat: "story",
+          tag: "Literature • Realistic Fiction",
+          title: "Grandpa’s Wooden Checkerboard",
+          body: [
+            "Every Friday evening, Carlos and Grandpa played checkers on a smooth walnut board that Grandpa had carved himself. Tonight, Carlos frowned because he had lost three games in a row.",
+            "“I’m terrible at this,” Carlos sighed. “You always trap my pieces before I see it coming.”",
+            "Grandpa smiled gently. “When I was your age, I lost almost every game to my father until he taught me one secret: before you move a piece, ask yourself what your opponent will do next.” On his next turn, Carlos paused, spotted a trap just in time, and moved to a safer square."
+          ],
+          qs: [
+            ["Why was Carlos frowning at the beginning of the story?", "He had lost three games of checkers in a row.", ["He wanted to play outside instead.", "One of the checkers was missing.", "Grandpa forgot the rules."], "Paragraph 1 states he had lost three games in a row."],
+            ["What advice did Grandpa give Carlos?", "Ask yourself what your opponent will do next before moving.", ["Move your pieces as fast as possible.", "Always play with the red pieces.", "Never jump another piece."], "Paragraph 3 shares Grandpa’s secret strategy."],
+            ["How did Carlos use Grandpa’s advice?", "He paused, spotted a trap, and chose a safer square.", ["He moved without looking.", "He quit the game early.", "He asked Grandpa to move for him."], "Paragraph 3 shows Carlos pausing and avoiding the trap."],
+            ["What is the theme of this story?", "Thinking ahead and learning from advice helps you improve.", ["Carving wood takes many years.", "Winning is the only way to have fun.", "Checkers is too hard for kids."], "Carlos improves by listening to Grandpa and thinking ahead."],
+            ["In Paragraph 3, what does the word “opponent” mean?", "The person you are playing against", ["A wooden game piece", "A carving tool", "A family pet"], "Your opponent is the player across the game board."]
+          ]
+        }
+      ];
+
+      PASSAGE_DATA.forEach((p) => {
+        PASSAGES[p.id] = { title: p.title, tag: p.tag, body: p.body };
+        p.qs.forEach(([qText, ans, wrongs, tip]) => {
+          add(p.cat, qText, ans, wrongs, p.id, tip);
+        });
+      });
+
+      /* =====================================================================
+         4. PROGRESS & SESSION STATE (LOCALSTORAGE)
+         ===================================================================== */
+      let state;
+      try {
+        state = JSON.parse(localStorage.getItem("iread3_kid_v2"));
+      } catch (e) {
+        state = null;
+      }
+      state = state || {};
+      state.mastered = state.mastered || {};
+      state.missed = state.missed || {};
+      state.name = state.name || "";
+      state.stars = state.stars || 0;
+
+      const saveState = () => {
+        try {
+          localStorage.setItem("iread3_kid_v2", JSON.stringify(state));
+        } catch (e) {}
+      };
+
+      let session = null;
+      let showResetConfirm = false;
+
+      const allIds = () => Q.map((q) => q.id);
+      const byCat = (cat) => Q.filter((q) => q.c === cat);
+
+      function pickSessionIds(poolIds, count) {
+        const unmastered = liveShuffle(poolIds.filter((id) => !state.mastered[id]));
+        const mastered = liveShuffle(poolIds.filter((id) => state.mastered[id]));
+        return [...unmastered, ...mastered].slice(0, count);
+      }
+
+      function buildBlueprint40() {
+        // Balanced Indiana IREAD-3 40-item form:
+        // 12 Foundations + 12 Vocabulary + 16 Reading Comprehension (4 passages x 4 Qs)
+        const fCats = ["sounds", "syl", "aff", "comp", "plur", "spell", "cont", "homo"];
+        let fPool = [];
+        fCats.forEach((c) => {
+          fPool = fPool.concat(pickSessionIds(byCat(c).map((q) => q.id), 2));
+        });
+        const fSelected = liveShuffle(fPool).slice(0, 12);
+
+        const vCats = ["syn", "ant", "mm", "ctx"];
+        let vPool = [];
+        vCats.forEach((c) => {
+          vPool = vPool.concat(pickSessionIds(byCat(c).map((q) => q.id), 3));
+        });
+        const vSelected = liveShuffle(vPool).slice(0, 12);
+
+        const infoPassages = liveShuffle(PASSAGE_DATA.filter((p) => p.cat === "info")).slice(0, 2);
+        const storyPassages = liveShuffle(PASSAGE_DATA.filter((p) => p.cat === "story")).slice(0, 2);
+        let rSelected = [];
+        [...infoPassages, ...storyPassages].forEach((p) => {
+          const pQs = Q.filter((q) => q.p === p.id).map((q) => q.id).slice(0, 4);
+          rSelected = rSelected.concat(pQs);
+        });
+
+        return [...fSelected, ...vSelected, ...rSelected];
+      }
+
+      function startSession(title, ids, examMode = false) {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        session = {
+          title,
+          ids,
+          index: 0,
+          correctCount: 0,
+          examMode,
+          wrongIds: [],
+          picked: null
+        };
+        renderQuiz();
+      }
+
+      /* =====================================================================
+         5. RENDER SCREENS (LIGHT MODE, KID-FRIENDLY & ORGANIZED)
+         ===================================================================== */
+      function renderHome() {
+        session = null;
+        const totalQ = Q.length;
+        const masteredCount = Object.keys(state.mastered).length;
+        const missedIds = Object.keys(state.missed).map(Number);
+        const pct = Math.round((masteredCount / totalQ) * 100);
+
+        let html = `
+          <header>
+            <div class="header-inner">
+              <h1>Indiana IREAD-3 Reading Practice (${totalQ} Questions)</h1>
+              <p>500+ Bank Verified • Grade 3 Foundational Reading, Vocabulary &amp; Comprehension • ${totalQ} Practice Questions</p>
+            </div>
+          </header>
+          <main>
+            <div class="card">
+              <div class="welcome-grid">
+                <div>
+                  <label class="field-label" for="studentName">
+                    ${state.name ? `Welcome back, ${esc(state.name)}! Ready to read?` : "What is your name?"}
+                  </label>
+                  <input id="studentName" type="text" maxlength="24" value="${esc(state.name)}" placeholder="Type your name here..." />
+                </div>
+                <div class="star-badge">
+                  <strong>⭐ ${state.stars}</strong>
+                  <span>Stars Earned</span>
+                </div>
+              </div>
+              <div class="meter-wrap">
+                <div class="meter-head">
+                  <span><strong>${masteredCount}</strong> of ${totalQ} questions mastered</span>
+                  <span><strong>${pct}%</strong></span>
+                </div>
+                <div class="meter"><i style="width:${pct}%"></i></div>
+              </div>
+            </div>
+
+            <div class="action-grid">
+              <button class="action-btn" data-act="mix">
+                <span class="action-icon">🚀</span>
+                <div>
+                  <strong>Quick Practice (20 Questions)</strong>
+                  <small>Mix of all skills • Instant helpful hints</small>
+                </div>
+              </button>
+
+              <button class="action-btn secondary" data-act="test">
+                <span class="action-icon">📝</span>
+                <div>
+                  <strong>Full IREAD-3 Practice (40 Questions)</strong>
+                  <small>Official Indiana test mix • Score at the end</small>
+                </div>
+              </button>
+
+              ${
+                missedIds.length
+                  ? `<button class="action-btn review" data-act="fix">
+                      <span class="action-icon">🛠️</span>
+                      <div>
+                        <strong>Practice Missed Questions (${missedIds.length} to review)</strong>
+                        <small>Try the tricky ones again to earn more stars!</small>
+                      </div>
+                    </button>`
+                  : ""
+              }
+            </div>
+        `;
+
+        Object.keys(AREAS).forEach((areaKey) => {
+          const area = AREAS[areaKey];
+          html += `
+            <div class="section-heading">
+              <h2>${area.title}</h2>
+              <span class="std-pill">${area.std}</span>
+            </div>
+            <div class="skill-grid">
+          `;
+
+          Object.keys(CATS)
+            .filter((catKey) => CATS[catKey][2] === areaKey)
+            .forEach((catKey) => {
+              const [label, icon] = CATS[catKey];
+              const list = byCat(catKey);
+              const done = list.filter((item) => state.mastered[item.id]).length;
+              const catPct = Math.round((done / list.length) * 100);
+
+              html += `
+                <button class="skill-tile" data-act="cat" data-cat="${catKey}">
+                  <div class="skill-emoji">${icon}</div>
+                  <div class="skill-info">
+                    <strong>${label}</strong>
+                    <small>${done} of ${list.length} mastered</small>
+                  </div>
+                  <div class="mini-meter"><i style="width:${catPct}%"></i></div>
+                </button>
+              `;
+            });
+
+          html += `</div>`;
+        });
+
+        html += `
+            <p class="fine-print">
+              Built around Indiana Academic Standards for Grade 3 Reading (1.RF.3, 2.RF.2, 3.RC.1–3.RC.12) measured on IREAD-3.
+              Includes ${totalQ} interactive questions with read-aloud audio support.
+            </p>
+            <button class="reset-link" data-act="ask-reset">Reset Saved Progress</button>
+          </main>
+        `;
+
+        if (showResetConfirm) {
+          html += `
+            <div class="modal-backdrop">
+              <div class="modal-card">
+                <h3 style="margin:0 0 8px; color:var(--navy);">Reset Progress?</h3>
+                <p style="margin:0; color:var(--muted); font-size:0.95rem;">
+                  This will clear your stars and mastered questions on this device.
+                </p>
+                <div class="modal-actions">
+                  <button data-act="cancel-reset">Keep Progress</button>
+                  <button class="danger" data-act="confirm-reset">Yes, Reset</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        $("#app").innerHTML = html;
+      }
+
+      function renderQuiz() {
+        const q = Q[session.ids[session.index]];
+        const total = session.ids.length;
+        const progressPct = Math.round((session.index / total) * 100);
+        const [catLabel, catIcon] = CATS[q.c];
+        const passage = q.p ? PASSAGES[q.p] : null;
+        const letters = ["A", "B", "C", "D"];
+
+        let passageHtml = "";
+        if (passage) {
+          passageHtml = `
+            <article class="passage-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="passage-tag">${esc(passage.tag)}</span>
+                <button class="audio-btn" data-act="say-passage">🔊 Read Story</button>
+              </div>
+              <h2 class="passage-title">${esc(passage.title)}</h2>
+              ${passage.body.map((para) => `<p>${esc(para)}</p>`).join("")}
+            </article>
+          `;
+        }
+
+        $("#app").innerHTML = `
+          <header class="quiz-bar">
+            <div class="quiz-bar-inner">
+              <button class="exit-btn" data-act="home">✕ Home</button>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${progressPct}%"></div>
+              </div>
+              <span class="step-pill">${session.index + 1} of ${total}</span>
+            </div>
+          </header>
+
+          <main class="${passage ? "wide" : ""}">
+            <div class="quiz-layout ${passage ? "split" : ""}">
+              ${passageHtml}
+              <div class="question-box">
+                <div class="q-meta">
+                  <span class="skill-chip">${catIcon} ${esc(catLabel)}</span>
+                  <button class="audio-btn" data-act="say-q">🔊 Read Question</button>
+                </div>
+                <h2 class="q-title">${esc(q.q)}</h2>
+                <div>
+                  ${q.o
+                    .map(
+                      (opt, idx) => `
+                      <button class="opt-btn" data-act="pick" data-idx="${idx}">
+                        <b>${letters[idx]}</b>
+                        <span>${esc(opt)}</span>
+                      </button>
+                    `
+                    )
+                    .join("")}
+                </div>
+                <div id="feedbackArea"></div>
+              </div>
+            </div>
+          </main>
+        `;
+      }
+
+      function handleAnswer(idx) {
+        if (!session || session.picked !== null) return;
+        const q = Q[session.ids[session.index]];
+        const isCorrect = idx === q.a;
+        session.picked = idx;
+
+        if (isCorrect) {
+          session.correctCount++;
+          if (!state.mastered[q.id]) {
+            state.stars += 1;
+          }
+          state.mastered[q.id] = 1;
+          delete state.missed[q.id];
+        } else {
+          state.missed[q.id] = 1;
+          session.wrongIds.push(q.id);
+        }
+        saveState();
+
+        if (session.examMode) {
+          advanceQuestion();
+          return;
+        }
+
+        document.querySelectorAll(".opt-btn").forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === q.a) {
+            btn.classList.add("ok");
+            btn.firstElementChild.textContent = "✓";
+          } else if (i === idx) {
+            btn.classList.add("no");
+            btn.firstElementChild.textContent = "✗";
+          }
+        });
+
+        const fb = $("#feedbackArea");
+        fb.innerHTML = `
+          <div class="feedback-box ${isCorrect ? "ok" : "no"}">
+            <strong>${isCorrect ? "Awesome job! That’s correct! ⭐" : `Good try! The correct answer is “${esc(q.o[q.a])}”.`}</strong>
+            ${q.tip ? `<div style="margin-top:4px; font-weight:400;">${esc(q.tip)}</div>` : ""}
+          </div>
+          <button class="next-btn" data-act="next">
+            ${session.index + 1 < session.ids.length ? "Next Question →" : "See My Results 🎉"}
+          </button>
+        `;
+        fb.querySelector(".next-btn").focus();
+      }
+
+      function advanceQuestion() {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        session.index++;
+        if (session.index >= session.ids.length) {
+          renderResults();
+          return;
+        }
+        session.picked = null;
+        renderQuiz();
+      }
+
+      function renderResults() {
+        const total = session.ids.length;
+        const score = session.correctCount;
+        const pct = Math.round((score / total) * 100);
+        const passed = pct >= 70;
+
+        $("#app").innerHTML = `
+          <header>
+            <div class="header-inner">
+              <h1>${esc(session.title)} Complete!</h1>
+              <p>${state.name ? `Great effort, ${esc(state.name)}!` : "Great reading effort!"}</p>
+            </div>
+          </header>
+          <main>
+            <div class="card result-hero">
+              <span class="level-badge ${passed ? "lvl-pass" : "lvl-practice"}">
+                ${pct >= 85 ? "🌟 Above Grade 3 Target!" : passed ? "✅ On Track for IREAD-3 Pass!" : "📚 Keep Practicing!"}
+              </span>
+              <div class="big-score">${score} / ${total} (${pct}%)</div>
+              <p style="margin:6px 0 0; color:var(--muted);">
+                You now have <strong>⭐ ${state.stars}</strong> total stars earned!
+              </p>
+            </div>
+
+            ${
+              session.wrongIds.length
+                ? `<div class="card">
+                    <h2 style="margin:0 0 8px; font-size:1.15rem; color:var(--navy);">Let’s Review What You Missed</h2>
+                    ${session.wrongIds
+                      .map((id) => {
+                        const item = Q[id];
+                        return `
+                          <div class="miss-row">
+                            <div>${esc(item.q)}</div>
+                            <div style="color:var(--ok); font-weight:700; margin-top:2px;">
+                              ✓ Correct Answer: ${esc(item.o[item.a])}
+                            </div>
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>
+                  <button class="action-btn" style="margin-bottom:12px;" data-act="retry-wrong">
+                    <span class="action-icon">🔁</span>
+                    <div>
+                      <strong>Practice These ${session.wrongIds.length} Questions Again</strong>
+                      <small>Turn your misses into mastered stars!</small>
+                    </div>
+                  </button>`
+                : ""
+            }
+
+            <button class="action-btn secondary" data-act="home">
+              <span class="action-icon">🏠</span>
+              <div>
+                <strong>Back to Home Dashboard</strong>
+                <small>Choose another reading skill or practice test</small>
+              </div>
+            </button>
+          </main>
+        `;
+      }
+
+      /* =====================================================================
+         6. READ-ALOUD SPEECH SYNTHESIS
+         ===================================================================== */
+      function speak(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/___/g, "blank").replace(/\s+/g, " ").trim();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.rate = 0.88;
+        utter.pitch = 1.03;
+        window.speechSynthesis.speak(utter);
+      }
+
+      /* =====================================================================
+         7. EVENT LISTENERS
+         ===================================================================== */
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        const act = btn.dataset.act;
+
+        if (act === "home") {
+          if (window.speechSynthesis) window.speechSynthesis.cancel();
+          renderHome();
+        } else if (act === "mix") {
+          startSession("Quick Practice", pickSessionIds(allIds(), 20), false);
+        } else if (act === "test") {
+          startSession("Full IREAD-3 Practice", buildBlueprint40(), true);
+        } else if (act === "fix") {
+          const missed = liveShuffle(Object.keys(state.missed).map(Number)).slice(0, 20);
+          startSession("Missed Questions Review", missed, false);
+        } else if (act === "cat") {
+          const catKey = btn.dataset.cat;
+          const catIds = byCat(catKey).map((q) => q.id);
+          startSession(CATS[catKey][0], pickSessionIds(catIds, 10), false);
+        } else if (act === "pick") {
+          handleAnswer(Number(btn.dataset.idx));
+        } else if (act === "next") {
+          advanceQuestion();
+        } else if (act === "retry-wrong") {
+          startSession("Review Practice", liveShuffle(session.wrongIds), false);
+        } else if (act === "say-q") {
+          const q = Q[session.ids[session.index]];
+          const letters = ["A", "B", "C", "D"];
+          const spokenOpts = q.o.map((o, i) => `${letters[i]}. ${o}`).join(". ");
+          speak(`${q.q}. ${spokenOpts}`);
+        } else if (act === "say-passage") {
+          const q = Q[session.ids[session.index]];
+          if (q.p && PASSAGES[q.p]) {
+            const p = PASSAGES[q.p];
+            speak(`${p.title}. ${p.body.join(" ")}`);
+          }
+        } else if (act === "ask-reset") {
+          showResetConfirm = true;
+          renderHome();
+        } else if (act === "cancel-reset") {
+          showResetConfirm = false;
+          renderHome();
+        } else if (act === "confirm-reset") {
+          state = { mastered: {}, missed: {}, name: state.name, stars: 0 };
+          saveState();
+          showResetConfirm = false;
+          renderHome();
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        if (e.target && e.target.id === "studentName") {
+          state.name = e.target.value.trim();
+          saveState();
+          renderHome();
+        }
+      });
+
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
