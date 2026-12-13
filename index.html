@@ -1,32 +1,35 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IREAD-3 Practice – Indiana Grade 3 Reading</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indiana IREAD-3 Reading Adventure</title>
   <style>
     :root {
-      --navy: #163269;
-      --navy-light: #234994;
-      --gold: #F5B800;
-      --gold-soft: #FFF7D6;
-      --bg: #F3F7FD;
-      --card: #FFFFFF;
-      --ink: #17233C;
-      --muted: #526280;
-      --line: #D4E0F2;
-      --ok: #157347;
-      --ok-bg: #E6F6EE;
-      --no: #C92A2A;
-      --no-bg: #FDECEC;
-      --sky: #E8F1FF;
-      --grass: #22A055;
-      --grass-dark: #17783E;
-      --berry: #7C3AED;
-      --berry-soft: #F3E8FF;
-      --coral: #EA580C;
+      --navy: #1A3A78;
+      --sky: #2B82F6;
+      --sunny: #FFC815;
+      --sunny-dark: #D99B00;
+      --sunny-soft: #FFF8D6;
+      --grass: #24B45E;
+      --grass-dark: #188A45;
+      --grape: #7C3AED;
+      --grape-soft: #EDE9FE;
+      --coral: #F97316;
       --coral-soft: #FFEDD5;
+      --bg: #EBF5FF;
+      --card: #FFFFFF;
+      --ink: #14213D;
+      --muted: #4A5D7A;
+      --line: #C9DCF2;
+      --ok: #157347;
+      --ok-bg: #E3F7EC;
+      --no: #C92A2A;
+      --no-bg: #FDEAEA;
+      --radius-card: 20px;
+      --radius-btn: 16px;
+      --radius-pill: 999px;
     }
 
     * {
@@ -36,45 +39,144 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255, 200, 21, 0.22) 0, transparent 26%),
+        radial-gradient(circle at 90% 14%, rgba(43, 130, 246, 0.16) 0, transparent 28%),
+        radial-gradient(circle at 82% 85%, rgba(36, 180, 94, 0.14) 0, transparent 30%),
+        var(--bg);
       color: var(--ink);
-      font-family: "Trebuchet MS", "Arial Rounded MT Bold", "Segoe UI", system-ui, -apple-system, sans-serif;
-      font-size: 18px;
-      line-height: 1.5;
+      font-family: "Nunito", "Comic Sans MS", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      min-height: 100vh;
     }
 
-    header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    h1, h2, h3 {
+      font-family: "Fredoka", "Nunito", "Trebuchet MS", system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .icon-svg {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      vertical-align: -4px;
+      flex: none;
+    }
+
+    .kid-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #2453A6 65%, var(--sky) 100%);
       color: #FFFFFF;
-      padding: 20px 16px 18px;
-      border-bottom: 6px solid var(--gold);
-      box-shadow: 0 3px 10px rgba(22, 50, 105, 0.14);
+      padding: 10px 14px;
+      border-bottom: 4px solid var(--sunny);
+      box-shadow: 0 3px 10px rgba(26, 58, 120, 0.14);
     }
 
-    .header-inner {
-      max-width: 860px;
+    .kid-header-inner {
+      max-width: 1060px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
     }
 
-    header h1 {
+    .kid-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mascot-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--sunny);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 0 var(--sunny-dark);
+      display: grid;
+      place-items: center;
+      flex: none;
+      transform: rotate(-3deg);
+    }
+
+    .mascot-badge svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .kid-title {
       margin: 0;
-      font-size: 1.65rem;
-      line-height: 1.15;
-      letter-spacing: 0.2px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.1;
     }
 
-    header p {
-      margin: 6px 0 0;
-      color: #DCE8FF;
-      font-size: 0.96rem;
+    .kid-sub {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: #E6F1FF;
+      font-weight: 700;
     }
 
-    header.quiz-bar {
-      padding: 12px 16px;
+    .kid-kpis {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .quiz-bar-inner {
-      max-width: 920px;
+    .toy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-bottom: 3px solid var(--line);
+      font-weight: 800;
+      font-size: 0.78rem;
+      line-height: 1.1;
+    }
+
+    .toy-pill .icon-svg {
+      width: 14px;
+      height: 14px;
+      vertical-align: -2px;
+    }
+
+    .toy-pill.sunny {
+      background: var(--sunny-soft);
+      border-color: var(--sunny);
+      border-bottom-color: var(--sunny-dark);
+      color: #7A5400;
+    }
+
+    .toy-pill.grape {
+      background: var(--grape-soft);
+      border-color: #C4B5FD;
+      border-bottom-color: var(--grape);
+      color: #4C1D95;
+    }
+
+    .toy-pill.coral {
+      background: var(--coral-soft);
+      border-color: #FDBA74;
+      border-bottom-color: var(--coral);
+      color: #9A3412;
+    }
+
+    .quiz-kid-bar {
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--line);
+      padding: 8px 14px;
+    }
+
+    .quiz-kid-inner {
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -82,742 +184,746 @@
       flex-wrap: wrap;
     }
 
-    .exit-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      color: #FFFFFF;
-      border-radius: 12px;
+    .home-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F4F8FF;
+      color: var(--navy);
+      border: 2px solid var(--line);
+      border-bottom: 3px solid #A8C2E4;
+      border-radius: var(--radius-pill);
       padding: 6px 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
-    .exit-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
+    .home-pill-btn:hover {
+      background: #E7F0FF;
     }
 
-    .progress-track {
+    .track-wrap {
       flex: 1;
-      min-width: 120px;
+      min-width: 110px;
       height: 14px;
-      background: rgba(11, 24, 64, 0.55);
-      border-radius: 99px;
+      background: #E2ECF9;
+      border-radius: var(--radius-pill);
+      border: 2px solid #C3D6EE;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .progress-fill {
+    .track-fill {
       height: 100%;
-      background: var(--gold);
-      border-radius: 99px;
-      transition: width 0.28s ease;
+      background: linear-gradient(90deg, var(--grass) 0%, #4ADE80 100%);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
     }
 
-    .step-pill {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-
-    .live-score-pill {
-      background: var(--gold-soft);
-      color: var(--navy);
-      border: 2px solid var(--gold);
-      padding: 3px 11px;
-      border-radius: 99px;
+    .step-badge {
+      background: var(--navy);
+      color: #FFFFFF;
       font-weight: 800;
-      font-size: 0.88rem;
-      white-space: nowrap;
+      font-size: 0.82rem;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
     }
 
-    main {
-      max-width: 860px;
+    .score-badge {
+      background: var(--sunny-soft);
+      color: #7A5400;
+      border: 2px solid var(--sunny);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .page {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 18px 16px 40px;
+      padding: 16px 14px 44px;
     }
 
-    main.wide {
-      max-width: 980px;
+    .page.wide {
+      max-width: 1080px;
     }
 
-    .card {
+    .kid-card {
       background: var(--card);
-      border: 2px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 3px 10px rgba(23, 35, 60, 0.04);
+      border: 2.5px solid var(--line);
+      border-bottom: 5px solid #B6CCE8;
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
-    .welcome-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
+    .profile-row {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    @media (max-width: 640px) {
-      .welcome-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    label.field-label {
+    .name-label {
       display: block;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 0.96rem;
       color: var(--navy);
       margin-bottom: 6px;
-      font-size: 1rem;
     }
 
-    input[type="text"] {
+    .name-input {
       font: inherit;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 2px solid var(--line);
-      background: #FAFBFD;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 2.5px solid var(--line);
+      background: #F9FCFF;
       color: var(--ink);
       width: 100%;
-      max-width: 320px;
+      max-width: 300px;
     }
 
-    input[type="text"]:focus {
+    .name-input:focus {
       outline: none;
-      border-color: var(--navy);
+      border-color: var(--sky);
       background: #FFFFFF;
     }
 
-    .star-badge {
-      background: var(--gold-soft);
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 12px 18px;
-      text-align: center;
-    }
-
-    .star-badge strong {
-      display: block;
-      font-size: 1.45rem;
-      color: var(--navy);
-    }
-
-    .star-badge span {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .stats-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .stat-chip {
-      background: #F8FBFF;
-      border: 2px solid var(--line);
+    .progress-box {
+      margin-top: 12px;
+      background: #F4F9FF;
+      border: 2px solid #D5E4F7;
       border-radius: 14px;
       padding: 10px 12px;
-      text-align: center;
     }
 
-    .stat-chip.gold {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-    }
-
-    .stat-chip.streak {
-      background: var(--coral-soft);
-      border-color: #FDBA74;
-    }
-
-    .stat-chip.xp {
-      background: var(--berry-soft);
-      border-color: #D8B4FE;
-    }
-
-    .stat-chip strong {
-      display: block;
-      font-size: 1.25rem;
-      color: var(--navy);
-    }
-
-    .stat-chip span {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .meter-wrap {
-      margin-top: 14px;
-    }
-
-    .meter-head {
+    .progress-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
       margin-bottom: 6px;
     }
 
-    .meter {
-      height: 15px;
-      background: #E4ECF8;
-      border-radius: 99px;
+    .big-bar {
+      height: 14px;
+      background: #DCE8F7;
+      border-radius: var(--radius-pill);
       overflow: hidden;
     }
 
-    .meter > i {
+    .big-bar > i {
       display: block;
       height: 100%;
       background: linear-gradient(90deg, var(--grass) 0%, #34D399 100%);
-      border-radius: 99px;
+      border-radius: var(--radius-pill);
       transition: width 0.3s ease;
     }
 
-    .buddy-banner {
+    .guide-strip {
       display: flex;
       align-items: center;
-      gap: 14px;
-      background: linear-gradient(120deg, #FFFDF2 0%, #EEF6FF 100%);
-      border: 2px solid #C8DDF8;
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      gap: 12px;
+      background: linear-gradient(120deg, #FFFDF2 0%, #EDF6FF 100%);
+      border: 2.5px solid #BBD5F5;
+      border-bottom: 4px solid #9EC0EC;
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
 
-    .buddy-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: var(--gold);
-      border: 2px solid var(--navy);
+    .guide-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--grass);
+      border: 2px solid var(--grass-dark);
+      color: #FFFFFF;
       display: grid;
       place-items: center;
-      font-size: 1.7rem;
       flex: none;
     }
 
-    .buddy-text strong {
+    .guide-copy strong {
       display: block;
+      font-size: 0.95rem;
       color: var(--navy);
-      font-size: 1rem;
     }
 
-    .buddy-text small {
+    .guide-copy span {
+      font-size: 0.86rem;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-weight: 600;
     }
 
-    .action-grid {
+    .play-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 18px;
     }
 
     @media (max-width: 640px) {
-      .action-grid {
+      .play-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .action-btn {
+    .toy-btn {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
       text-align: left;
+      border-radius: var(--radius-btn);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .toy-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .toy-btn:active {
+      transform: translateY(2px);
+    }
+
+    .toy-btn.go {
       background: var(--grass);
       color: #FFFFFF;
-      border: 2px solid var(--grass-dark);
-      border-bottom: 5px solid var(--grass-dark);
-      border-radius: 16px;
-      padding: 15px 16px;
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      border: 2.5px solid var(--grass-dark);
+      border-bottom: 6px solid var(--grass-dark);
     }
 
-    .action-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(23, 120, 62, 0.22);
+    .toy-btn.blue {
+      background: var(--sky);
+      color: #FFFFFF;
+      border: 2.5px solid #1A5EC4;
+      border-bottom: 6px solid #1A5EC4;
     }
 
-    .action-btn:active {
-      transform: translateY(1px);
-      border-bottom-width: 2px;
-    }
-
-    .action-btn.secondary {
-      background: #FFFFFF;
-      color: var(--ink);
-      border: 2px solid var(--navy);
-      border-bottom: 5px solid var(--navy);
-    }
-
-    .action-btn.secondary:hover {
-      box-shadow: 0 6px 14px rgba(22, 50, 105, 0.14);
-    }
-
-    .action-btn.review {
-      background: #FFF9E6;
-      color: var(--ink);
-      border: 2px solid #E5A500;
-      border-bottom: 5px solid #C88A00;
+    .toy-btn.fix {
       grid-column: 1 / -1;
+      background: var(--sunny-soft);
+      color: var(--ink);
+      border: 2.5px solid var(--sunny);
+      border-bottom: 6px solid var(--sunny-dark);
     }
 
-    .action-icon {
-      font-size: 1.8rem;
+    .toy-btn-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: grid;
+      place-items: center;
       flex: none;
     }
 
-    .action-btn strong {
-      display: block;
-      font-size: 1.06rem;
+    .toy-btn.fix .toy-btn-badge {
+      background: var(--sunny);
+      border-color: var(--sunny-dark);
+      color: var(--ink);
     }
 
-    .action-btn small {
+    .toy-btn strong {
       display: block;
-      font-size: 0.86rem;
-      opacity: 0.92;
-      font-weight: 400;
+      font-size: 1.04rem;
+      line-height: 1.2;
+    }
+
+    .toy-btn small {
+      display: block;
+      font-size: 0.82rem;
+      opacity: 0.94;
+      font-weight: 700;
       margin-top: 2px;
     }
 
-    .section-heading {
+    .zone-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin: 22px 0 10px;
+      margin: 18px 0 10px;
       padding: 10px 14px;
+      border-radius: 16px;
+      border: 2.5px solid var(--line);
+      border-bottom: 4px solid #B6CCE8;
       background: #FFFFFF;
-      border: 2px solid var(--line);
-      border-left: 6px solid var(--navy);
-      border-radius: 14px;
     }
 
-    .section-heading h2 {
+    .zone-banner.z-f {
+      border-left: 7px solid var(--sky);
+    }
+
+    .zone-banner.z-v {
+      border-left: 7px solid var(--grape);
+    }
+
+    .zone-banner.z-r {
+      border-left: 7px solid var(--grass);
+    }
+
+    .zone-banner h2 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--navy);
     }
 
-    .std-pill {
-      background: var(--sky);
+    .zone-std {
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #EEF5FF;
       color: var(--navy);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 99px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #C8DDF8;
     }
 
-    .skill-grid {
+    .sticker-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    @media (max-width: 620px) {
-      .skill-grid {
+    @media (max-width: 640px) {
+      .sticker-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .skill-tile {
+    .sticker-card {
       display: flex;
       align-items: center;
       gap: 12px;
       background: #FFFFFF;
-      border: 2px solid var(--line);
-      border-bottom: 4px solid var(--line);
-      border-radius: 16px;
+      border: 2.5px solid var(--line);
+      border-bottom: 5px solid #B6CCE8;
+      border-radius: 18px;
       padding: 12px 14px;
       text-align: left;
       cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.08s ease, border-color 0.14s ease;
     }
 
-    .skill-tile:hover {
-      transform: translateY(-1px);
-      border-color: var(--navy);
-      background: #F8FBFF;
+    .sticker-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky);
     }
 
-    .skill-tile.mastered-crown {
+    .sticker-card.done-all {
+      background: #F4FDF8;
       border-color: #86EFAC;
       border-bottom-color: var(--grass);
-      background: #F6FEF9;
     }
 
-    .skill-emoji {
+    .sticker-token {
       width: 44px;
       height: 44px;
-      border-radius: 13px;
-      background: var(--sky);
+      border-radius: 14px;
+      background: #EAF3FF;
+      border: 2px solid #BED7F7;
+      color: var(--navy);
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
       flex: none;
     }
 
-    .skill-info {
+    .sticker-card.done-all .sticker-token {
+      background: var(--sunny-soft);
+      border-color: var(--sunny);
+      color: #7A5400;
+    }
+
+    .sticker-body {
       flex: 1;
       min-width: 0;
     }
 
-    .skill-info strong {
-      display: block;
+    .sticker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .sticker-body strong {
       font-size: 0.98rem;
       color: var(--ink);
     }
 
-    .skill-info small {
+    .score-chip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: #F1F5FB;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .score-chip.good {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .sticker-body small {
       display: block;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
-    .skill-score-tag {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--navy);
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      padding: 2px 8px;
-      border-radius: 99px;
-      margin-bottom: 4px;
-      display: inline-block;
-    }
-
-    .mini-meter {
-      width: 66px;
+    .mini-bar {
+      width: 58px;
       height: 9px;
-      background: #E4ECF8;
-      border-radius: 99px;
+      background: #E2ECF9;
+      border-radius: var(--radius-pill);
       overflow: hidden;
       flex: none;
     }
 
-    .mini-meter > i {
+    .mini-bar > i {
       display: block;
       height: 100%;
       background: var(--grass);
-      border-radius: 99px;
+      border-radius: var(--radius-pill);
     }
 
-    .quiz-layout {
+    .stage-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .quiz-layout.split {
+    .stage-grid.two-col {
       grid-template-columns: 1.05fr 0.95fr;
       align-items: start;
     }
 
-    @media (max-width: 820px) {
-      .quiz-layout.split {
+    @media (max-width: 840px) {
+      .stage-grid.two-col {
         grid-template-columns: 1fr;
       }
     }
 
-    .passage-box {
+    .story-panel {
       background: #FFFFFF;
-      border: 2px solid var(--line);
-      border-top: 6px solid var(--gold);
-      border-radius: 18px;
-      padding: 18px;
-      font-size: 1.04rem;
-      line-height: 1.68;
+      border: 2.5px solid var(--line);
+      border-top: 6px solid var(--sunny);
+      border-bottom: 5px solid #B6CCE8;
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      font-size: 1.02rem;
+      line-height: 1.65;
     }
 
-    .passage-tag {
+    .story-tag {
       display: inline-block;
-      background: var(--gold-soft);
-      color: #7A5800;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 99px;
-      margin-bottom: 8px;
+      background: var(--sunny-soft);
+      color: #7A5400;
+      border: 1.5px solid var(--sunny);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
-    .passage-title {
-      margin: 0 0 10px;
-      font-size: 1.25rem;
+    .story-title {
+      margin: 8px 0 10px;
+      font-size: 1.22rem;
       color: var(--navy);
     }
 
-    .passage-box p {
-      margin: 0 0 12px;
+    .story-panel p {
+      margin: 0 0 11px;
     }
 
-    .passage-box p:last-child {
+    .story-panel p:last-child {
       margin-bottom: 0;
     }
 
-    .question-box {
+    .q-panel {
       background: #FFFFFF;
-      border: 2px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
+      border: 2.5px solid var(--line);
+      border-bottom: 5px solid #B6CCE8;
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
     }
 
-    .q-meta {
+    .q-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
       flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
-    .skill-chip {
-      background: var(--sky);
+    .cat-tag {
+      background: #EAF3FF;
       color: var(--navy);
-      font-weight: 700;
+      border: 1.5px solid #C2D9F6;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #F4F9FF;
+      color: var(--navy);
+      border: 2px solid #BBD4F4;
+      border-bottom: 3px solid #96BBE9;
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
       font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 99px;
-    }
-
-    .audio-btn {
-      background: #F4F8FF;
-      border: 2px solid #BBD2F7;
-      color: var(--navy);
-      border-radius: 99px;
-      padding: 5px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .audio-btn:hover {
-      background: #E4EEFF;
+    .listen-btn:hover {
+      background: #E6F0FF;
     }
 
-    .q-title {
+    .q-prompt {
       margin: 6px 0 14px;
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       line-height: 1.42;
       color: var(--ink);
     }
 
-    .opt-btn {
+    .choice-btn {
       display: flex;
       align-items: center;
       gap: 12px;
       width: 100%;
-      min-height: 58px;
+      min-height: 54px;
       text-align: left;
       background: #FFFFFF;
-      border: 2px solid var(--line);
-      border-bottom: 4px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      font-size: 1.02rem;
       color: var(--ink);
+      border: 2.5px solid var(--line);
+      border-bottom: 4px solid #B6CCE8;
+      border-radius: 15px;
+      padding: 9px 14px;
+      margin-bottom: 9px;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: border-color 0.12s ease, background 0.12s ease;
+      transition: transform 0.06s ease, border-color 0.12s ease;
     }
 
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--navy);
-      background: #F5F9FF;
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--sky);
+      background: #F6FAFF;
     }
 
-    .opt-btn b {
-      flex: none;
-      width: 34px;
-      height: 34px;
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .choice-letter {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: var(--navy);
       color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
       display: grid;
       place-items: center;
-      font-size: 0.95rem;
+      flex: none;
     }
 
-    .opt-btn.ok {
+    .choice-btn.right {
       background: var(--ok-bg);
       border-color: var(--ok);
-      font-weight: 700;
+      border-bottom-color: var(--ok);
+      color: var(--ok);
     }
 
-    .opt-btn.ok b {
+    .choice-btn.right .choice-letter {
       background: var(--ok);
     }
 
-    .opt-btn.no {
+    .choice-btn.wrong {
       background: var(--no-bg);
       border-color: var(--no);
+      border-bottom-color: var(--no);
+      color: var(--no);
     }
 
-    .opt-btn.no b {
+    .choice-btn.wrong .choice-letter {
       background: var(--no);
     }
 
-    .opt-btn:disabled {
+    .choice-btn:disabled {
       cursor: default;
     }
 
-    .feedback-box {
+    .hint-box {
       border-radius: 14px;
-      padding: 14px 16px;
-      margin: 6px 0 12px;
-      font-size: 0.98rem;
+      padding: 12px 14px;
+      margin: 8px 0 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
     }
 
-    .feedback-box.ok {
+    .hint-box.right {
       background: var(--ok-bg);
-      color: #0F5132;
-      border: 2px solid #A3CFBB;
+      color: var(--ok);
+      border: 2px solid #8CE0B0;
     }
 
-    .feedback-box.no {
+    .hint-box.wrong {
       background: var(--no-bg);
-      color: #842029;
-      border: 2px solid #F1AEB5;
+      color: var(--no);
+      border: 2px solid #F5A3A3;
     }
 
-    .next-btn {
-      display: block;
+    .next-step-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
       background: var(--grass);
       color: #FFFFFF;
-      border: 2px solid var(--grass-dark);
-      border-bottom: 4px solid var(--grass-dark);
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 1.05rem;
-      font-weight: 700;
+      border: 2.5px solid var(--grass-dark);
+      border-bottom: 5px solid var(--grass-dark);
+      border-radius: var(--radius-btn);
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .next-btn:hover {
-      background: #1E8E4B;
+    .next-step-btn:hover {
+      background: #1FA354;
     }
 
-    .result-hero {
+    .summary-hero {
       text-align: center;
-      padding: 22px 16px;
+      padding: 18px 12px;
     }
 
-    .big-score {
-      font-size: 3rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 4px 0;
-    }
-
-    .level-badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 99px;
+    .summary-score {
+      font-family: "Fredoka", sans-serif;
+      font-size: 2.8rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
+      color: var(--navy);
+      margin: 6px 0;
     }
 
-    .lvl-pass {
+    .summary-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .summary-tag.pass {
       background: var(--ok-bg);
       color: var(--ok);
-      border: 2px solid #A3CFBB;
+      border: 2px solid #8CE0B0;
     }
 
-    .lvl-practice {
-      background: var(--gold-soft);
-      color: #7A5800;
-      border: 2px solid var(--gold);
+    .summary-tag.try {
+      background: var(--sunny-soft);
+      color: #7A5400;
+      border: 2px solid var(--sunny);
     }
 
-    .miss-row {
-      border-top: 1px solid var(--line);
-      padding: 10px 0;
-      font-size: 0.96rem;
+    .review-item {
+      border-top: 1.5px solid #E2ECF9;
+      padding: 9px 0;
+      font-size: 0.92rem;
     }
 
-    .fine-print {
+    .review-item:first-of-type {
+      border-top: 0;
+    }
+
+    .footer-note {
+      margin-top: 20px;
       color: var(--muted);
-      font-size: 0.84rem;
-      margin-top: 22px;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
 
-    .reset-link {
-      background: #FFFFFF;
-      border: 2px solid var(--line);
-      color: var(--muted);
-      border-radius: 99px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
+    .reset-btn {
       margin-top: 8px;
+      background: #FFFFFF;
+      color: var(--muted);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .reset-link:hover {
+    .reset-btn:hover {
       border-color: var(--no);
       color: var(--no);
     }
 
-    .modal-backdrop {
+    .dialog-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(23, 35, 60, 0.45);
+      background: rgba(20, 33, 61, 0.45);
       display: grid;
       place-items: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
-    .modal-card {
+    .dialog-box {
       background: #FFFFFF;
-      border-radius: 18px;
-      border: 2px solid var(--line);
-      max-width: 400px;
+      border: 2.5px solid var(--line);
+      border-bottom: 6px solid #B6CCE8;
+      border-radius: var(--radius-card);
+      max-width: 390px;
       width: 100%;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
     }
 
-    .modal-actions {
+    .dialog-btns {
       display: flex;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    .modal-actions button {
+    .dialog-btns button {
       flex: 1;
-      padding: 10px;
-      border-radius: 12px;
-      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-weight: 800;
       cursor: pointer;
       border: 2px solid var(--line);
-      background: #FFFFFF;
+      background: #F6FAFF;
+      color: var(--ink);
     }
 
-    .modal-actions button.danger {
+    .dialog-btns button.danger {
       background: var(--no);
       border-color: var(--no);
       color: #FFFFFF;
@@ -850,9 +956,23 @@
       };
       const detShuffle = (arr) => shuffleWith(arr, rnd);
       const liveShuffle = (arr) => shuffleWith(arr, Math.random);
-      const pickDistractors = (pool, count, excludeArr) => {
-        const ex = new Set(Array.isArray(excludeArr) ? excludeArr : [excludeArr]);
+      const pickDistractors = (pool, count, exclude) => {
+        const ex = new Set(Array.isArray(exclude) ? exclude : [exclude]);
         return detShuffle([...new Set(pool)].filter((v) => !ex.has(v))).slice(0, count);
+      };
+
+      const ICONS = {
+        mascot: `<svg viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7" fill="#FFFFFF"/><circle cx="9.5" cy="12" r="1.2" fill="#14213D"/><circle cx="14.5" cy="12" r="1.2" fill="#14213D"/><path d="M9.5 15.5c1.4 1.3 3.6 1.3 5 0"/><path d="M7 7l5-3 5 3"/></svg>`,
+        star: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>`,
+        bolt: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>`,
+        flame: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.5 3.5 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.4-4.7 3-6.5-.2 2.1.8 3.2 2 3.2 0-2.4 0-4.7 0-6.7z"/></svg>`,
+        buddy: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        play: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7-11-7z"/></svg>`,
+        test: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>`,
+        fix: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+        home: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>`,
+        speaker: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`,
+        next: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>`
       };
 
       const Q = [];
@@ -873,26 +993,26 @@
       }
 
       const AREAS = {
-        F: { title: "1. Hoosier Foundations & Word Parts", std: "Indiana 3rd Grade 1.RF.3 & 2.RF.2" },
-        V: { title: "2. 3rd Grade Vocabulary & Word Clues", std: "Indiana 3rd Grade 3.RC.11 & 3.RC.12" },
-        R: { title: "3. Indiana Stories & Nonfiction Reading", std: "Indiana 3rd Grade 3.RC.1 – 3.RC.8" }
+        F: { title: "Word Sounds & Word Parts", std: "Indiana Grade 3 • 1.RF.3 & 2.RF.2", zoneClass: "z-f" },
+        V: { title: "3rd Grade Word Power", std: "Indiana Grade 3 • 3.RC.11 & 3.RC.12", zoneClass: "z-v" },
+        R: { title: "Indiana Stories & Facts", std: "Indiana Grade 3 • 3.RC.1 – 3.RC.8", zoneClass: "z-r" }
       };
 
       const CATS = {
-        sounds: ["Vowel & Letter Sounds", "🔤", "F"],
-        syl: ["Counting Syllables", "👏", "F"],
-        aff: ["Prefixes & Suffixes", "🧩", "F"],
-        comp: ["Compound Words", "🔗", "F"],
-        plur: ["Singular & Plural Nouns", "📚", "F"],
-        spell: ["3rd Grade Spelling", "✏️", "F"],
-        cont: ["Contractions", "✂️", "F"],
-        homo: ["Homophones", "👂", "F"],
-        syn: ["Synonyms (Same Meaning)", "🟰", "V"],
-        ant: ["Antonyms (Opposites)", "↔️", "V"],
-        mm: ["Multiple-Meaning Words", "🔀", "V"],
-        ctx: ["Context Clues", "🔎", "V"],
-        story: ["Indiana Stories & Fables", "📖", "R"],
-        info: ["Indiana Nonfiction & Places", "🏛️", "R"]
+        sounds: ["Vowel Sounds", "VS", "F"],
+        syl: ["Syllable Beats", "SB", "F"],
+        aff: ["Prefixes & Suffixes", "PS", "F"],
+        comp: ["Compound Words", "CW", "F"],
+        plur: ["Plural Nouns", "PN", "F"],
+        spell: ["Indiana Spelling", "SP", "F"],
+        cont: ["Contractions", "CT", "F"],
+        homo: ["Homophones", "HM", "F"],
+        syn: ["Synonyms", "SY", "V"],
+        ant: ["Antonyms", "AN", "V"],
+        mm: ["Multiple Meanings", "MM", "V"],
+        ctx: ["Context Clues", "CC", "V"],
+        story: ["Indiana Stories", "ST", "R"],
+        info: ["Indiana Facts", "IN", "R"]
       };
 
       const SOUND_GROUPS = [
@@ -926,32 +1046,33 @@
             word,
             detShuffle(otherWords).slice(0, 3),
             null,
-            `Listen closely to the vowel sound inside "${word}".`
+            `Say "${word}" out loud and listen to its vowel sound.`
           );
         });
       });
 
       const SYLLABLES = [
-        ["dog", "1"], ["cat", "1"], ["frog", "1"], ["splash", "1"],
-        ["table", "2"], ["pencil", "2"], ["rabbit", "2"], ["sunshine", "2"],
-        ["garden", "2"], ["notebook", "2"], ["giraffe", "2"], ["spider", "2"],
-        ["mountain", "2"], ["popcorn", "2"], ["reread", "2"], ["basket", "2"],
-        ["butterfly", "3"], ["elephant", "3"], ["banana", "3"], ["computer", "3"],
-        ["umbrella", "3"], ["basketball", "3"], ["tomorrow", "3"], ["family", "3"],
-        ["important", "3"], ["beautiful", "3"], ["calendar", "3"], ["adventure", "3"],
-        ["dinosaur", "3"], ["hamburger", "3"], ["bicycle", "3"], ["telephone", "3"],
-        ["yesterday", "3"], ["kangaroo", "3"], ["strawberry", "3"], ["unhappy", "3"],
-        ["caterpillar", "4"], ["watermelon", "4"], ["helicopter", "4"], ["Indiana", "4"],
-        ["Indianapolis", "5"], ["Hoosier", "2"], ["cardinal", "3"], ["syrup", "2"]
+        ["corn", "1"], ["barn", "1"], ["dune", "1"], ["lake", "1"],
+        ["Hoosier", "2"], ["syrup", "2"], ["tulip", "2"], ["Wabash", "2"],
+        ["prairie", "2"], ["flint", "1"], ["farm", "1"], ["oak", "1"],
+        ["cardinal", "3"], ["limestone", "3"], ["valleys", "2"], ["maple", "2"],
+        ["pioneer", "3"], ["sandhill", "2"], ["harvest", "2"], ["river", "2"],
+        ["Indiana", "4"], ["Indianapolis", "5"], ["peony", "3"], ["covered", "2"],
+        ["forest", "2"], ["orchard", "2"], ["caverns", "2"], ["tractor", "2"],
+        ["prairies", "2"], ["bridges", "2"], ["Hoosiers", "2"], ["meadow", "2"],
+        ["blossom", "2"], ["autumn", "2"], ["winter", "2"], ["spring", "2"],
+        ["Jasper", "2"], ["Pulaski", "3"], ["Bedford", "2"], ["Brown County", "3"],
+        ["Monroe", "2"], ["Michigan", "3"], ["flatland", "2"], ["midwest", "2"]
       ];
       SYLLABLES.forEach(([word, count]) => {
+        const cleanWord = word.trim();
         add(
           "syl",
-          `Clap the word parts. How many syllables are in “${word}”?`,
+          `How many syllables are in the Indiana word “${cleanWord}”?`,
           count,
           pickDistractors(["1", "2", "3", "4", "5"], 3, count),
           null,
-          `Each syllable has one vowel sound when you say "${word}".`
+          `Clap or tap out each spoken vowel beat in “${cleanWord}”.`
         );
       });
 
@@ -977,19 +1098,19 @@
           const cleanAffix = affix.replace(/-/g, "");
           add(
             "aff",
-            `What is the base (root) word in “${fullWord}”?`,
+            `What is the base word in “${fullWord}”?`,
             base,
             [cleanAffix, ...pickDistractors(ALL_BASES, 2, [base, cleanAffix])],
             null,
-            `Remove "${affix}" from "${fullWord}" to find the base word "${base}".`
+            `Take off "${affix}" to see the base word "${base}".`
           );
           add(
             "aff",
-            `What does the word part “${affix}” mean in “${fullWord}”?`,
+            `What does “${affix}” mean in “${fullWord}”?`,
             meaning,
             pickDistractors(ALL_MEANINGS, 3, meaning),
             null,
-            `The affix "${affix}" means "${meaning}".`
+            `The word part "${affix}" means "${meaning}".`
           );
         });
       });
@@ -1009,11 +1130,11 @@
         const w0 = pickDistractors(COMPOUNDS.map((x) => x[0]), 1, p1);
         add(
           "comp",
-          `Which two smaller words make the compound word “${p1 + p2}”?`,
+          `Which two words make “${p1 + p2}”?`,
           `${p1} + ${p2}`,
           [`${p1} + ${w1[0]}`, `${w0[0]} + ${p2}`, `${p1} + ${w1[1]}`],
           null,
-          `A compound word joins two whole words: "${p1}" and "${p2}".`
+          `Put "${p1}" and "${p2}" together to make "${p1 + p2}".`
         );
       });
 
@@ -1047,11 +1168,11 @@
       PLURALS.forEach(([sing, plur, bad]) => {
         add(
           "plur",
-          `What is the correct plural form of “${sing}”?`,
+          `What is the plural of “${sing}”?`,
           plur,
           bad,
           null,
-          `More than one "${sing}" is spelled "${plur}".`
+          `The plural spelling for more than one "${sing}" is "${plur}".`
         );
       });
 
@@ -1090,11 +1211,11 @@
       SPELLING.forEach(([good, bad]) => {
         add(
           "spell",
-          "Which word is spelled correctly?",
+          "Which word is spelled the right way?",
           good,
           bad,
           null,
-          `The correct 3rd-grade spelling is "${good}".`
+          `Check the letter pattern: "${good}" is spelled right.`
         );
       });
 
@@ -1108,48 +1229,48 @@
       CONTRACTIONS.forEach(([shortForm, expanded]) => {
         add(
           "cont",
-          `Which two words make the contraction “${shortForm}”?`,
+          `Which two words make “${shortForm}”?`,
           expanded,
           pickDistractors(CONTRACTIONS.map((x) => x[1]), 3, expanded),
           null,
-          `The apostrophe replaces missing letters in "${expanded}".`
+          `"${shortForm}" is short for "${expanded}".`
         );
       });
 
       const HOMOPHONES = [
-        ["I can ___ a cardinal in the Indiana oak tree.", "see", ["sea", "saw", "say"]],
+        ["I can ___ a bright red cardinal in our Indiana backyard oak tree.", "see", ["sea", "saw", "say"]],
         ["Sailboats glide across Lake Michigan’s deep blue ___.", "sea", ["see", "say", "saw"]],
-        ["The 3rd graders hung ___ coats on the hooks.", "their", ["there", "they’re", "them"]],
-        ["Please set the heavy box over ___ by the door.", "there", ["their", "they’re", "where"]],
-        ["___ going to visit Conner Prairie in Indiana!", "They’re", ["Their", "There", "Where"]],
-        ["Maya adopted ___ fluffy kittens from the shelter.", "two", ["too", "to", "toe"]],
-        ["This winter coat is ___ small for me now.", "too", ["two", "to", "tow"]],
-        ["We walked ___ the public library after lunch.", "to", ["two", "too", "toe"]],
-        ["The bright ___ warmed the Hoosier playground.", "sun", ["son", "soon", "sum"]],
-        ["The happy puppy wagged its ___.", "tail", ["tale", "tall", "tell"]],
-        ["Grandpa told us an exciting ___ about pioneers.", "tale", ["tail", "tall", "tell"]],
-        ["Remember to ___ a warm jacket in January.", "wear", ["where", "were", "we’re"]],
-        ["___ did you put my Indiana history book?", "Where", ["Wear", "Were", "We’re"]],
-        ["Leo ate a juicy green ___ for his snack.", "pear", ["pair", "pare", "peer"]],
-        ["I need a new ___ of sneakers for gym class.", "pair", ["pear", "pare", "peer"]],
-        ["Do you ___ how to solve this 3rd-grade riddle?", "know", ["no", "now", "new"]],
-        ["Please ___ your full name at the top of the page.", "write", ["right", "ride", "white"]],
-        ["Turn ___ at the stop sign to reach the park.", "right", ["write", "ride", "light"]],
-        ["Our family ___ dinner together at six o’clock.", "ate", ["eight", "eat", "at"]],
-        ["A spider has ___ legs.", "eight", ["ate", "eat", "late"]],
-        ["The pitcher ___ a fastball across home plate.", "threw", ["through", "throw", "thorough"]],
-        ["The train chugged ___ the dark mountain tunnel.", "through", ["threw", "throw", "though"]],
-        ["Can you ___ the school bell ringing?", "hear", ["here", "her", "hair"]],
-        ["Come stand over ___ by the sunny window.", "here", ["hear", "her", "hair"]]
+        ["The Indiana 3rd graders hung ___ winter coats on the hooks.", "their", ["there", "they’re", "them"]],
+        ["Please set the heavy Indiana history box over ___ by the door.", "there", ["their", "they’re", "where"]],
+        ["___ going to visit Conner Prairie in Fishers, Indiana!", "They’re", ["Their", "There", "Where"]],
+        ["Maya adopted ___ fluffy kittens from an Indianapolis shelter.", "two", ["too", "to", "toe"]],
+        ["This winter coat is ___ small for me now in Indiana.", "too", ["two", "to", "tow"]],
+        ["We walked ___ the Indiana public library after lunch.", "to", ["two", "too", "toe"]],
+        ["The bright ___ warmed the Hoosier playground in spring.", "sun", ["son", "soon", "sum"]],
+        ["The happy farm puppy wagged its ___ in the barnyard.", "tail", ["tale", "tall", "tell"]],
+        ["Grandpa told us an exciting ___ about early Indiana pioneers.", "tale", ["tail", "tall", "tell"]],
+        ["Remember to ___ a warm jacket during January in Indiana.", "wear", ["where", "were", "we’re"]],
+        ["___ did you put my Indiana state symbols book?", "Where", ["Wear", "Were", "We’re"]],
+        ["Leo ate a juicy green ___ grown at an Indiana orchard.", "pear", ["pair", "pare", "peer"]],
+        ["I need a new ___ of gym shoes for Indiana recess.", "pair", ["pear", "pare", "peer"]],
+        ["Do you ___ how many counties are in Indiana?", "know", ["no", "now", "new"]],
+        ["Please ___ your full name at the top of your IREAD-3 sheet.", "write", ["right", "ride", "white"]],
+        ["Turn ___ at the corner to reach the Indiana park trail.", "right", ["write", "ride", "light"]],
+        ["Our Hoosier family ___ dinner together after the game.", "ate", ["eight", "eat", "at"]],
+        ["A woodland spider in Indiana has ___ legs.", "eight", ["ate", "eat", "late"]],
+        ["The pitcher ___ a fastball across home plate in Indiana.", "threw", ["through", "throw", "thorough"]],
+        ["The museum train chugged ___ the cool tunnel in Indiana.", "through", ["threw", "throw", "though"]],
+        ["Can you ___ the school bell ringing in our Indiana school?", "hear", ["here", "her", "hair"]],
+        ["Come stand over ___ by the sunny Indiana classroom window.", "here", ["hear", "her", "hair"]]
       ];
       HOMOPHONES.forEach(([sent, ans, bad]) => {
         add(
           "homo",
-          `Choose the word that fits the sentence: “${sent}”`,
+          `Choose the word that fits the Indiana sentence: “${sent}”`,
           ans,
           bad,
           null,
-          `"${ans}" is the spelling that matches the meaning of this sentence.`
+          `"${ans}" fits the meaning in this Indiana sentence.`
         );
       });
 
@@ -1165,8 +1286,8 @@
       ];
       const ALL_SYN_WORDS = SYNONYMS.flat();
       SYNONYMS.forEach(([a, b]) => {
-        add("syn", `Which word means the SAME, or almost the same, as “${a}”?`, b, pickDistractors(ALL_SYN_WORDS, 3, [a, b]), null, `"${a}" and "${b}" are synonyms.`);
-        add("syn", `Which word means the SAME, or almost the same, as “${b}”?`, a, pickDistractors(ALL_SYN_WORDS, 3, [a, b]), null, `"${b}" and "${a}" are synonyms.`);
+        add("syn", `Which word means the SAME as “${a}”?`, b, pickDistractors(ALL_SYN_WORDS, 3, [a, b]), null, `"${a}" and "${b}" mean almost the same thing.`);
+        add("syn", `Which word means the SAME as “${b}”?`, a, pickDistractors(ALL_SYN_WORDS, 3, [a, b]), null, `"${b}" and "${a}" mean almost the same thing.`);
       });
 
       const ANTONYMS = [
@@ -1180,85 +1301,85 @@
       ];
       const ALL_ANT_WORDS = ANTONYMS.flat();
       ANTONYMS.forEach(([a, b]) => {
-        add("ant", `Which word means the OPPOSITE of “${a}”?`, b, pickDistractors(ALL_ANT_WORDS, 3, [a, b]), null, `"${b}" is the opposite (antonym) of "${a}".`);
-        add("ant", `Which word means the OPPOSITE of “${b}”?`, a, pickDistractors(ALL_ANT_WORDS, 3, [a, b]), null, `"${a}" is the opposite (antonym) of "${b}".`);
+        add("ant", `Which word means the OPPOSITE of “${a}”?`, b, pickDistractors(ALL_ANT_WORDS, 3, [a, b]), null, `"${b}" is the opposite of "${a}".`);
+        add("ant", `Which word means the OPPOSITE of “${b}”?`, a, pickDistractors(ALL_ANT_WORDS, 3, [a, b]), null, `"${a}" is the opposite of "${b}".`);
       });
 
       const MULTI_MEANING = [
-        ["bat", "A brown bat flew out of the cave at dusk.", "a flying mammal", ["a wooden baseball stick", "a loud whistle", "a garden shovel"]],
-        ["bank", "We ate a picnic lunch on the grassy river bank.", "the land beside a river", ["a building that holds money", "a tall mountain", "a wooden bridge"]],
-        ["bark", "Rough bark covers the trunk of the oak tree.", "the outer covering of a tree", ["the loud sound a dog makes", "a green leaf", "a tree root"]],
-        ["ring", "Did you hear the school bell ring at eight o’clock?", "to make a clear chiming sound", ["jewelry worn on a finger", "a square box", "a playground swing"]],
-        ["watch", "We like to watch the cardinals at the bird feeder.", "to look at closely", ["a small clock worn on the wrist", "a pair of glasses", "a window curtain"]],
-        ["spring", "Flowers bloom in the spring after winter ends.", "the season after winter", ["a coiled piece of metal", "a cold snowstorm", "a falling leaf"]],
-        ["light", "This empty cardboard box is very light to carry.", "not heavy", ["a lamp that shines", "a dark shadow", "a thick blanket"]],
-        ["duck", "Remember to duck your head under the low tree branch!", "to bend down quickly", ["a bird that swims in a pond", "a wooden boat", "a tall fence"]],
-        ["rock", "Dad will rock the baby gently in the chair.", "to move back and forth", ["a hard stone on the ground", "a loud song", "a soft pillow"]],
-        ["nail", "Dad used a hammer to tap the nail into the board.", "a thin metal fastener", ["the hard tip of a finger", "a wooden ruler", "a paintbrush"]],
-        ["sink", "Put the dirty breakfast dishes in the kitchen sink.", "a washbasin with a faucet", ["to drop below water", "a kitchen stove", "a wooden table"]],
-        ["wave", "Always wave hello to your neighbors across the street.", "to move a hand back and forth", ["a tall swell of ocean water", "a loud shout", "a bicycle bell"]],
-        ["pitcher", "Pour cold lemonade from the glass pitcher.", "a container with a spout for pouring", ["a baseball player who throws", "a drinking straw", "a dinner plate"]],
-        ["trunk", "The elephant lifted a heavy log with its trunk.", "an elephant’s long nose", ["a large storage chest", "a car tire", "a bushy tail"]],
-        ["pen", "The farmer kept the pigs inside a wooden pen.", "a fenced yard for animals", ["a tool used for writing with ink", "a red barn", "a water bucket"]],
-        ["fan", "Turn on the electric fan to cool down the room.", "a machine that blows air", ["a person who cheers for a team", "a warm heater", "a window screen"]],
-        ["row", "We sat in the front row at the school play.", "a straight line of seats", ["to paddle a boat with oars", "a round table", "a stage curtain"]],
-        ["stamp", "Put a postage stamp on the corner of the envelope.", "a small mailing sticker", ["to stomp a foot loudly", "a paper clip", "a mailbox key"]],
-        ["fly", "A tiny fly landed on the sunny windowsill.", "a small winged insect", ["to soar through the sky", "a spider web", "a green leaf"]],
-        ["foot", "Use a ruler to measure one foot of red ribbon.", "a unit of 12 inches", ["the body part inside a shoe", "a pair of scissors", "a spool of thread"]],
-        ["note", "Write a thank-you note to your aunt for the gift.", "a short written message", ["a musical sound", "a stamped envelope", "a colorful drawing"]],
-        ["bolt", "A bright bolt of lightning flashed across the sky.", "a sudden streak of lightning", ["a sliding lock on a door", "a rumble of thunder", "a heavy raindrop"]]
+        ["bat", "A brown bat flew out of a southern Indiana cave at dusk.", "a flying mammal", ["a wooden baseball stick", "a loud whistle", "a garden shovel"]],
+        ["bank", "We ate a picnic lunch along the grassy Wabash River bank.", "the sloped land beside a river", ["a building that holds money", "a tall mountain", "a wooden bridge"]],
+        ["bark", "Rough bark covers the trunk of a tall Indiana tulip tree.", "the outer covering of a tree", ["the loud sound a dog makes", "a green leaf", "a tree root"]],
+        ["ring", "Did you hear the Indiana school bell ring at eight o’clock?", "to make a clear chiming sound", ["jewelry worn on a finger", "a square box", "a playground swing"]],
+        ["watch", "We like to watch red cardinals at our Indiana bird feeder.", "to look at closely", ["a small clock worn on the wrist", "a pair of glasses", "a window curtain"]],
+        ["spring", "Peonies and tulips bloom in Indiana in the spring.", "the season after winter", ["a coiled piece of metal", "a cold snowstorm", "a falling leaf"]],
+        ["light", "This empty cardboard box from the Indiana fair is light to carry.", "not heavy", ["a lamp that shines", "a dark shadow", "a thick blanket"]],
+        ["duck", "Remember to duck your head under the low Brown County branch!", "to bend down quickly", ["a bird that swims in a pond", "a wooden boat", "a tall fence"]],
+        ["rock", "Dad will rock the baby gently in our Indiana porch chair.", "to move back and forth", ["a hard stone on the ground", "a loud song", "a soft pillow"]],
+        ["nail", "Dad used a hammer to tap the nail into the Indiana barn board.", "a thin metal fastener", ["the hard tip of a finger", "a wooden ruler", "a paintbrush"]],
+        ["sink", "Put the dirty breakfast dishes in our Indiana kitchen sink.", "a washbasin with a faucet", ["to drop below water", "a kitchen stove", "a wooden table"]],
+        ["wave", "Always wave hello to your Hoosier neighbors across the street.", "to move a hand back and forth", ["a tall swell of ocean water", "a loud shout", "a bicycle bell"]],
+        ["pitcher", "Pour cold lemonade from the glass pitcher on our Indiana picnic table.", "a container with a spout for pouring", ["a baseball player who throws", "a drinking straw", "a dinner plate"]],
+        ["trunk", "At the Indianapolis Zoo, the elephant lifted hay with its trunk.", "an elephant’s long nose", ["a large storage chest", "a car tire", "a bushy tail"]],
+        ["pen", "The Indiana farmer kept the sheep inside a wooden pen.", "a fenced yard for animals", ["a tool used for writing with ink", "a red barn", "a water bucket"]],
+        ["fan", "Turn on the electric fan on a warm July day in Indiana.", "a machine that blows air", ["a person who cheers for a team", "a warm heater", "a window screen"]],
+        ["row", "We sat in the front row at our Indiana school play.", "a straight line of seats", ["to paddle a boat with oars", "a round table", "a stage curtain"]],
+        ["stamp", "Put a postage stamp on the letter to your cousin in Indiana.", "a small mailing sticker", ["to stomp a foot loudly", "a paper clip", "a mailbox key"]],
+        ["fly", "A tiny fly landed on the sunny Indiana windowsill.", "a small winged insect", ["to soar through the sky", "a spider web", "a green leaf"]],
+        ["foot", "Use a ruler to measure one foot of ribbon for the Indiana fair.", "a unit of 12 inches", ["the body part inside a shoe", "a pair of scissors", "a spool of thread"]],
+        ["note", "Write a thank-you note to your Indiana teacher.", "a short written message", ["a musical sound", "a stamped envelope", "a colorful drawing"]],
+        ["bolt", "A bright bolt of lightning flashed across the Indiana sky.", "a sudden streak of lightning", ["a sliding lock on a door", "a rumble of thunder", "a heavy raindrop"]]
       ];
       MULTI_MEANING.forEach(([word, sent, ans, bad]) => {
         add(
           "mm",
-          `Read: “${sent}” What does the word “${word}” mean in this sentence?`,
+          `Read: “${sent}” What does “${word}” mean in this Indiana sentence?`,
           ans,
           bad,
           null,
-          `In this sentence, "${word}" means "${ans}".`
+          `In this Indiana sentence, "${word}" means "${ans}".`
         );
       });
 
       const CONTEXT_CLUES = [
-        ["The desert is so arid that very few plants can grow without extra water.", "arid", "very dry", ["muddy and wet", "freezing cold", "windy"]],
-        ["The nocturnal owl sleeps during the sunny day and hunts for mice at night.", "nocturnal", "active at night", ["brightly colored", "unable to fly", "very noisy"]],
-        ["Because the glass ornament was fragile, it broke when it fell on the tile floor.", "fragile", "easily broken", ["very heavy", "made of rubber", "shiny and round"]],
-        ["A chameleon can camouflage itself by changing colors to match green leaves.", "camouflage", "hide by blending in", ["climb rapidly", "sleep upside down", "chirp loudly"]],
-        ["The frigid January air froze the puddles on the playground overnight.", "frigid", "freezing cold", ["warm and breezy", "dusty", "humid"]],
-        ["A beaver uses its sharp front teeth to gnaw through thick tree branches.", "gnaw", "chew steadily", ["leap over", "swim under", "paint"]],
-        ["The drowsy toddler rubbed his eyes and yawned before naptime.", "drowsy", "sleepy", ["hungry", "excited", "angry"]],
-        ["When the lights went out, we used a lantern to illuminate the dark hallway.", "illuminate", "light up", ["lock", "sweep", "measure"]],
-        ["Bees pollinate apple blossoms by carrying yellow dust from flower to flower.", "pollinate", "carry pollen to help plants make seeds", ["eat petals", "water roots", "build nests"]],
-        ["Bears hibernate in dens during winter, sleeping deeply until spring arrives.", "hibernate", "spend winter in a deep sleep", ["hunt for fish", "travel south", "gather acorns"]],
-        ["The jubilant crowd cheered and waved flags when their team won the trophy.", "jubilant", "full of joy", ["disappointed", "whispering", "exhausted"]],
-        ["Please discard your empty juice boxes in the recycling bin after lunch.", "discard", "throw away", ["refill", "wash", "hide"]],
-        ["The ancient oak tree had rings showing it was over three hundred years old.", "ancient", "very old", ["newly planted", "hollow", "short"]],
-        ["The hikers were exhausted after climbing the steep mountain trail all morning.", "exhausted", "very tired", ["energetic", "brave", "curious"]],
-        ["We must conserve water by turning off the faucet while brushing our teeth.", "conserve", "save and protect", ["waste", "spill", "boil"]],
-        ["The timid fawn stood frozen in the tall grass until the loud truck passed.", "timid", "shy and fearful", ["fierce", "clumsy", "playful"]],
-        ["Our teacher asked us to summarize the chapter in just three short sentences.", "summarize", "tell the main points briefly", ["copy every word", "draw a cover", "read aloud"]],
-        ["The torrential rain flooded the streets in less than twenty minutes.", "torrential", "heavy and pouring", ["light mist", "warm", "snowy"]],
-        ["The tranquil lake looked like a smooth mirror with not a single ripple.", "tranquil", "calm and peaceful", ["stormy", "muddy", "deep"]],
-        ["The vacant house on the corner had no furniture or people inside.", "vacant", "empty", ["crowded", "colorful", "wooden"]],
-        ["We observed the caterpillars spinning cocoons inside our classroom jar.", "observed", "watched carefully", ["fed", "released", "caught"]],
-        ["The courageous firefighter climbed the ladder to rescue the stranded kitten.", "courageous", "brave", ["nervous", "sleepy", "careless"]],
-        ["The scientist used a digital scale to make an accurate measurement.", "accurate", "exact and correct", ["wrong", "rough", "messy"]],
-        ["The enormous elephant sprayed cool water across its back with its trunk.", "enormous", "very large", ["tiny", "quiet", "fast"]],
-        ["Maya felt reluctant to jump off the high diving board for the first time.", "reluctant", "hesitant and unsure", ["eager", "proud", "silly"]],
-        ["The class will assemble in the gymnasium at noon for the school concert.", "assemble", "gather together", ["scatter", "whisper", "leave"]],
-        ["Please inspect your bicycle tires for air before riding down the trail.", "inspect", "look at closely", ["ignore", "paint", "wash"]],
-        ["A brief rain shower cooled the hot afternoon for just five minutes.", "brief", "short in time", ["endless", "freezing", "loud"]],
-        ["The swift rabbit darted into the bushes before the hawk could swoop down.", "swift", "very fast", ["slow", "sleepy", "heavy"]],
-        ["She gave a generous donation of twenty books to our school library.", "generous", "willing to share freely", ["selfish", "tiny", "late"]]
+        ["During a dry summer spell on an Indiana farm, arid soil needs extra watering.", "arid", "very dry", ["muddy and wet", "freezing cold", "windy"]],
+        ["The nocturnal barred owl in Indiana sleeps by day and hunts at night.", "nocturnal", "active at night", ["brightly colored", "unable to fly", "very noisy"]],
+        ["Because the glass keepsake from Indiana Dunes was fragile, we packed it carefully.", "fragile", "easily broken", ["very heavy", "made of rubber", "shiny and round"]],
+        ["A walking stick insect in an Indiana forest can camouflage itself like a twig.", "camouflage", "hide by blending in", ["climb rapidly", "sleep upside down", "chirp loudly"]],
+        ["The frigid January wind off Lake Michigan froze puddles overnight.", "frigid", "freezing cold", ["warm and breezy", "dusty", "humid"]],
+        ["An Indiana beaver uses its sharp teeth to gnaw through willow branches.", "gnaw", "chew steadily", ["leap over", "swim under", "paint"]],
+        ["The drowsy 3rd grader in Indianapolis yawned right before bedtime.", "drowsy", "sleepy", ["hungry", "excited", "angry"]],
+        ["When power flickered during an Indiana storm, a lantern helped illuminate the room.", "illuminate", "light up", ["lock", "sweep", "measure"]],
+        ["Honeybees in Indiana orchards pollinate apple blossoms from tree to tree.", "pollinate", "carry pollen to help plants make seeds", ["eat petals", "water roots", "build nests"]],
+        ["Indiana black bears hibernate in dens during cold winter months.", "hibernate", "spend winter in a deep sleep", ["hunt for fish", "travel south", "gather acorns"]],
+        ["The jubilant crowd in Indiana cheered when the 3rd-grade relay team finished.", "jubilant", "full of joy", ["disappointed", "whispering", "exhausted"]],
+        ["Please discard empty juice boxes in the recycling bin at your Indiana school.", "discard", "throw away", ["refill", "wash", "hide"]],
+        ["An ancient white oak in Indiana had rings showing it was over two centuries old.", "ancient", "very old", ["newly planted", "hollow", "short"]],
+        ["The hikers were exhausted after climbing steep trails in Brown County, Indiana.", "exhausted", "very tired", ["energetic", "brave", "curious"]],
+        ["Hoosiers conserve water by turning off the tap while brushing their teeth.", "conserve", "save and protect", ["waste", "spill", "boil"]],
+        ["A timid white-tailed deer in Indiana froze in the brush when a truck passed.", "timid", "shy and fearful", ["fierce", "clumsy", "playful"]],
+        ["Our 3rd-grade teacher asked us to summarize the Indiana history chapter briefly.", "summarize", "tell the main points briefly", ["copy every word", "draw a cover", "read aloud"]],
+        ["Torrential spring rain swelled creeks across southern Indiana.", "torrential", "heavy and pouring", ["light mist", "warm", "snowy"]],
+        ["The tranquil waters of a northern Indiana lake looked smooth as glass.", "tranquil", "calm and peaceful", ["stormy", "muddy", "deep"]],
+        ["The vacant barn lot down the Indiana road had no animals inside today.", "vacant", "empty", ["crowded", "colorful", "wooden"]],
+        ["Our 3rd-grade class observed monarch caterpillars in our Indiana classroom.", "observed", "watched carefully", ["fed", "released", "caught"]],
+        ["The courageous firefighter in Indiana helped keep our town safe.", "courageous", "brave", ["nervous", "sleepy", "careless"]],
+        ["The 3rd-grade science group took an accurate measurement of Indiana rainfall.", "accurate", "exact and correct", ["wrong", "rough", "messy"]],
+        ["An enormous harvest moon rose above the cornfields in Indiana.", "enormous", "very large", ["tiny", "quiet", "fast"]],
+        ["Sam felt reluctant to cross the high wooden footbridge in Indiana at first.", "reluctant", "hesitant and unsure", ["eager", "proud", "silly"]],
+        ["The 3rd graders will assemble in the Indiana school gym for assembly.", "assemble", "gather together", ["scatter", "whisper", "leave"]],
+        ["Always inspect your bike tires before riding Indiana’s Monon or Cardinal trails.", "inspect", "look at closely", ["ignore", "paint", "wash"]],
+        ["A brief summer shower cooled the warm Indiana afternoon for ten minutes.", "brief", "short in time", ["endless", "freezing", "loud"]],
+        ["A swift cottontail rabbit in Indiana darted under the hedge.", "swift", "very fast", ["slow", "sleepy", "heavy"]],
+        ["A generous family donated 3rd-grade books to our Indiana school library.", "generous", "willing to share freely", ["selfish", "tiny", "late"]]
       ];
       CONTEXT_CLUES.forEach(([sent, word, ans, bad]) => {
         add(
           "ctx",
-          `Read: “${sent}” Based on the clues in the sentence, what does “${word}” mean?`,
+          `Read: “${sent}” Using clues in the Indiana sentence, what does “${word}” mean?`,
           ans,
           bad,
           null,
-          `Use the other words in the sentence as clues to figure out "${word}".`
+          `Context clues in this Indiana sentence show "${word}" means "${ans}".`
         );
       });
 
@@ -1266,7 +1387,7 @@
         {
           id: "p_indiana",
           cat: "info",
-          tag: "Indiana Nonfiction • Geography & Symbols",
+          tag: "Indiana Facts • Geography & Symbols",
           title: "Welcome to the Hoosier State",
           body: [
             "Indiana is known as the Hoosier State. Its capital city is Indianapolis, located right in the center of the state. Every May, race fans visit Indianapolis to see the famous Indianapolis 500.",
@@ -1284,7 +1405,7 @@
         {
           id: "p_dunes",
           cat: "info",
-          tag: "Indiana Nonfiction • Earth Science",
+          tag: "Indiana Facts • Earth Science",
           title: "Sandy Hills at Indiana Dunes",
           body: [
             "Along the southern shore of Lake Michigan in northern Indiana rise giant hills of sand called dunes. Some dunes tower nearly 200 feet above the water! Over thousands of years, waves and strong lake winds piled the sand into tall ridges.",
@@ -1302,7 +1423,7 @@
         {
           id: "p_maple",
           cat: "info",
-          tag: "Indiana Nonfiction • Spring Traditions",
+          tag: "Indiana Facts • Spring Traditions",
           title: "From Indiana Maples to Sweet Syrup",
           body: [
             "In late February and early March, when Indiana days grow warm and nights stay freezing cold, sweet sap begins to move inside sugar maple trees.",
@@ -1320,7 +1441,7 @@
         {
           id: "p_wright",
           cat: "info",
-          tag: "Indiana Nonfiction • Biography",
+          tag: "Indiana Facts • Biography",
           title: "Wilbur Wright: Born on an Indiana Farm",
           body: [
             "Long before airplanes flew across the sky, two brothers dreamed of flight. Wilbur Wright was born on a small farm near Millville, Indiana, on April 16, 1867. Even as a boy, Wilbur loved watching how birds balanced in the wind.",
@@ -1338,7 +1459,7 @@
         {
           id: "p_wyandotte",
           cat: "info",
-          tag: "Indiana Nonfiction • Underground Wonders",
+          tag: "Indiana Facts • Underground Wonders",
           title: "Exploring Indiana’s Wyandotte Caves",
           body: [
             "Deep beneath the hills of southern Indiana lie cool stone rooms and winding tunnels called Wyandotte Caves. Long ago, Native Americans visited the caves to gather flint for tools and minerals.",
@@ -1356,7 +1477,7 @@
         {
           id: "p_covered",
           cat: "info",
-          tag: "Indiana Nonfiction • Landmarks",
+          tag: "Indiana Facts • Landmarks",
           title: "Why Indiana Has Covered Bridges",
           body: [
             "Indiana is famous for its historic wooden covered bridges, especially in Parke County. A covered bridge is a wooden bridge with a roof and siding over the roadway.",
@@ -1374,48 +1495,48 @@
         {
           id: "p_mitten",
           cat: "story",
-          tag: "3rd Grade Story • Kindness",
-          title: "The Red Mitten on Bus Four",
+          tag: "Indiana Story • Kindness",
+          title: "The Red Mitten on Hoosier Bus Four",
           body: [
-            "On a chilly Indiana morning, Jada spotted a bright red mitten tucked beside Seat Four on the school bus. She knew someone’s hand would get cold at recess without it.",
+            "On a chilly Indiana morning, Jada spotted a bright red mitten tucked beside Seat Four on her school bus. She knew a classmate’s hand would get cold at recess without it.",
             "Instead of leaving it on the floor, Jada slipped the mitten into her backpack so nobody would step on it. After school, she handed it to Mr. Davis, the bus driver.",
-            "The next morning, a first-grade boy grinned when he saw his missing mitten. “Thank you!” he cheered, giving Jada a high-five. Jada smiled all the way to her 3rd-grade classroom."
+            "The next morning, a first-grade boy grinned when he saw his missing mitten. “Thank you!” he cheered, giving Jada a high-five. Jada smiled all the way to her Indiana 3rd-grade classroom."
           ],
           qs: [
-            ["What is the main lesson (theme) of this story?", "Small acts of kindness make a big difference to others.", ["Buses are always cold.", "Red is the only good color.", "Backpacks are heavy."], "Jada’s helpful choice solves a classmate’s problem and brings smiles."],
-            ["Where did Jada find the red mitten?", "Beside Seat Four on the school bus", ["On the playground slide", "In the cafeteria", "Under her desk"], "Paragraph 1 says she spotted it beside Seat Four on the bus."],
+            ["What is the main lesson (theme) of this Indiana story?", "Small acts of kindness make a big difference to others.", ["Buses are always cold.", "Red is the only good color.", "Backpacks are heavy."], "Jada’s helpful choice solves a classmate’s problem and brings smiles."],
+            ["Where did Jada find the red mitten?", "Beside Seat Four on her school bus", ["On the playground slide", "In the cafeteria", "Under her desk"], "Paragraph 1 says she spotted it beside Seat Four on the bus."],
             ["Why did Jada put the mitten in her backpack during the day?", "So nobody would step on it before she gave it to the driver", ["Because she wanted to keep it", "Because it matched her shoes", "To hide it from her friends"], "Paragraph 2 explains she kept it safe so it wouldn’t get stepped on."],
             ["Who received the mitten after school?", "Mr. Davis, the bus driver", ["The school principal", "The art teacher", "A neighbor"], "Paragraph 2 states she handed it to Mr. Davis, the bus driver."],
-            ["How did Jada feel at the end of the story?", "Happy and proud", ["Angry and tired", "Nervous and shy", "Bored"], "She smiled all the way to her classroom after being thanked."]
+            ["How did Jada feel at the end of the story?", "Happy and proud", ["Angry and tired", "Nervous and shy", "Bored"], "She smiled all the way to her Indiana classroom after being thanked."]
           ]
         },
         {
           id: "p_pitcher",
           cat: "story",
-          tag: "3rd Grade Story • Honesty",
-          title: "The Broken Clay Pitcher",
+          tag: "Indiana Story • Honesty",
+          title: "The Broken Clay Pitcher in Bloomington",
           body: [
-            "Elena stared at the pieces of her grandmother’s painted clay pitcher on the kitchen floor. She had reached too fast for the cookie jar, and her elbow had knocked it off the counter.",
-            "“I could sweep the pieces into the trash and say I don’t know what happened,” Elena whispered. Grandma was outside watering the garden, and nobody else was inside.",
+            "Elena stared at the pieces of her grandmother’s painted clay pitcher on their Bloomington, Indiana kitchen floor. She had reached too fast for the cookie jar, and her elbow had knocked it off the counter.",
+            "“I could sweep the pieces into the trash and say I don’t know what happened,” Elena whispered. Grandma was outside watering the Indiana garden, and nobody else was inside.",
             "Elena took a deep breath, walked out to the porch, and told Grandma the truth. Grandma hugged Elena tightly. “Things can be glued back together, Elena. What matters most is that you were brave enough to be honest.”"
           ],
           qs: [
-            ["What lesson (theme) does this story teach?", "Telling the truth takes courage and matters more than hiding mistakes.", ["Cookies should stay on high shelves.", "Clay pitchers break easily.", "Gardening is tiring."], "Grandma’s words show that honesty is what matters most."],
+            ["What lesson (theme) does this Indiana story teach?", "Telling the truth takes courage and matters more than hiding mistakes.", ["Cookies should stay on high shelves.", "Clay pitchers break easily.", "Gardening is tiring."], "Grandma’s words show that honesty is what matters most."],
             ["How did the pitcher get broken?", "Elena’s elbow knocked it off the counter while reaching for cookies.", ["Grandma dropped it on the porch.", "A dog jumped on the table.", "The wind blew it down."], "Paragraph 1 explains how Elena’s elbow knocked it off."],
             ["Which words best describe Elena at the end?", "Honest and brave", ["Careless and angry", "Selfish and loud", "Sleepy and bored"], "Even though she was scared, she told the truth."],
-            ["Where was Grandma when the pitcher broke?", "Outside watering the garden", ["At the grocery store", "In the bedroom", "At a neighbor’s house"], "Paragraph 2 says Grandma was outside watering the garden."],
+            ["Where was Grandma when the pitcher broke?", "Outside watering the Indiana garden", ["At the grocery store", "In the bedroom", "At a neighbor’s house"], "Paragraph 2 says Grandma was outside watering the garden."],
             ["What will Elena and Grandma likely do next?", "Carefully glue the pieces back together", ["Throw the watering can away", "Never talk again", "Bury the pieces in the yard"], "Grandma notes that things can be glued back together."]
           ]
         },
         {
           id: "p_wind",
           cat: "story",
-          tag: "3rd Grade Fable • Wisdom",
-          title: "The North Wind and the Sun",
+          tag: "Indiana Fable • Wisdom",
+          title: "The Wabash Wind and the Sun",
           body: [
-            "One crisp autumn morning, the North Wind and the Sun argued over who was stronger. Just then, a traveler walked down the road wearing a thick wool coat.",
+            "One crisp autumn morning near the Wabash River in Indiana, the North Wind and the Sun argued over who was stronger. Just then, a traveler walked down the path wearing a thick wool coat.",
             "“Watch me blow that coat right off his back!” boasted the North Wind. He blew a freezing gust. Yet the harder the wind blew, the tighter the traveler wrapped his coat around himself.",
-            "At last, the North Wind gave up. Then the Sun shone with gentle, warm rays. Soon the traveler smiled, unbuttoned his coat, and rested under a shady tree."
+            "At last, the North Wind gave up. Then the Sun shone with gentle, warm rays. Soon the traveler smiled, unbuttoned his coat, and rested under a shady Indiana oak."
           ],
           qs: [
             ["What is the moral of this fable?", "Gentle warmth and kindness work better than harsh force.", ["Always wear a wool coat in fall.", "Wind blows faster than light.", "Trees give shade."], "The Sun succeeds gently where the Wind’s force failed."],
@@ -1428,10 +1549,10 @@
         {
           id: "p_fort",
           cat: "story",
-          tag: "3rd Grade Story • Problem Solving",
-          title: "Leo’s Indoor Star Show",
+          tag: "Indiana Story • Problem Solving",
+          title: "Leo’s Indoor Star Show in Fort Wayne",
           body: [
-            "Leo pressed his nose against the window and sighed. Thick gray clouds covered the night sky, hiding the meteor shower he had waited all month to see.",
+            "Leo pressed his nose against the window in Fort Wayne, Indiana, and sighed. Thick gray clouds covered the night sky, hiding the meteor shower he had waited all month to see.",
             "“Looks like the sky is closed tonight,” Leo muttered, setting his flashlight on the couch.",
             "His sister Maya walked in holding two blankets and a cardboard box. Using a pushpin, Maya poked tiny holes in the box in the shape of the Big Dipper. She draped a blanket over two chairs, crawled inside with Leo, and shone his flashlight through the holes onto the blanket ceiling. Bright pinprick stars twinkled above them, and Leo smiled."
           ],
@@ -1446,30 +1567,30 @@
         {
           id: "p_seed",
           cat: "story",
-          tag: "3rd Grade Mystery • Clues",
-          title: "The Missing Birdseed Mystery",
+          tag: "Indiana Mystery • Clues",
+          title: "The Missing Birdseed Mystery in Terre Haute",
           body: [
-            "Every morning, Noah filled the wooden bird feeder outside his window with sunflower seeds. Every afternoon, the feeder was empty—yet Noah rarely saw any birds near it!",
-            "“Something is eating those seeds,” Noah said. He sprinkled a ring of white flour around the feeder pole. The next morning, tiny hand-shaped footprints led from the oak tree straight to the pole!",
-            "Looking up, Noah spotted a plump gray squirrel hanging upside down, stuffing its cheeks with seeds. Noah moved the feeder to a smooth metal pole far from tree branches, and by afternoon, red cardinals were finally eating lunch."
+            "Every morning in Terre Haute, Indiana, Noah filled the wooden bird feeder outside his window with sunflower seeds. Every afternoon, the feeder was empty—yet Noah rarely saw any birds near it!",
+            "“Something is eating those seeds,” Noah said. He sprinkled a ring of white flour around the feeder pole. The next morning, tiny hand-shaped footprints led from the Indiana oak tree straight to the pole!",
+            "Looking up, Noah spotted a plump gray squirrel hanging upside down, stuffing its cheeks with seeds. Noah moved the feeder to a smooth metal pole far from tree branches, and by afternoon, bright red Indiana cardinals were finally eating lunch."
           ],
           qs: [
             ["How did Noah find out who took the birdseed?", "He sprinkled flour around the pole to see footprints.", ["He stayed awake all night.", "He asked his neighbor.", "He bought a bigger feeder."], "Paragraph 2 shows Noah using flour to spot footprints."],
             ["Who was eating the sunflower seeds?", "A gray squirrel", ["Red cardinals", "Blue jays", "A pet cat"], "Paragraph 3 reveals a plump gray squirrel hanging upside down."],
             ["How did Noah solve the problem at the end?", "He moved the feeder to a smooth metal pole away from branches.", ["He stopped buying seeds.", "He brought the feeder indoors.", "He sprayed the oak tree."], "Paragraph 3 says he moved it to a smooth metal pole."],
             ["Which words best describe Noah?", "Clever and observant", ["Lazy and careless", "Angry and impatient", "Shy and fearful"], "Noah uses clues like a detective and solves the puzzle."],
-            ["What happened after Noah moved the feeder?", "Red cardinals finally ate from the feeder.", ["The squirrel broke the pole.", "No birds visited again.", "The flour turned into mud."], "The final sentence says red cardinals were eating lunch."]
+            ["What happened after Noah moved the feeder?", "Red Indiana cardinals finally ate from the feeder.", ["The squirrel broke the pole.", "No birds visited again.", "The flour turned into mud."], "The final sentence says red cardinals were eating lunch."]
           ]
         },
         {
           id: "p_checkers",
           cat: "story",
-          tag: "3rd Grade Story • Perseverance",
-          title: "Grandpa’s Wooden Checkerboard",
+          tag: "Indiana Story • Perseverance",
+          title: "Grandpa’s Wooden Checkerboard in Lafayette",
           body: [
-            "Every Friday evening, Carlos and Grandpa played checkers on a smooth walnut board Grandpa had carved himself. Tonight, Carlos frowned because he had lost three games in a row.",
+            "Every Friday evening in Lafayette, Indiana, Carlos and Grandpa played checkers on a smooth walnut board Grandpa had carved himself. Tonight, Carlos frowned because he had lost three games in a row.",
             "“I’m terrible at this,” Carlos sighed. “You always trap my pieces before I see it coming.”",
-            "Grandpa smiled gently. “When I was your age, I lost almost every game until I learned one secret: before you move a piece, ask yourself what your opponent will do next.” On his next turn, Carlos paused, spotted a trap just in time, and moved to a safer square."
+            "Grandpa smiled gently. “When I was your age in Indiana, I lost almost every game until I learned one secret: before you move a piece, ask yourself what your opponent will do next.” On his next turn, Carlos paused, spotted a trap just in time, and moved to a safer square."
           ],
           qs: [
             ["Why was Carlos frowning at the beginning?", "He had lost three games of checkers in a row.", ["He wanted to go outside.", "A checker piece was missing.", "Grandpa forgot the rules."], "Paragraph 1 says he had lost three games in a row."],
@@ -1495,7 +1616,7 @@
 
       let state;
       try {
-        state = JSON.parse(localStorage.getItem("iread3_kid_v3"));
+        state = JSON.parse(localStorage.getItem("iread3_kid_v4"));
       } catch (e) {
         state = null;
       }
@@ -1506,219 +1627,200 @@
       state.name = state.name || "";
       state.stars = state.stars || 0;
       state.xp = state.xp || 0;
-      state.bestScorePct = state.bestScorePct || 0;
       state.streak = state.streak || 0;
       state.lastPlayDate = state.lastPlayDate || "";
 
-      const touchStreak = () => {
-        const today = todayKey();
-        if (state.lastPlayDate === today) return;
-        const yesterday = new Date(Date.now() - 86400000);
-        const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
-        if (state.lastPlayDate === yKey) {
-          state.streak += 1;
-        } else {
-          state.streak = 1;
-        }
-        state.lastPlayDate = today;
-      };
-
       const saveState = () => {
         try {
-          localStorage.setItem("iread3_kid_v3", JSON.stringify(state));
+          localStorage.setItem("iread3_kid_v4", JSON.stringify(state));
         } catch (e) {}
       };
 
+      const bumpStreak = () => {
+        const today = todayKey();
+        if (state.lastPlayDate === today) return;
+        const y = new Date(Date.now() - 86400000);
+        const yKey = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, "0")}-${String(y.getDate()).padStart(2, "0")}`;
+        state.streak = state.lastPlayDate === yKey ? state.streak + 1 : 1;
+        state.lastPlayDate = today;
+      };
+
       let session = null;
-      let showResetConfirm = false;
+      let confirmResetOpen = false;
 
       const allIds = () => Q.map((q) => q.id);
       const byCat = (cat) => Q.filter((q) => q.c === cat);
 
-      function pickSessionIds(poolIds, count) {
-        const unmastered = liveShuffle(poolIds.filter((id) => !state.mastered[id]));
-        const mastered = liveShuffle(poolIds.filter((id) => state.mastered[id]));
-        return [...unmastered, ...mastered].slice(0, count);
+      function pickIds(pool, limit) {
+        const fresh = liveShuffle(pool.filter((id) => !state.mastered[id]));
+        const done = liveShuffle(pool.filter((id) => state.mastered[id]));
+        return [...fresh, ...done].slice(0, limit);
       }
 
-      function buildBlueprint40() {
+      function buildTest40() {
         const fCats = ["sounds", "syl", "aff", "comp", "plur", "spell", "cont", "homo"];
         let fPool = [];
         fCats.forEach((c) => {
-          fPool = fPool.concat(pickSessionIds(byCat(c).map((q) => q.id), 2));
+          fPool = fPool.concat(pickIds(byCat(c).map((q) => q.id), 2));
         });
-        const fSelected = liveShuffle(fPool).slice(0, 12);
+        const fPart = liveShuffle(fPool).slice(0, 12);
 
         const vCats = ["syn", "ant", "mm", "ctx"];
         let vPool = [];
         vCats.forEach((c) => {
-          vPool = vPool.concat(pickSessionIds(byCat(c).map((q) => q.id), 3));
+          vPool = vPool.concat(pickIds(byCat(c).map((q) => q.id), 3));
         });
-        const vSelected = liveShuffle(vPool).slice(0, 12);
+        const vPart = liveShuffle(vPool).slice(0, 12);
 
-        const infoPassages = liveShuffle(PASSAGE_DATA.filter((p) => p.cat === "info")).slice(0, 2);
-        const storyPassages = liveShuffle(PASSAGE_DATA.filter((p) => p.cat === "story")).slice(0, 2);
-        let rSelected = [];
-        [...infoPassages, ...storyPassages].forEach((p) => {
-          const pQs = Q.filter((q) => q.p === p.id).map((q) => q.id).slice(0, 4);
-          rSelected = rSelected.concat(pQs);
+        const infoP = liveShuffle(PASSAGE_DATA.filter((p) => p.cat === "info")).slice(0, 2);
+        const storyP = liveShuffle(PASSAGE_DATA.filter((p) => p.cat === "story")).slice(0, 2);
+        let rPart = [];
+        [...infoP, ...storyP].forEach((p) => {
+          rPart = rPart.concat(Q.filter((q) => q.p === p.id).map((q) => q.id).slice(0, 4));
         });
 
-        return [...fSelected, ...vSelected, ...rSelected];
+        return [...fPart, ...vPart, ...rPart];
       }
 
-      function startSession(title, ids, examMode = false) {
+      function startSession(title, ids, exam = false) {
         if (window.speechSynthesis) window.speechSynthesis.cancel();
-        touchStreak();
+        bumpStreak();
         saveState();
         session = {
           title,
           ids,
           index: 0,
-          correctCount: 0,
-          answeredCount: 0,
-          xpEarned: 0,
-          examMode,
-          wrongIds: [],
+          rightCount: 0,
+          askedCount: 0,
+          xpGained: 0,
+          exam,
+          missedList: [],
           picked: null
         };
         renderQuiz();
+      }
+
+      function renderHeader() {
+        const level = Math.floor(state.xp / 100) + 1;
+        return `
+          <header class="kid-header">
+            <div class="kid-header-inner">
+              <div class="kid-brand">
+                <div class="mascot-badge">${ICONS.mascot}</div>
+                <div>
+                  <h1 class="kid-title">Hoosier Reading Quest</h1>
+                  <p class="kid-sub">Indiana Grade 3 IREAD-3 • ${Q.length} Questions</p>
+                </div>
+              </div>
+              <div class="kid-kpis">
+                <span class="toy-pill grape">${ICONS.bolt} Lvl ${level} • ${state.xp} XP</span>
+                <span class="toy-pill sunny">${ICONS.star} ${state.stars} Stars</span>
+                <span class="toy-pill coral">${ICONS.flame} ${state.streak}d</span>
+              </div>
+            </div>
+          </header>
+        `;
       }
 
       function renderHome() {
         session = null;
         const totalQ = Q.length;
         const masteredCount = Object.keys(state.mastered).length;
-        const missedIds = Object.keys(state.missed).map(Number);
         const pct = Math.round((masteredCount / totalQ) * 100);
-        const levelNum = Math.floor(state.xp / 100) + 1;
+        const fixIds = Object.keys(state.missed).map(Number);
 
-        const buddyMessages = [
-          "Pick a Hoosier skill path or jump into a 20-question quest to earn stars and XP!",
-          "Every right answer grows your 3rd-grade reading power and moves your progress bar forward!",
-          "Tap Read Question or Read Story anytime to hear words read out loud!"
-        ];
-        const buddyTip = buddyMessages[(masteredCount + state.stars) % buddyMessages.length];
+        let html = renderHeader();
+        html += `<main class="page">`;
 
-        let html = `
-          <header>
-            <div class="header-inner">
-              <h1>Indiana IREAD-3 Reading Adventure (${totalQ} Questions)</h1>
-              <p>500+ Bank Verified • Grade 3 Indiana Standards • Scores, Streaks &amp; Skill Progress</p>
-            </div>
-          </header>
-          <main>
-            <div class="card">
-              <div class="welcome-grid">
-                <div>
-                  <label class="field-label" for="studentName">
-                    ${state.name ? `Hi, ${esc(state.name)}! Level ${levelNum} Hoosier Reader` : "What is your name, 3rd-grade reader?"}
-                  </label>
-                  <input id="studentName" type="text" maxlength="24" value="${esc(state.name)}" placeholder="Type your name here..." />
-                </div>
-                <div class="star-badge">
-                  <strong>⭐ ${state.stars}</strong>
-                  <span>Stars Earned</span>
-                </div>
-              </div>
-
-              <div class="stats-strip">
-                <div class="stat-chip xp">
-                  <strong>⚡ ${state.xp} XP</strong>
-                  <span>Level ${levelNum}</span>
-                </div>
-                <div class="stat-chip streak">
-                  <strong>🔥 ${state.streak}</strong>
-                  <span>Day Streak</span>
-                </div>
-                <div class="stat-chip gold">
-                  <strong>🏆 ${state.bestScorePct}%</strong>
-                  <span>Best Score</span>
-                </div>
-                <div class="stat-chip">
-                  <strong>📚 ${masteredCount}/${totalQ}</strong>
-                  <span>Mastered</span>
-                </div>
-              </div>
-
-              <div class="meter-wrap">
-                <div class="meter-head">
-                  <span><strong>Overall Grade 3 Progress</strong> (${masteredCount} of ${totalQ} mastered)</span>
-                  <span><strong>${pct}%</strong></span>
-                </div>
-                <div class="meter"><i style="width:${pct}%"></i></div>
+        html += `
+          <section class="kid-card">
+            <div class="profile-row">
+              <div style="flex:1; min-width:220px;">
+                <label class="name-label" for="playerName">
+                  ${state.name ? `Hi, ${esc(state.name)}! Ready for Indiana reading?` : "What is your name, 3rd grader?"}
+                </label>
+                <input id="playerName" class="name-input" type="text" maxlength="24" value="${esc(state.name)}" placeholder="Type your name" />
               </div>
             </div>
 
-            <div class="buddy-banner">
-              <div class="buddy-avatar">🦌</div>
-              <div class="buddy-text">
-                <strong>Hoosier Reading Buddy says:</strong>
-                <small>${esc(buddyTip)}</small>
+            <div class="progress-box">
+              <div class="progress-top">
+                <span>Mastered: ${masteredCount} / ${totalQ}</span>
+                <span>${pct}%</span>
               </div>
+              <div class="big-bar"><i style="width:${pct}%"></i></div>
             </div>
+          </section>
 
-            <div class="action-grid">
-              <button class="action-btn" data-act="mix">
-                <span class="action-icon">🚀</span>
-                <div>
-                  <strong>Play 20-Question Quest</strong>
-                  <small>Fun Indiana mix • Instant tips &amp; +15 XP per answer</small>
-                </div>
-              </button>
-
-              <button class="action-btn secondary" data-act="test">
-                <span class="action-icon">📝</span>
-                <div>
-                  <strong>IREAD-3 Practice Test (40 Qs)</strong>
-                  <small>3rd-grade blueprint mix • Score report at the end</small>
-                </div>
-              </button>
-
-              ${
-                missedIds.length
-                  ? `<button class="action-btn review" data-act="fix">
-                      <span class="action-icon">🛠️</span>
-                      <div>
-                        <strong>Fix My Mistakes (${missedIds.length} questions)</strong>
-                        <small>Practice tricky questions again to earn bonus stars!</small>
-                      </div>
-                    </button>`
-                  : ""
-              }
+          <div class="guide-strip">
+            <div class="guide-icon">${ICONS.buddy}</div>
+            <div class="guide-copy">
+              <strong>Indiana 3rd Grade Reading Fun</strong>
+              <span>Tap any skill card below or start a quest. Every question gives instant score &amp; progress!</span>
             </div>
+          </div>
+
+          <div class="play-grid">
+            <button class="toy-btn go" data-act="mix">
+              <span class="toy-btn-badge">${ICONS.play}</span>
+              <div>
+                <strong>20-Question Quest</strong>
+                <small>Fun Indiana mix • +15 XP each</small>
+              </div>
+            </button>
+            <button class="toy-btn blue" data-act="test">
+              <span class="toy-btn-badge">${ICONS.test}</span>
+              <div>
+                <strong>IREAD-3 Practice Test</strong>
+                <small>40 questions • Score report at end</small>
+              </div>
+            </button>
+            ${
+              fixIds.length
+                ? `<button class="toy-btn fix" data-act="fix">
+                    <span class="toy-btn-badge">${ICONS.fix}</span>
+                    <div>
+                      <strong>Fix My Mistakes (${fixIds.length})</strong>
+                      <small>Try missed questions again to earn stars!</small>
+                    </div>
+                  </button>`
+                : ""
+            }
+          </div>
         `;
 
         Object.keys(AREAS).forEach((areaKey) => {
           const area = AREAS[areaKey];
           html += `
-            <div class="section-heading">
-              <h2>${area.title}</h2>
-              <span class="std-pill">${area.std}</span>
+            <div class="zone-banner ${area.zoneClass}">
+              <h2>${esc(area.title)}</h2>
+              <span class="zone-std">${esc(area.std)}</span>
             </div>
-            <div class="skill-grid">
+            <div class="sticker-grid">
           `;
 
           Object.keys(CATS)
-            .filter((catKey) => CATS[catKey][2] === areaKey)
-            .forEach((catKey) => {
-              const [label, icon] = CATS[catKey];
-              const list = byCat(catKey);
+            .filter((cKey) => CATS[cKey][2] === areaKey)
+            .forEach((cKey) => {
+              const [label, badgeText] = CATS[cKey];
+              const list = byCat(cKey);
               const done = list.filter((item) => state.mastered[item.id]).length;
               const catPct = Math.round((done / list.length) * 100);
-              const cStat = state.catStats[catKey] || { right: 0, total: 0 };
-              const accText = cStat.total > 0 ? `${Math.round((cStat.right / cStat.total) * 100)}% score` : "New";
-              const isCrown = catPct === 100;
+              const st = state.catStats[cKey] || { right: 0, total: 0 };
+              const acc = st.total > 0 ? Math.round((st.right / st.total) * 100) : null;
+              const isAllDone = done === list.length;
 
               html += `
-                <button class="skill-tile ${isCrown ? "mastered-crown" : ""}" data-act="cat" data-cat="${catKey}">
-                  <div class="skill-emoji">${isCrown ? "👑" : icon}</div>
-                  <div class="skill-info">
-                    <span class="skill-score-tag">${accText}</span>
-                    <strong>${label}</strong>
-                    <small>${done} of ${list.length} mastered</small>
+                <button class="sticker-card ${isAllDone ? "done-all" : ""}" data-act="cat" data-cat="${cKey}">
+                  <div class="sticker-token">${isAllDone ? "★" : esc(badgeText)}</div>
+                  <div class="sticker-body">
+                    <div class="sticker-top">
+                      <strong>${esc(label)}</strong>
+                      <span class="score-chip ${acc !== null && acc >= 70 ? "good" : ""}">${acc !== null ? `${acc}% score` : "Start"}</span>
+                    </div>
+                    <small>${done} / ${list.length} mastered (${catPct}%)</small>
                   </div>
-                  <div class="mini-meter"><i style="width:${catPct}%"></i></div>
+                  <div class="mini-bar"><i style="width:${catPct}%"></i></div>
                 </button>
               `;
             });
@@ -1727,25 +1829,22 @@
         });
 
         html += `
-            <p class="fine-print">
-              Built for 3rd-grade learners around Indiana Academic Standards (1.RF.3, 2.RF.2, 3.RC.1–3.RC.12) measured on IREAD-3.
-              Includes ${totalQ} interactive questions with read-aloud audio support.
-            </p>
-            <button class="reset-link" data-act="ask-reset">Reset Saved Progress</button>
-          </main>
+          <p class="footer-note">
+            Indiana Grade 3 IREAD-3 reading practice with ${totalQ} questions across phonics, vocabulary, stories, and Indiana facts.
+          </p>
+          <button class="reset-btn" data-act="ask-reset">Reset Progress</button>
+        </main>
         `;
 
-        if (showResetConfirm) {
+        if (confirmResetOpen) {
           html += `
-            <div class="modal-backdrop">
-              <div class="modal-card">
-                <h3 style="margin:0 0 8px; color:var(--navy);">Reset Progress?</h3>
-                <p style="margin:0; color:var(--muted); font-size:0.95rem;">
-                  This will clear your stars, XP, streak, and mastered questions on this device.
-                </p>
-                <div class="modal-actions">
-                  <button data-act="cancel-reset">Keep Progress</button>
-                  <button class="danger" data-act="confirm-reset">Yes, Reset</button>
+            <div class="dialog-backdrop">
+              <div class="dialog-box">
+                <h3 style="margin:0 0 6px; color:var(--navy);">Reset Progress?</h3>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">This clears your stars, XP, streak, and mastered questions.</p>
+                <div class="dialog-btns">
+                  <button data-act="cancel-reset">Cancel</button>
+                  <button class="danger" data-act="confirm-reset">Reset</button>
                 </div>
               </div>
             </div>
@@ -1758,52 +1857,51 @@
       function renderQuiz() {
         const q = Q[session.ids[session.index]];
         const total = session.ids.length;
-        const progressPct = Math.round((session.index / total) * 100);
-        const [catLabel, catIcon] = CATS[q.c];
+        const pct = Math.round((session.index / total) * 100);
+        const [catLabel] = CATS[q.c];
         const passage = q.p ? PASSAGES[q.p] : null;
         const letters = ["A", "B", "C", "D"];
 
-        let passageHtml = "";
-        if (passage) {
-          passageHtml = `
-            <article class="passage-box">
+        const storyHtml = passage
+          ? `
+            <article class="story-panel">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span class="passage-tag">${esc(passage.tag)}</span>
-                <button class="audio-btn" data-act="say-passage">🔊 Read Story</button>
+                <span class="story-tag">${esc(passage.tag)}</span>
+                <button class="listen-btn" data-act="say-story">${ICONS.speaker} Read Story</button>
               </div>
-              <h2 class="passage-title">${esc(passage.title)}</h2>
-              ${passage.body.map((para) => `<p>${esc(para)}</p>`).join("")}
+              <h2 class="story-title">${esc(passage.title)}</h2>
+              ${passage.body.map((p) => `<p>${esc(p)}</p>`).join("")}
             </article>
-          `;
-        }
+          `
+          : "";
 
         $("#app").innerHTML = `
-          <header class="quiz-bar">
-            <div class="quiz-bar-inner">
-              <button class="exit-btn" data-act="home">✕ Home</button>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${progressPct}%"></div>
+          <header class="quiz-kid-bar">
+            <div class="quiz-kid-inner">
+              <button class="home-pill-btn" data-act="home">${ICONS.home} Home</button>
+              <div class="track-wrap">
+                <div class="track-fill" style="width:${pct}%"></div>
               </div>
-              <span class="live-score-pill">Score: ${session.correctCount}/${session.answeredCount} • +${session.xpEarned} XP</span>
-              <span class="step-pill">${session.index + 1} / ${total}</span>
+              <span class="score-badge">Score: ${session.rightCount}/${session.askedCount}</span>
+              <span class="step-badge">${session.index + 1}/${total}</span>
             </div>
           </header>
 
-          <main class="${passage ? "wide" : ""}">
-            <div class="quiz-layout ${passage ? "split" : ""}">
-              ${passageHtml}
-              <div class="question-box">
-                <div class="q-meta">
-                  <span class="skill-chip">${catIcon} ${esc(catLabel)}</span>
-                  <button class="audio-btn" data-act="say-q">🔊 Read Question</button>
+          <main class="page ${passage ? "wide" : ""}">
+            <div class="stage-grid ${passage ? "two-col" : ""}">
+              ${storyHtml}
+              <section class="q-panel">
+                <div class="q-head">
+                  <span class="cat-tag">${esc(catLabel)}</span>
+                  <button class="listen-btn" data-act="say-q">${ICONS.speaker} Read Question</button>
                 </div>
-                <h2 class="q-title">${esc(q.q)}</h2>
+                <h2 class="q-prompt">${esc(q.q)}</h2>
                 <div>
                   ${q.o
                     .map(
                       (opt, idx) => `
-                      <button class="opt-btn" data-act="pick" data-idx="${idx}">
-                        <b>${letters[idx]}</b>
+                      <button class="choice-btn" data-act="pick" data-idx="${idx}">
+                        <span class="choice-letter">${letters[idx]}</span>
                         <span>${esc(opt)}</span>
                       </button>
                     `
@@ -1811,142 +1909,131 @@
                     .join("")}
                 </div>
                 <div id="feedbackArea"></div>
-              </div>
+              </section>
             </div>
           </main>
         `;
       }
 
-      function handleAnswer(idx) {
+      function handlePick(idx) {
         if (!session || session.picked !== null) return;
         const q = Q[session.ids[session.index]];
-        const isCorrect = idx === q.a;
+        const isRight = idx === q.a;
         session.picked = idx;
-        session.answeredCount += 1;
+        session.askedCount += 1;
 
-        const cStat = state.catStats[q.c] || { right: 0, total: 0 };
-        cStat.total += 1;
+        const st = state.catStats[q.c] || { right: 0, total: 0 };
+        st.total += 1;
 
-        if (isCorrect) {
-          cStat.right += 1;
-          session.correctCount++;
-          session.xpEarned += 15;
+        if (isRight) {
+          st.right += 1;
+          session.rightCount += 1;
+          session.xpGained += 15;
           state.xp += 15;
-          if (!state.mastered[q.id]) {
-            state.stars += 1;
-          }
+          if (!state.mastered[q.id]) state.stars += 1;
           state.mastered[q.id] = 1;
           delete state.missed[q.id];
         } else {
-          session.xpEarned += 5;
+          session.xpGained += 5;
           state.xp += 5;
           state.missed[q.id] = 1;
-          session.wrongIds.push(q.id);
+          session.missedList.push(q.id);
         }
-        state.catStats[q.c] = cStat;
+        state.catStats[q.c] = st;
         saveState();
 
-        if (session.examMode) {
-          advanceQuestion();
+        if (session.exam) {
+          goNext();
           return;
         }
 
-        document.querySelectorAll(".opt-btn").forEach((btn, i) => {
+        document.querySelectorAll(".choice-btn").forEach((btn, i) => {
           btn.disabled = true;
           if (i === q.a) {
-            btn.classList.add("ok");
-            btn.firstElementChild.textContent = "✓";
+            btn.classList.add("right");
+            btn.querySelector(".choice-letter").textContent = "✓";
           } else if (i === idx) {
-            btn.classList.add("no");
-            btn.firstElementChild.textContent = "✗";
+            btn.classList.add("wrong");
+            btn.querySelector(".choice-letter").textContent = "✕";
           }
         });
 
+        const isLast = session.index + 1 >= session.ids.length;
         const fb = $("#feedbackArea");
         fb.innerHTML = `
-          <div class="feedback-box ${isCorrect ? "ok" : "no"}">
-            <strong>${isCorrect ? "Awesome job! That’s correct! ⭐ +15 XP" : `Good try! The answer is “${esc(q.o[q.a])}”. (+5 XP for trying)`}</strong>
-            ${q.tip ? `<div style="margin-top:4px; font-weight:400;">${esc(q.tip)}</div>` : ""}
+          <div class="hint-box ${isRight ? "right" : "wrong"}">
+            <div>${isRight ? "Great job! Correct! (+15 XP)" : `Nice try! Answer: “${esc(q.o[q.a])}” (+5 XP)`}</div>
+            ${q.tip ? `<div style="font-weight:600; margin-top:4px;">${esc(q.tip)}</div>` : ""}
           </div>
-          <button class="next-btn" data-act="next">
-            ${session.index + 1 < session.ids.length ? "Next Question →" : "See My Score 🎉"}
+          <button class="next-step-btn" data-act="next">
+            <span>${isLast ? "See My Score" : "Next Question"}</span>
+            ${ICONS.next}
           </button>
         `;
-        fb.querySelector(".next-btn").focus();
+        fb.querySelector(".next-step-btn").focus();
       }
 
-      function advanceQuestion() {
+      function goNext() {
         if (window.speechSynthesis) window.speechSynthesis.cancel();
-        session.index++;
+        session.index += 1;
         if (session.index >= session.ids.length) {
-          renderResults();
+          renderSummary();
           return;
         }
         session.picked = null;
         renderQuiz();
       }
 
-      function renderResults() {
+      function renderSummary() {
         const total = session.ids.length;
-        const score = session.correctCount;
-        const pct = Math.round((score / total) * 100);
-        if (pct > state.bestScorePct) {
-          state.bestScorePct = pct;
-          saveState();
-        }
+        const right = session.rightCount;
+        const pct = Math.round((right / total) * 100);
         const passed = pct >= 70;
 
         $("#app").innerHTML = `
-          <header>
-            <div class="header-inner">
-              <h1>${esc(session.title)} Complete!</h1>
-              <p>${state.name ? `Way to go, ${esc(state.name)}!` : "Way to go, 3rd-grade reader!"}</p>
-            </div>
-          </header>
-          <main>
-            <div class="card result-hero">
-              <span class="level-badge ${passed ? "lvl-pass" : "lvl-practice"}">
-                ${pct >= 85 ? "🌟 Superstar Hoosier Reader!" : passed ? "✅ Great 3rd-Grade Score!" : "📚 Keep Building Your Score!"}
+          ${renderHeader()}
+          <main class="page">
+            <section class="kid-card summary-hero">
+              <span class="summary-tag ${passed ? "pass" : "try"}">
+                ${pct >= 85 ? "Super 3rd Grade Score!" : passed ? "Great Reading Work!" : "Keep Practicing!"}
               </span>
-              <div class="big-score">${score} / ${total} (${pct}%)</div>
-              <p style="margin:6px 0 0; color:var(--muted);">
-                Earned <strong>+${session.xpEarned} XP</strong> this round • Total: <strong>⭐ ${state.stars} Stars</strong> • <strong>⚡ ${state.xp} XP</strong>
+              <div class="summary-score">${right} / ${total} (${pct}%)</div>
+              <p style="margin:4px 0 0; color:var(--muted); font-weight:700;">
+                +${session.xpGained} XP earned • Total Stars: ${state.stars}
               </p>
-            </div>
+            </section>
 
             ${
-              session.wrongIds.length
-                ? `<div class="card">
-                    <h2 style="margin:0 0 8px; font-size:1.15rem; color:var(--navy);">Questions to Practice Again</h2>
-                    ${session.wrongIds
+              session.missedList.length
+                ? `<section class="kid-card">
+                    <h2 style="margin:0 0 8px; font-size:1.08rem; color:var(--navy);">Review These Questions</h2>
+                    ${session.missedList
                       .map((id) => {
                         const item = Q[id];
                         return `
-                          <div class="miss-row">
+                          <div class="review-item">
                             <div>${esc(item.q)}</div>
-                            <div style="color:var(--ok); font-weight:700; margin-top:2px;">
-                              ✓ Answer: ${esc(item.o[item.a])}
-                            </div>
+                            <div style="color:var(--ok); font-weight:800; margin-top:2px;">Answer: ${esc(item.o[item.a])}</div>
                           </div>
                         `;
                       })
                       .join("")}
-                  </div>
-                  <button class="action-btn" style="margin-bottom:12px;" data-act="retry-wrong">
-                    <span class="action-icon">🔁</span>
+                  </section>
+                  <button class="toy-btn go" style="margin-bottom:12px;" data-act="retry-missed">
+                    <span class="toy-btn-badge">${ICONS.fix}</span>
                     <div>
-                      <strong>Practice These ${session.wrongIds.length} Questions Again</strong>
-                      <small>Earn more stars and boost your score!</small>
+                      <strong>Practice Missed (${session.missedList.length})</strong>
+                      <small>Try again to earn more stars</small>
                     </div>
                   </button>`
                 : ""
             }
 
-            <button class="action-btn secondary" data-act="home">
-              <span class="action-icon">🏠</span>
+            <button class="toy-btn blue" data-act="home">
+              <span class="toy-btn-badge">${ICONS.home}</span>
               <div>
-                <strong>Back to Skill Path &amp; Dashboard</strong>
-                <small>Pick another Indiana 3rd-grade reading skill</small>
+                <strong>Back to Reading Skills</strong>
+                <small>Choose another Indiana 3rd-grade topic</small>
               </div>
             </button>
           </main>
@@ -1956,54 +2043,52 @@
       function speak(text) {
         if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
-        const clean = text.replace(/___/g, "blank").replace(/\s+/g, " ").trim();
-        const utter = new SpeechSynthesisUtterance(clean);
+        const utter = new SpeechSynthesisUtterance(text.replace(/___/g, "blank"));
         utter.rate = 0.88;
-        utter.pitch = 1.03;
+        utter.pitch = 1.02;
         window.speechSynthesis.speak(utter);
       }
 
       document.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-act]");
-        if (!btn) return;
-        const act = btn.dataset.act;
+        const target = e.target.closest("[data-act]");
+        if (!target) return;
+        const act = target.dataset.act;
 
         if (act === "home") {
           if (window.speechSynthesis) window.speechSynthesis.cancel();
           renderHome();
         } else if (act === "mix") {
-          startSession("20-Question Quest", pickSessionIds(allIds(), 20), false);
+          startSession("20-Question Quest", pickIds(allIds(), 20), false);
         } else if (act === "test") {
-          startSession("IREAD-3 Practice Test", buildBlueprint40(), true);
+          startSession("IREAD-3 Practice Test", buildTest40(), true);
         } else if (act === "fix") {
-          const missed = liveShuffle(Object.keys(state.missed).map(Number)).slice(0, 20);
-          startSession("Fix My Mistakes", missed, false);
+          const ids = liveShuffle(Object.keys(state.missed).map(Number)).slice(0, 20);
+          startSession("Fix My Mistakes", ids, false);
         } else if (act === "cat") {
-          const catKey = btn.dataset.cat;
-          const catIds = byCat(catKey).map((q) => q.id);
-          startSession(CATS[catKey][0], pickSessionIds(catIds, 10), false);
+          const catKey = target.dataset.cat;
+          const ids = byCat(catKey).map((q) => q.id);
+          startSession(CATS[catKey][0], pickIds(ids, 10), false);
         } else if (act === "pick") {
-          handleAnswer(Number(btn.dataset.idx));
+          handlePick(Number(target.dataset.idx));
         } else if (act === "next") {
-          advanceQuestion();
-        } else if (act === "retry-wrong") {
-          startSession("Review Practice", liveShuffle(session.wrongIds), false);
+          goNext();
+        } else if (act === "retry-missed") {
+          startSession("Review Practice", liveShuffle(session.missedList), false);
         } else if (act === "say-q") {
           const q = Q[session.ids[session.index]];
           const letters = ["A", "B", "C", "D"];
-          const spokenOpts = q.o.map((o, i) => `${letters[i]}. ${o}`).join(". ");
-          speak(`${q.q}. ${spokenOpts}`);
-        } else if (act === "say-passage") {
+          speak(`${q.q}. ${q.o.map((opt, i) => `${letters[i]}. ${opt}`).join(". ")}`);
+        } else if (act === "say-story") {
           const q = Q[session.ids[session.index]];
           if (q.p && PASSAGES[q.p]) {
             const p = PASSAGES[q.p];
             speak(`${p.title}. ${p.body.join(" ")}`);
           }
         } else if (act === "ask-reset") {
-          showResetConfirm = true;
+          confirmResetOpen = true;
           renderHome();
         } else if (act === "cancel-reset") {
-          showResetConfirm = false;
+          confirmResetOpen = false;
           renderHome();
         } else if (act === "confirm-reset") {
           state = {
@@ -2013,18 +2098,17 @@
             name: state.name,
             stars: 0,
             xp: 0,
-            bestScorePct: 0,
             streak: 0,
             lastPlayDate: ""
           };
           saveState();
-          showResetConfirm = false;
+          confirmResetOpen = false;
           renderHome();
         }
       });
 
       document.addEventListener("change", (e) => {
-        if (e.target && e.target.id === "studentName") {
+        if (e.target && e.target.id === "playerName") {
           state.name = e.target.value.trim();
           saveState();
           renderHome();
