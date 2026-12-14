@@ -1800,6 +1800,49 @@
         return VOCAB_BANK.filter((w) => w.week === vocabWeekFilter);
       }
 
+      function getFilteredPassages() {
+        const query = storySearch.trim().toLowerCase();
+        return PASSAGE_DATA.filter((p) => {
+          const matchesCat = storyFilter === "all" || p.cat === storyFilter;
+          if (!matchesCat) return false;
+          if (!query) return true;
+          return (
+            p.title.toLowerCase().includes(query) ||
+            p.tag.toLowerCase().includes(query) ||
+            String(p.level).includes(query) ||
+            p.body.some((para) => para.toLowerCase().includes(query))
+          );
+        });
+      }
+
+      function renderSkillGrid(catKeys, extraClass = "") {
+        return `<div class="tiles-grid">${catKeys
+          .map((catKey) => {
+            const meta = CATS[catKey];
+            if (!meta) return "";
+            const [label, code] = meta;
+            const catQs = byCat(catKey);
+            const done = catQs.filter((q) => state.mastered[q.id]).length;
+            const total = catQs.length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            const complete = total > 0 && done === total;
+            return `
+              <button class="skill-tile ${extraClass} ${complete ? "mastered" : ""}" data-act="cat" data-cat="${esc(catKey)}">
+                <div class="skill-top">
+                  <span class="code-badge">${esc(code)}</span>
+                  <span class="count-tag ${complete ? "complete" : ""}">${done}/${total}</span>
+                </div>
+                <div class="skill-body">
+                  <strong>${esc(label)}</strong>
+                  <small>${total} questions • ${pct}% mastered</small>
+                </div>
+                <div class="mini-bar"><i style="width:${pct}%"></i></div>
+              </button>
+            `;
+          })
+          .join("")}</div>`;
+      }
+
       function buildVocabQuizSet() {
         const source = getVocabWordsByWeek();
         const allDefs = VOCAB_BANK.map((w) => w.def);
