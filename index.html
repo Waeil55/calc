@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Hoosier Reading" />
-  <meta name="description" content="Indiana Grade 3 IREAD-3 Reading Adventure – Fun Learning reading practice, stories, printable PDFs, and progress." />
+  <meta name="description" content="Indiana Grade 3 IREAD-3 Reading Adventure – Fun Learning reading practice, stories, downloadable PDFs, and progress." />
   <title>Hoosier Reading Quest • Indiana IREAD-3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1621,7 +1621,7 @@
     }
 
     /* =====================================================================
-       PRINTABLE STORY + QUESTIONS + ANSWER KEY SHEET (PDF Export)
+       PRINTABLE STORY + QUESTIONS + ANSWER KEY SHEET (Fallback Print Mode)
        ===================================================================== */
     #printable-story-sheet {
       display: none;
@@ -1735,7 +1735,7 @@
         toastTimer = setTimeout(() => {
           toastMessage = "";
           renderToast();
-        }, 3200);
+        }, 3600);
       }
 
       function renderToast() {
@@ -1776,7 +1776,7 @@
         const manifestObj = {
           name: "Hoosier Reading Quest • Indiana IREAD-3",
           short_name: "Hoosier Reading",
-          description: "Fun Learning Indiana Grade 3 IREAD-3 reading practice, stories, printable PDFs, and progress.",
+          description: "Fun Learning Indiana Grade 3 IREAD-3 reading practice, stories, downloadable PDFs, and progress.",
           start_url: "./",
           scope: "./",
           display: "standalone",
@@ -1795,7 +1795,7 @@
 
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE_NAME = 'iread3-indiana-fun-v2';
+            const CACHE_NAME = 'iread3-indiana-fun-v3';
             self.addEventListener('install', (event) => {
               event.waitUntil(
                 caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
@@ -2055,7 +2055,7 @@
         R: {
           title: "Indiana Stories & Facts",
           std: "Indiana Grade 3 • 3.RC.1 – 3.RC.8",
-          desc: "Read leveled Indiana stories and nonfiction passages, or download any story + questions + answer key as an organized PDF for paper study.",
+          desc: "Read leveled Indiana stories and nonfiction passages, or download any story + questions + answer key directly as a PDF file.",
           badge: "Comprehension"
         }
       };
@@ -3009,7 +3009,7 @@
       });
 
       /* =====================================================================
-         ORGANIZED PDF / PRINTABLE STORY + QUESTIONS + ANSWER KEY GENERATOR
+         DIRECT PDF FILE BUILDER & DOWNLOADER (Generates a real .pdf Blob)
          ===================================================================== */
       function sanitizeFileNamePart(str) {
         return String(str || "")
@@ -3026,6 +3026,218 @@
         return `IREAD3-${typeFolder}-Level-${lvl}-${slug}-Story-and-Answers.pdf`;
       }
 
+      // Convert Unicode text into safe PDF WinAnsi / ASCII text for standard Type1 Helvetica PDF streams
+      function toPdfAscii(input) {
+        const map = {
+          "\u2018": "'",
+          "\u2019": "'",
+          "\u201c": '"',
+          "\u201d": '"',
+          "\u2013": "-",
+          "\u2014": "--",
+          "\u2022": "*",
+          "\u2026": "...",
+          "\u00a0": " "
+        };
+        let s = String(input || "");
+        for (const [k, v] of Object.entries(map)) {
+          s = s.split(k).join(v);
+        }
+        s = s.replace(/[^\x20-\x7E]/g, "-");
+        s = s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+        return s;
+      }
+
+      function wrapPdfText(text, maxChars) {
+        const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return [""];
+        const lines = [];
+        let current = "";
+        for (const w of words) {
+          const next = current ? `${current} ${w}` : w;
+          if (next.length <= maxChars) {
+            current = next;
+          } else {
+            if (current) lines.push(current);
+            current = w.length > maxChars ? w.slice(0, maxChars) : w;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function buildPdfBlobFromPassage(passage, storyQuestions, readerName) {
+        const PAGE_W = 612;
+        const PAGE_H = 792;
+        const MARGIN_X = 50;
+        const TOP_Y = 742;
+        const BOTTOM_Y = 54;
+
+        const pages = [[]];
+        let curPageIdx = 0;
+        let y = TOP_Y;
+
+        function addPage() {
+          pages.push([]);
+          curPageIdx = pages.length - 1;
+          y = TOP_Y;
+        }
+
+        function ensureSpace(neededHeight) {
+          if (y - neededHeight < BOTTOM_Y) {
+            addPage();
+          }
+        }
+
+        // ops: array of { y, x, font, size, text, r, g, b, ruleY }
+        function emitLine(text, font = "F1", size = 10.5, indent = 0, rgb = [0.06, 0.09, 0.16], lineGap = 14) {
+          ensureSpace(lineGap);
+          pages[curPageIdx].push({
+            x: MARGIN_X + indent,
+            y,
+            font,
+            size,
+            text: toPdfAscii(text),
+            r: rgb[0],
+            g: rgb[1],
+            b: rgb[2]
+          });
+          y -= lineGap;
+        }
+
+        function emitSectionHeader(title) {
+          ensureSpace(28);
+          y -= 6;
+          pages[curPageIdx].push({
+            x: MARGIN_X,
+            y: y + 12,
+            ruleWidth: PAGE_W - MARGIN_X * 2,
+            r: 0.11,
+            g: 0.31,
+            b: 0.85
+          });
+          emitLine(title, "F2", 12, 0, [0.11, 0.31, 0.85], 18);
+        }
+
+        // Header block on Page 1
+        emitLine("HOOSIER READING QUEST • INDIANA GRADE 3 IREAD-3 PACKET", "F2", 9.5, 0, [0.11, 0.31, 0.85], 14);
+        const titleLines = wrapPdfText(`Level ${passage.level}: ${passage.title}`, 64);
+        titleLines.forEach((tl) => emitLine(tl, "F2", 15.5, 0, [0.06, 0.09, 0.16], 20));
+        emitLine(`${passage.tag} • Reader: ${readerName}`, "F1", 9.5, 0, [0.28, 0.33, 0.41], 18);
+
+        // Part 1: Reading Passage
+        emitSectionHeader("PART 1: READING PASSAGE");
+        passage.body.forEach((para, idx) => {
+          const wrapped = wrapPdfText(`[${idx + 1}] ${para}`, 84);
+          wrapped.forEach((line) => emitLine(line, "F1", 10.5, 0, [0.06, 0.09, 0.16], 14.5));
+          y -= 5;
+        });
+
+        // Part 2: Questions
+        emitSectionHeader("PART 2: COMPREHENSION QUESTIONS");
+        const letters = ["A", "B", "C", "D"];
+        storyQuestions.forEach((qItem, qIdx) => {
+          ensureSpace(52);
+          const qLines = wrapPdfText(`Q${qIdx + 1}. ${qItem.q}`, 80);
+          qLines.forEach((ql) => emitLine(ql, "F2", 10.5, 0, [0.06, 0.09, 0.16], 14));
+          qItem.o.forEach((opt, oIdx) => {
+            const optLines = wrapPdfText(`(${letters[oIdx]}) ${opt}`, 78);
+            optLines.forEach((ol, li) =>
+              emitLine(li === 0 ? ol : `    ${ol}`, "F1", 10, 14, [0.2, 0.25, 0.33], 13.5)
+            );
+          });
+          y -= 6;
+        });
+
+        // Part 3: Answer Key on a fresh page
+        addPage();
+        emitLine("ANSWER KEY & TEXT EVIDENCE", "F2", 9.5, 0, [0.02, 0.47, 0.34], 14);
+        emitLine(`Level ${passage.level}: ${passage.title}`, "F2", 14, 0, [0.06, 0.09, 0.16], 20);
+
+        storyQuestions.forEach((qItem, qIdx) => {
+          ensureSpace(44);
+          const ansLetter = letters[qItem.a] || "A";
+          const ansText = qItem.o[qItem.a];
+          const qShort = wrapPdfText(`Q${qIdx + 1}. ${qItem.q}`, 82);
+          qShort.forEach((line) => emitLine(line, "F2", 10, 0, [0.06, 0.09, 0.16], 13.5));
+          const ansLines = wrapPdfText(`Correct Answer: (${ansLetter}) ${ansText}`, 78);
+          ansLines.forEach((line) => emitLine(line, "F2", 10, 10, [0.02, 0.47, 0.34], 13.5));
+          if (qItem.tip) {
+            const tipLines = wrapPdfText(`Clue: ${qItem.tip}`, 78);
+            tipLines.forEach((line) => emitLine(line, "F1", 9.5, 10, [0.28, 0.33, 0.41], 13));
+          }
+          y -= 6;
+        });
+
+        // Assemble PDF binary structure
+        const objects = [];
+        // 1: Catalog
+        objects.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+        // 2: Pages placeholder (filled after page obj IDs are known)
+        const pagesObjIndex = 1;
+        objects.push("");
+        // 3: Helvetica
+        objects.push("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n");
+        // 4: Helvetica-Bold
+        objects.push("4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n");
+
+        const pageObjIds = [];
+        let nextObjId = 5;
+
+        pages.forEach((pageOps) => {
+          const pageObjId = nextObjId++;
+          const contentObjId = nextObjId++;
+          pageObjIds.push(pageObjId);
+
+          let streamCmds = "";
+          pageOps.forEach((op) => {
+            if (typeof op.ruleWidth === "number") {
+              streamCmds += `${op.r.toFixed(2)} ${op.g.toFixed(2)} ${op.b.toFixed(2)} RG 1.5 w ${op.x} ${op.y} m ${op.x + op.ruleWidth} ${op.y} l S\n`;
+            } else {
+              streamCmds += `BT /${op.font} ${op.size} Tf ${op.r.toFixed(2)} ${op.g.toFixed(2)} ${op.b.toFixed(2)} rg 1 0 0 1 ${op.x} ${op.y.toFixed(1)} Tm (${op.text}) Tj ET\n`;
+            }
+          });
+
+          const pageObjStr = `${pageObjId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentObjId} 0 R >>\nendobj\n`;
+          const contentObjStr = `${contentObjId} 0 obj\n<< /Length ${streamCmds.length} >>\nstream\n${streamCmds}endstream\nendobj\n`;
+
+          objects.push(pageObjStr);
+          objects.push(contentObjStr);
+        });
+
+        objects[pagesObjIndex] = `2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageObjIds.length} >>\nendobj\n`;
+
+        let pdfString = "%PDF-1.4\n";
+        const offsets = [0];
+        for (let i = 0; i < objects.length; i++) {
+          offsets.push(pdfString.length);
+          pdfString += objects[i];
+        }
+        const xrefStart = pdfString.length;
+        pdfString += `xref\n0 ${objects.length + 1}\n`;
+        pdfString += "0000000000 65535 f \n";
+        for (let i = 1; i <= objects.length; i++) {
+          pdfString += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+        }
+        pdfString += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`;
+
+        return new Blob([pdfString], { type: "application/pdf" });
+      }
+
+      function triggerBrowserDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        setTimeout(() => {
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        }, 1500);
+      }
+
       function prepareAndPrintStoryPdf(storyId) {
         const passage = PASSAGE_DATA.find((p) => p.id === storyId);
         if (!passage) return;
@@ -3037,96 +3249,102 @@
         const suggestedFilename = getOrganizedPdfFileName(passage);
         const letters = ["A", "B", "C", "D"];
 
-        const sheetEl = document.getElementById("printable-story-sheet");
-        if (!sheetEl) return;
+        try {
+          const pdfBlob = buildPdfBlobFromPassage(passage, storyQuestions, readerName);
+          triggerBrowserDownload(pdfBlob, suggestedFilename);
+          showToast(`Downloaded "${suggestedFilename}" (Story + Questions + Answer Key)`);
+        } catch (err) {
+          // Fallback to printable sheet + print dialog if Blob download is blocked
+          const sheetEl = document.getElementById("printable-story-sheet");
+          if (!sheetEl) return;
 
-        sheetEl.innerHTML = `
-          <div class="print-doc-header">
-            <div>
-              <div style="font-size:9pt; font-weight:800; color:#1D4ED8; letter-spacing:0.05em;">
-                HOOSIER READING QUEST • INDIANA GRADE 3 IREAD-3 STUDY PACKET
-              </div>
-              <h1 style="font-size:16pt; margin:3px 0 2px; color:#0F172A;">
-                Level ${passage.level}: ${esc(passage.title)}
-              </h1>
-              <div style="font-size:9.5pt; color:#475569; font-weight:600;">
-                ${esc(passage.tag)}
-              </div>
-            </div>
-            <div class="print-doc-meta">
-              <div><strong>Packet Code:</strong> ${esc(organizedCode)}</div>
-              <div><strong>Reader:</strong> ${esc(readerName)}</div>
-              <div><strong>PDF Name:</strong> ${esc(suggestedFilename)}</div>
-            </div>
-          </div>
-
-          <div class="print-section-title">Part 1: Reading Passage</div>
-          ${passage.body.map((para, idx) => `<p class="print-story-para"><strong>[${idx + 1}]</strong> ${esc(para)}</p>`).join("")}
-
-          <div class="print-section-title">Part 2: Comprehension Questions (Write or Circle Your Choice)</div>
-          ${storyQuestions
-            .map(
-              (qItem, qIdx) => `
-              <div class="print-q-block">
-                <div class="print-q-text">Q${qIdx + 1}. ${esc(qItem.q)}</div>
-                ${qItem.o
-                  .map((opt, oIdx) => `<div class="print-opt-item">( ${letters[oIdx]} ) ${esc(opt)}</div>`)
-                  .join("")}
-              </div>
-            `
-            )
-            .join("")}
-
-          <div class="print-answer-key-page">
+          sheetEl.innerHTML = `
             <div class="print-doc-header">
               <div>
-                <div style="font-size:9pt; font-weight:800; color:#047857; letter-spacing:0.05em;">
-                  ORGANIZED ANSWER KEY &amp; TEXT EVIDENCE
+                <div style="font-size:9pt; font-weight:800; color:#1D4ED8; letter-spacing:0.05em;">
+                  HOOSIER READING QUEST • INDIANA GRADE 3 IREAD-3 STUDY PACKET
                 </div>
-                <h2 style="font-size:14.5pt; margin:3px 0 0; color:#0F172A;">
-                  Answer Key — Level ${passage.level}: ${esc(passage.title)}
-                </h2>
+                <h1 style="font-size:16pt; margin:3px 0 2px; color:#0F172A;">
+                  Level ${passage.level}: ${esc(passage.title)}
+                </h1>
+                <div style="font-size:9.5pt; color:#475569; font-weight:600;">
+                  ${esc(passage.tag)}
+                </div>
               </div>
               <div class="print-doc-meta">
-                <div><strong>Category:</strong> ${esc(typeLabel)}</div>
-                <div><strong>Total Questions:</strong> ${storyQuestions.length}</div>
+                <div><strong>Packet Code:</strong> ${esc(organizedCode)}</div>
+                <div><strong>Reader:</strong> ${esc(readerName)}</div>
+                <div><strong>PDF Name:</strong> ${esc(suggestedFilename)}</div>
               </div>
             </div>
 
+            <div class="print-section-title">Part 1: Reading Passage</div>
+            ${passage.body.map((para, idx) => `<p class="print-story-para"><strong>[${idx + 1}]</strong> ${esc(para)}</p>`).join("")}
+
+            <div class="print-section-title">Part 2: Comprehension Questions (Write or Circle Your Choice)</div>
             ${storyQuestions
-              .map((qItem, qIdx) => {
-                const ansLetter = letters[qItem.a] || "A";
-                const ansText = qItem.o[qItem.a];
-                return `
-                  <div class="print-ans-item">
-                    <div style="font-weight:800; color:#0F172A;">
-                      Q${qIdx + 1}: ${esc(qItem.q)}
-                    </div>
-                    <div style="font-weight:800; color:#047857; margin-top:4px;">
-                      Correct Answer: (${ansLetter}) ${esc(ansText)}
-                    </div>
-                    ${
-                      qItem.tip
-                        ? `<div style="font-size:9.5pt; color:#334155; margin-top:3px;"><strong>Clue / Explanation:</strong> ${esc(qItem.tip)}</div>`
-                        : ""
-                    }
-                  </div>
-                `;
-              })
+              .map(
+                (qItem, qIdx) => `
+                <div class="print-q-block">
+                  <div class="print-q-text">Q${qIdx + 1}. ${esc(qItem.q)}</div>
+                  ${qItem.o
+                    .map((opt, oIdx) => `<div class="print-opt-item">( ${letters[oIdx]} ) ${esc(opt)}</div>`)
+                    .join("")}
+                </div>
+              `
+              )
               .join("")}
-          </div>
-        `;
 
-        const prevTitle = document.title;
-        document.title = suggestedFilename.replace(/\.pdf$/i, "");
-        showToast(`PDF Ready: Save as "${suggestedFilename}" in your print/PDF dialog`);
+            <div class="print-answer-key-page">
+              <div class="print-doc-header">
+                <div>
+                  <div style="font-size:9pt; font-weight:800; color:#047857; letter-spacing:0.05em;">
+                    ORGANIZED ANSWER KEY &amp; TEXT EVIDENCE
+                  </div>
+                  <h2 style="font-size:14.5pt; margin:3px 0 0; color:#0F172A;">
+                    Answer Key — Level ${passage.level}: ${esc(passage.title)}
+                  </h2>
+                </div>
+                <div class="print-doc-meta">
+                  <div><strong>Category:</strong> ${esc(typeLabel)}</div>
+                  <div><strong>Total Questions:</strong> ${storyQuestions.length}</div>
+                </div>
+              </div>
 
-        setTimeout(() => {
-          window.print();
+              ${storyQuestions
+                .map((qItem, qIdx) => {
+                  const ansLetter = letters[qItem.a] || "A";
+                  const ansText = qItem.o[qItem.a];
+                  return `
+                    <div class="print-ans-item">
+                      <div style="font-weight:800; color:#0F172A;">
+                        Q${qIdx + 1}: ${esc(qItem.q)}
+                      </div>
+                      <div style="font-weight:800; color:#047857; margin-top:4px;">
+                        Correct Answer: (${ansLetter}) ${esc(ansText)}
+                      </div>
+                      ${
+                        qItem.tip
+                          ? `<div style="font-size:9.5pt; color:#334155; margin-top:3px;"><strong>Clue / Explanation:</strong> ${esc(qItem.tip)}</div>`
+                          : ""
+                      }
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          `;
+
+          const prevTitle = document.title;
+          document.title = suggestedFilename.replace(/\.pdf$/i, "");
+          showToast(`Save as "${suggestedFilename}" in your print/PDF dialog`);
           setTimeout(() => {
-            document.title = prevTitle;
-          }, 500);
-        }, 80);
+            window.print();
+            setTimeout(() => {
+              document.title = prevTitle;
+            }, 500);
+          }, 80);
+        }
       }
 
       const todayKey = () => {
@@ -3673,7 +3891,7 @@
                   <div class="mini-bar"><i style="width:${pPct}%"></i></div>
                   <div class="story-card-actions">
                     <button class="mini-pill-btn" data-act="story-set" data-story="${esc(p.id)}">${ICONS.play} Practice</button>
-                    <button class="pdf-pill-btn" data-act="download-story-pdf" data-story="${esc(p.id)}" title="Download organized PDF: ${esc(pdfName)}">${ICONS.pdf} PDF</button>
+                    <button class="pdf-pill-btn" data-act="download-story-pdf" data-story="${esc(p.id)}" title="Download PDF: ${esc(pdfName)}">${ICONS.pdf} PDF</button>
                   </div>
                 </div>
               `;
@@ -3755,7 +3973,7 @@
             <button class="pastel-tile sky" data-act="open-section" data-sec="R">
               <div class="pastel-tile-text">
                 <strong>Indiana Stories</strong>
-                <small>Leveled tales, questions &amp; printable PDF packets.</small>
+                <small>Leveled tales, questions &amp; downloadable PDF packets.</small>
                 <em>${rDone}/${rTotal} mastered</em>
               </div>
               <div class="pastel-art-box" aria-hidden="true">${ICONS.shapeSky}</div>
@@ -3778,7 +3996,7 @@
                 ${state.name ? `Ready for today’s adventure, ${esc(state.name)}?` : "Kids-focused Indiana reading studio"}
               </h2>
               <p class="hero-desc">
-                Personalize your reader name, jump into a 20-question quest, download any story + answers PDF for paper study, or fix missed items.
+                Personalize your reader name, jump into a 20-question quest, download any story + answers PDF directly, or fix missed items.
               </p>
 
               <label class="name-field-label" for="playerName">Reader Name</label>
@@ -3883,7 +4101,7 @@
                 <span class="reading-badge">${esc(passage.tag)}</span>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   <button class="mini-pill-btn" data-act="say-story">${ICONS.speaker} Read Passage</button>
-                  <button class="pdf-pill-btn" data-act="download-story-pdf" data-story="${esc(q.p)}">${ICONS.pdf} Story + Answers PDF</button>
+                  <button class="pdf-pill-btn" data-act="download-story-pdf" data-story="${esc(q.p)}">${ICONS.pdf} Download PDF</button>
                 </div>
               </div>
               <h2 class="reading-title">${esc(passage.title)}</h2>
