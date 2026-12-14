@@ -1959,17 +1959,21 @@
             const pct = total ? Math.round((done / total) * 100) : 0;
             const complete = total > 0 && done === total;
             return `
-              <button class="skill-tile clickable ${extraClass} ${complete ? "mastered" : ""}" data-act="cat" data-cat="${esc(catKey)}">
+              <div class="skill-tile ${extraClass} ${complete ? "mastered" : ""}">
                 <div class="skill-top">
                   <span class="code-badge">${esc(code)}</span>
                   <span class="count-tag ${complete ? "complete" : ""}">${done}/${total}</span>
                 </div>
-                <div class="skill-body">
+                <div class="skill-body clickable" style="cursor:pointer;" data-act="cat" data-cat="${esc(catKey)}">
                   <strong>${esc(label)}</strong>
                   <small>${total} questions • ${pct}% mastered</small>
                 </div>
                 <div class="mini-bar"><i style="width:${pct}%"></i></div>
-              </button>
+                <div class="story-card-actions">
+                  <button class="mini-pill-btn" data-act="cat" data-cat="${esc(catKey)}">${ICONS.play} Practice</button>
+                  <button class="pdf-pill-btn" data-act="download-cat-pdf" data-cat="${esc(catKey)}" title="Download PDF Packet + Answer Key">${ICONS.pdf} PDF</button>
+                </div>
+              </div>
             `;
           })
           .join("")}</div>`;
@@ -2037,19 +2041,19 @@
         F: {
           title: "Word Sounds & Word Parts",
           std: "Indiana Grade 3 • 1.RF.3 & 2.RF.2",
-          desc: "Practice vowel patterns, syllable beats, prefixes, suffixes, compounds, plurals, spelling, contractions, and homophones.",
+          desc: "Practice vowel patterns, syllable beats, prefixes, suffixes, compounds, plurals, spelling, contractions, and homophones — or download any topic PDF.",
           badge: "Foundations"
         },
         V: {
           title: "3rd Grade Word Power",
           std: "Indiana Grade 3 • 3.RC.11 & 3.RC.12",
-          desc: "Build vocabulary with synonyms, antonyms, multiple-meaning words, and context clues in Indiana sentences.",
+          desc: "Build vocabulary with synonyms, antonyms, multiple-meaning words, and context clues — or download any topic PDF.",
           badge: "Vocabulary"
         },
         W: {
           title: "Words & Vocabulary Studio",
           std: "Weekly Word Bank • Word List, Flashcards, Smart Review, Quiz & Workbook",
-          desc: "Explore all 35 words across All weeks, Week 1, Week 2, and Weeks 5–6 word bank with definitions, SAME, OPPOSITE, and example sentences.",
+          desc: "Explore all 35 words across All weeks, Week 1, Week 2, and Weeks 5–6 word bank, or download the current vocabulary mode & word bank as a PDF.",
           badge: "Words & Vocabulary"
         },
         R: {
@@ -3009,14 +3013,14 @@
       });
 
       /* =====================================================================
-         DIRECT PDF FILE BUILDER & DOWNLOADER (Generates a real .pdf Blob)
+         UNIVERSAL PDF FILE BUILDER & DOWNLOADER (Stories, Skills & Vocab)
          ===================================================================== */
       function sanitizeFileNamePart(str) {
         return String(str || "")
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-+|-+$/g, "")
-          .slice(0, 42);
+          .slice(0, 48);
       }
 
       function getOrganizedPdfFileName(passage) {
@@ -3066,7 +3070,7 @@
         return lines;
       }
 
-      function buildPdfBlobFromPassage(passage, storyQuestions, readerName) {
+      function buildPdfBlobFromSections(docHeader, docTitle, docSub, parts, answerItems) {
         const PAGE_W = 612;
         const PAGE_H = 792;
         const MARGIN_X = 50;
@@ -3089,7 +3093,6 @@
           }
         }
 
-        // ops: array of { y, x, font, size, text, r, g, b, ruleY }
         function emitLine(text, font = "F1", size = 10.5, indent = 0, rgb = [0.06, 0.09, 0.16], lineGap = 14) {
           ensureSpace(lineGap);
           pages[curPageIdx].push({
@@ -3119,66 +3122,71 @@
           emitLine(title, "F2", 12, 0, [0.11, 0.31, 0.85], 18);
         }
 
-        // Header block on Page 1
-        emitLine("HOOSIER READING QUEST • INDIANA GRADE 3 IREAD-3 PACKET", "F2", 9.5, 0, [0.11, 0.31, 0.85], 14);
-        const titleLines = wrapPdfText(`Level ${passage.level}: ${passage.title}`, 64);
+        emitLine(docHeader, "F2", 9.5, 0, [0.11, 0.31, 0.85], 14);
+        const titleLines = wrapPdfText(docTitle, 64);
         titleLines.forEach((tl) => emitLine(tl, "F2", 15.5, 0, [0.06, 0.09, 0.16], 20));
-        emitLine(`${passage.tag} • Reader: ${readerName}`, "F1", 9.5, 0, [0.28, 0.33, 0.41], 18);
+        emitLine(docSub, "F1", 9.5, 0, [0.28, 0.33, 0.41], 18);
 
-        // Part 1: Reading Passage
-        emitSectionHeader("PART 1: READING PASSAGE");
-        passage.body.forEach((para, idx) => {
-          const wrapped = wrapPdfText(`[${idx + 1}] ${para}`, 84);
-          wrapped.forEach((line) => emitLine(line, "F1", 10.5, 0, [0.06, 0.09, 0.16], 14.5));
-          y -= 5;
-        });
-
-        // Part 2: Questions
-        emitSectionHeader("PART 2: COMPREHENSION QUESTIONS");
-        const letters = ["A", "B", "C", "D"];
-        storyQuestions.forEach((qItem, qIdx) => {
-          ensureSpace(52);
-          const qLines = wrapPdfText(`Q${qIdx + 1}. ${qItem.q}`, 80);
-          qLines.forEach((ql) => emitLine(ql, "F2", 10.5, 0, [0.06, 0.09, 0.16], 14));
-          qItem.o.forEach((opt, oIdx) => {
-            const optLines = wrapPdfText(`(${letters[oIdx]}) ${opt}`, 78);
-            optLines.forEach((ol, li) =>
-              emitLine(li === 0 ? ol : `    ${ol}`, "F1", 10, 14, [0.2, 0.25, 0.33], 13.5)
-            );
+        parts.forEach((part) => {
+          emitSectionHeader(part.heading);
+          part.blocks.forEach((blk) => {
+            if (blk.type === "para") {
+              const wrapped = wrapPdfText(blk.text, 84);
+              wrapped.forEach((line) => emitLine(line, "F1", 10.5, 0, [0.06, 0.09, 0.16], 14.5));
+              y -= 5;
+            } else if (blk.type === "question") {
+              ensureSpace(52);
+              const qLines = wrapPdfText(blk.prompt, 80);
+              qLines.forEach((ql) => emitLine(ql, "F2", 10.5, 0, [0.06, 0.09, 0.16], 14));
+              (blk.choices || []).forEach((opt, oIdx) => {
+                const letter = ["A", "B", "C", "D"][oIdx] || String(oIdx + 1);
+                const optLines = wrapPdfText(`(${letter}) ${opt}`, 78);
+                optLines.forEach((ol, li) =>
+                  emitLine(li === 0 ? ol : `    ${ol}`, "F1", 10, 14, [0.2, 0.25, 0.33], 13.5)
+                );
+              });
+              y -= 6;
+            } else if (blk.type === "vocabEntry") {
+              ensureSpace(56);
+              const headLines = wrapPdfText(`${blk.word} (${blk.pos}) — ${blk.weekLabel}`, 80);
+              headLines.forEach((hl) => emitLine(hl, "F2", 11, 0, [0.06, 0.09, 0.16], 14.5));
+              const defLines = wrapPdfText(`Meaning: ${blk.def}`, 80);
+              defLines.forEach((dl) => emitLine(dl, "F1", 10, 10, [0.06, 0.09, 0.16], 13.5));
+              const relLines = wrapPdfText(`SAME: ${blk.same}  |  OPPOSITE: ${blk.opposite}`, 80);
+              relLines.forEach((rl) => emitLine(rl, "F1", 9.5, 10, [0.11, 0.31, 0.85], 13));
+              if (blk.example) {
+                const exLines = wrapPdfText(`Example: "${blk.example}"`, 78);
+                exLines.forEach((el) => emitLine(el, "F1", 9.5, 10, [0.28, 0.33, 0.41], 13));
+              }
+              y -= 6;
+            }
           });
-          y -= 6;
         });
 
-        // Part 3: Answer Key on a fresh page
-        addPage();
-        emitLine("ANSWER KEY & TEXT EVIDENCE", "F2", 9.5, 0, [0.02, 0.47, 0.34], 14);
-        emitLine(`Level ${passage.level}: ${passage.title}`, "F2", 14, 0, [0.06, 0.09, 0.16], 20);
+        if (answerItems && answerItems.length) {
+          addPage();
+          emitLine("ANSWER KEY & STUDY NOTES", "F2", 9.5, 0, [0.02, 0.47, 0.34], 14);
+          emitLine(docTitle, "F2", 14, 0, [0.06, 0.09, 0.16], 20);
 
-        storyQuestions.forEach((qItem, qIdx) => {
-          ensureSpace(44);
-          const ansLetter = letters[qItem.a] || "A";
-          const ansText = qItem.o[qItem.a];
-          const qShort = wrapPdfText(`Q${qIdx + 1}. ${qItem.q}`, 82);
-          qShort.forEach((line) => emitLine(line, "F2", 10, 0, [0.06, 0.09, 0.16], 13.5));
-          const ansLines = wrapPdfText(`Correct Answer: (${ansLetter}) ${ansText}`, 78);
-          ansLines.forEach((line) => emitLine(line, "F2", 10, 10, [0.02, 0.47, 0.34], 13.5));
-          if (qItem.tip) {
-            const tipLines = wrapPdfText(`Clue: ${qItem.tip}`, 78);
-            tipLines.forEach((line) => emitLine(line, "F1", 9.5, 10, [0.28, 0.33, 0.41], 13));
-          }
-          y -= 6;
-        });
+          answerItems.forEach((ans) => {
+            ensureSpace(44);
+            const qShort = wrapPdfText(ans.label, 82);
+            qShort.forEach((line) => emitLine(line, "F2", 10, 0, [0.06, 0.09, 0.16], 13.5));
+            const ansLines = wrapPdfText(`Answer: ${ans.value}`, 78);
+            ansLines.forEach((line) => emitLine(line, "F2", 10, 10, [0.02, 0.47, 0.34], 13.5));
+            if (ans.note) {
+              const tipLines = wrapPdfText(`Note: ${ans.note}`, 78);
+              tipLines.forEach((line) => emitLine(line, "F1", 9.5, 10, [0.28, 0.33, 0.41], 13));
+            }
+            y -= 6;
+          });
+        }
 
-        // Assemble PDF binary structure
         const objects = [];
-        // 1: Catalog
         objects.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-        // 2: Pages placeholder (filled after page obj IDs are known)
         const pagesObjIndex = 1;
         objects.push("");
-        // 3: Helvetica
         objects.push("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n");
-        // 4: Helvetica-Bold
         objects.push("4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n");
 
         const pageObjIds = [];
@@ -3224,6 +3232,176 @@
         return new Blob([pdfString], { type: "application/pdf" });
       }
 
+      function buildPdfBlobFromPassage(passage, storyQuestions, readerName) {
+        const letters = ["A", "B", "C", "D"];
+        const parts = [
+          {
+            heading: "PART 1: READING PASSAGE",
+            blocks: passage.body.map((para, idx) => ({
+              type: "para",
+              text: `[${idx + 1}] ${para}`
+            }))
+          },
+          {
+            heading: "PART 2: COMPREHENSION QUESTIONS",
+            blocks: storyQuestions.map((qItem, qIdx) => ({
+              type: "question",
+              prompt: `Q${qIdx + 1}. ${qItem.q}`,
+              choices: qItem.o
+            }))
+          }
+        ];
+        const answerItems = storyQuestions.map((qItem, qIdx) => {
+          const ansLetter = letters[qItem.a] || "A";
+          return {
+            label: `Q${qIdx + 1}. ${qItem.q}`,
+            value: `(${ansLetter}) ${qItem.o[qItem.a]}`,
+            note: qItem.tip || ""
+          };
+        });
+        return buildPdfBlobFromSections(
+          "HOOSIER READING QUEST • INDIANA GRADE 3 IREAD-3 PACKET",
+          `Level ${passage.level}: ${passage.title}`,
+          `${passage.tag} • Reader: ${readerName}`,
+          parts,
+          answerItems
+        );
+      }
+
+      function downloadCategoryPdf(catKey) {
+        const meta = CATS[catKey];
+        if (!meta) return;
+        const [label, code] = meta;
+        const catQs = byCat(catKey);
+        const readerName = state.name ? state.name : "Hoosier Grade 3 Student";
+        const filename = `IREAD3-${code}-${sanitizeFileNamePart(label)}-Practice-and-Answers.pdf`;
+        const letters = ["A", "B", "C", "D"];
+
+        const parts = [
+          {
+            heading: `PART 1: ${label.toUpperCase()} PRACTICE QUESTIONS`,
+            blocks: catQs.map((qItem, idx) => ({
+              type: "question",
+              prompt: `Q${idx + 1}. ${qItem.q}`,
+              choices: qItem.o
+            }))
+          }
+        ];
+
+        const answerItems = catQs.map((qItem, idx) => ({
+          label: `Q${idx + 1}. ${qItem.q}`,
+          value: `(${letters[qItem.a] || "A"}) ${qItem.o[qItem.a]}`,
+          note: qItem.tip || ""
+        }));
+
+        try {
+          const blob = buildPdfBlobFromSections(
+            `HOOSIER READING QUEST • ${code} SKILL PACKET`,
+            `${label} (${catQs.length} Questions)`,
+            `Indiana Grade 3 Practice • Reader: ${readerName}`,
+            parts,
+            answerItems
+          );
+          triggerBrowserDownload(blob, filename);
+          showToast(`Downloaded "${filename}"`);
+        } catch (err) {
+          showToast("Could not build PDF download on this device.");
+        }
+      }
+
+      function downloadVocabStudioPdf() {
+        const words = getVocabWordsByWeek();
+        const readerName = state.name ? state.name : "Hoosier Grade 3 Student";
+        const weekLabelText =
+          vocabWeekFilter === "all"
+            ? "All Weeks"
+            : vocabWeekFilter === "week1"
+            ? "Week 1"
+            : vocabWeekFilter === "week2"
+            ? "Week 2"
+            : "Weeks 5-6 Word Bank";
+        const filename = `IREAD3-Vocabulary-${sanitizeFileNamePart(vocabMode)}-${sanitizeFileNamePart(weekLabelText)}.pdf`;
+
+        const parts = [];
+        const answerItems = [];
+
+        if (vocabMode === "quiz") {
+          const quizSet = vocabQuizPool.length ? vocabQuizPool : buildVocabQuizSet();
+          parts.push({
+            heading: `VOCABULARY QUIZ (${weekLabelText.toUpperCase()})`,
+            blocks: quizSet.map((qItem, idx) => ({
+              type: "question",
+              prompt: `Q${idx + 1}. ${qItem.question} (Context: "${qItem.example}")`,
+              choices: qItem.options
+            }))
+          });
+          quizSet.forEach((qItem, idx) => {
+            const ansLetter = ["A", "B", "C", "D"][qItem.answerIndex] || "A";
+            answerItems.push({
+              label: `Q${idx + 1}. ${qItem.word} (${qItem.pos})`,
+              value: `(${ansLetter}) ${qItem.options[qItem.answerIndex]}`,
+              note: `SAME: ${qItem.same} | OPPOSITE: ${qItem.opposite}`
+            });
+          });
+        } else if (vocabMode === "workbook") {
+          parts.push({
+            heading: `VOCABULARY WORKBOOK (${weekLabelText.toUpperCase()})`,
+            blocks: words.map((item, idx) => {
+              const askSame = idx % 2 === 0;
+              const cueLabel = askSame ? "SAME as" : "OPPOSITE of";
+              const targetCue = askSame ? item.same : item.opposite;
+              return {
+                type: "question",
+                prompt: `Item ${idx + 1}. Which word is ${cueLabel} "${targetCue}"? Sentence: "${item.example}"`,
+                choices: [item.word, "Write your choice above"]
+              };
+            })
+          });
+          words.forEach((item, idx) => {
+            answerItems.push({
+              label: `Item ${idx + 1}. (${item.weekLabel} • ${item.pos})`,
+              value: `${item.word} — ${item.def}`,
+              note: `SAME: ${item.same} | OPPOSITE: ${item.opposite}`
+            });
+          });
+        } else {
+          parts.push({
+            heading: `VOCABULARY ${vocabMode.toUpperCase()} (${weekLabelText.toUpperCase()})`,
+            blocks: words.map((item) => ({
+              type: "vocabEntry",
+              word: item.word,
+              pos: item.pos,
+              weekLabel: item.weekLabel,
+              def: item.def,
+              same: item.same,
+              opposite: item.opposite,
+              example: item.example
+            }))
+          });
+          words.forEach((item) => {
+            answerItems.push({
+              label: `${item.word} (${item.pos}) — ${item.weekLabel}`,
+              value: item.def,
+              note: `SAME: ${item.same} | OPPOSITE: ${item.opposite}`
+            });
+          });
+        }
+
+        try {
+          const blob = buildPdfBlobFromSections(
+            `HOOSIER READING QUEST • VOCABULARY STUDIO (${vocabMode.toUpperCase()})`,
+            `Vocabulary ${vocabMode.charAt(0).toUpperCase() + vocabMode.slice(1)} — ${weekLabelText}`,
+            `${words.length} Words • Reader: ${readerName}`,
+            parts,
+            answerItems
+          );
+          triggerBrowserDownload(blob, filename);
+          showToast(`Downloaded "${filename}"`);
+        } catch (err) {
+          showToast("Could not build vocabulary PDF on this device.");
+        }
+      }
+
       function triggerBrowserDownload(blob, filename) {
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
@@ -3254,7 +3432,6 @@
           triggerBrowserDownload(pdfBlob, suggestedFilename);
           showToast(`Downloaded "${suggestedFilename}" (Story + Questions + Answer Key)`);
         } catch (err) {
-          // Fallback to printable sheet + print dialog if Blob download is blocked
           const sheetEl = document.getElementById("printable-story-sheet");
           if (!sheetEl) return;
 
@@ -3584,6 +3761,7 @@
                 <option value="week2" ${vocabWeekFilter === "week2" ? "selected" : ""}>Week 2 (12)</option>
                 <option value="weeks5_6" ${vocabWeekFilter === "weeks5_6" ? "selected" : ""}>Weeks 5–6 word bank (11)</option>
               </select>
+              <button class="pdf-pill-btn" data-act="download-vocab-pdf" title="Download current vocabulary mode + answers as PDF">${ICONS.pdf} Download PDF</button>
             </div>
           </div>
         `;
@@ -3996,7 +4174,7 @@
                 ${state.name ? `Ready for today’s adventure, ${esc(state.name)}?` : "Kids-focused Indiana reading studio"}
               </h2>
               <p class="hero-desc">
-                Personalize your reader name, jump into a 20-question quest, download any story + answers PDF directly, or fix missed items.
+                Personalize your reader name, jump into a 20-question quest, download any story, skill, or vocabulary PDF directly, or fix missed items.
               </p>
 
               <label class="name-field-label" for="playerName">Reader Name</label>
@@ -4134,7 +4312,10 @@
               <section class="question-card">
                 <div class="question-meta">
                   <span class="topic-pill">${esc(catLabel)}</span>
-                  <button class="mini-pill-btn" data-act="say-q">${ICONS.speaker} Read Question</button>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="mini-pill-btn" data-act="say-q">${ICONS.speaker} Read Question</button>
+                    <button class="pdf-pill-btn" data-act="download-cat-pdf" data-cat="${esc(q.c)}" title="Download ${esc(catLabel)} PDF">${ICONS.pdf} Topic PDF</button>
+                  </div>
                 </div>
                 <h2 class="question-stem">${esc(q.q)}</h2>
                 <div>
@@ -4353,6 +4534,20 @@
           if (storyId) {
             prepareAndPrintStoryPdf(storyId);
           }
+        } else if (act === "download-cat-pdf") {
+          const catKey = target.dataset.cat;
+          if (catKey) {
+            downloadCategoryPdf(catKey);
+          }
+        } else if (act === "download-vocab-pdf") {
+          downloadVocabStudioPdf();
+        } else if (act === "story-filter") {
+          storyFilter = target.dataset.val || "all";
+          renderHome();
+        } else if (act === "clear-story-filter") {
+          storyFilter = "all";
+          storySearch = "";
+          renderHome();
         } else if (act === "vocab-mode") {
           vocabMode = target.dataset.mode || "wordlist";
           flashFlipped = false;
@@ -4363,20 +4558,26 @@
         } else if (act === "vocab-flip") {
           flashFlipped = !flashFlipped;
           renderHome();
-        } else if (act === "vocab-prev") {
-          const words = getVocabWordsByWeek();
-          flashIndex = (flashIndex - 1 + words.length) % words.length;
-          flashFlipped = false;
-          renderHome();
         } else if (act === "vocab-next") {
-          const words = getVocabWordsByWeek();
-          flashIndex = (flashIndex + 1) % words.length;
-          flashFlipped = false;
+          const list = getVocabWordsByWeek();
+          if (list.length) {
+            flashIndex = (flashIndex + 1) % list.length;
+            flashFlipped = false;
+          }
+          renderHome();
+        } else if (act === "vocab-prev") {
+          const list = getVocabWordsByWeek();
+          if (list.length) {
+            flashIndex = (flashIndex - 1 + list.length) % list.length;
+            flashFlipped = false;
+          }
           renderHome();
         } else if (act === "vocab-say-card") {
-          const words = getVocabWordsByWeek();
-          const card = words[flashIndex % words.length];
-          if (card) speak(`${card.word}. ${card.def}. ${card.example}`);
+          const list = getVocabWordsByWeek();
+          if (list.length) {
+            const card = list[flashIndex % list.length];
+            speak(`${card.word}. ${card.def}. ${card.example}`);
+          }
         } else if (act === "vocab-mark-review") {
           const w = target.dataset.word;
           if (w) {
@@ -4390,29 +4591,30 @@
           if (w) {
             state.mastered[`vw_${w}`] = 1;
             delete state.missed[`vw_${w}`];
-            state.stars += 1;
             state.xp += 10;
+            state.stars += 1;
             saveState();
             renderHome();
           }
         } else if (act === "vocab-quiz-pick") {
+          if (vocabQuizPicked !== null || vocabQuizIndex >= vocabQuizPool.length) return;
           const idx = Number(target.dataset.idx);
           const qItem = vocabQuizPool[vocabQuizIndex];
-          if (qItem && vocabQuizPicked === null) {
-            vocabQuizPicked = idx;
-            vocabQuizAnswered += 1;
-            if (idx === qItem.answerIndex) {
-              vocabQuizScore += 1;
-              state.xp += 10;
-              state.stars += 1;
-              state.mastered[`vw_${qItem.word}`] = 1;
-              delete state.missed[`vw_${qItem.word}`];
-            } else {
-              state.missed[`vw_${qItem.word}`] = 1;
-            }
-            saveState();
-            renderHome();
+          vocabQuizPicked = idx;
+          vocabQuizAnswered += 1;
+          const key = `vw_${qItem.word}`;
+          if (idx === qItem.answerIndex) {
+            vocabQuizScore += 1;
+            state.xp += 10;
+            state.stars += 1;
+            state.mastered[key] = 1;
+            delete state.missed[key];
+          } else {
+            state.missed[key] = 1;
           }
+          bumpStreak();
+          saveState();
+          renderHome();
         } else if (act === "vocab-quiz-next") {
           vocabQuizIndex += 1;
           vocabQuizPicked = null;
@@ -4429,23 +4631,16 @@
             if (val === ans) {
               state.xp += 5;
               state.mastered[`vw_${ans}`] = 1;
+              delete state.missed[`vw_${ans}`];
               saveState();
             }
             renderHome();
           }
-        } else if (act === "story-filter") {
-          storyFilter = target.dataset.val || "all";
-          renderHome();
-        } else if (act === "clear-story-filter") {
-          storyFilter = "all";
-          storySearch = "";
-          renderHome();
         } else if (act === "install-pwa") {
           if (deferredInstallPrompt) {
             deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice.catch(() => {});
+            await deferredInstallPrompt.userChoice.catch(() => null);
             deferredInstallPrompt = null;
-            renderHome();
           } else {
             showInstallHelp = true;
             renderHome();
@@ -4453,43 +4648,38 @@
         } else if (act === "close-install") {
           showInstallHelp = false;
           renderHome();
-        } else if (act === "mix") {
-          startSession("20-Question Quest", pickIds(allIds(), 20), false);
-        } else if (act === "test") {
-          startSession("IREAD-3 Practice Test (400)", buildTest400(), false);
-        } else if (act === "fix") {
-          const ids = liveShuffle(Object.keys(state.missed).map(Number)).slice(0, 20);
-          startSession("Fix My Mistakes", ids, false);
-        } else if (act === "cat") {
-          const catKey = target.dataset.cat;
-          const ids = byCat(catKey).map((q) => q.id);
-          startSession(CATS[catKey][0], pickIds(ids, 10), false);
-        } else if (act === "story-set") {
-          startStorySet(target.dataset.story);
-        } else if (act === "pick") {
-          handlePick(Number(target.dataset.idx));
-        } else if (act === "next") {
-          goNext();
-        } else if (act === "retry-missed") {
-          startSession("Review Practice", liveShuffle(session.missedList), false);
-        } else if (act === "say-q") {
-          const q = Q[session.ids[session.index]];
-          const letters = ["A", "B", "C", "D"];
-          speak(`${q.q}. ${q.o.map((opt, i) => `${letters[i]}. ${opt}`).join(". ")}`);
-        } else if (act === "say-story") {
-          const q = Q[session.ids[session.index]];
-          if (q.p && PASSAGES[q.p]) {
-            const p = PASSAGES[q.p];
-            speak(`${p.title}. ${p.body.join(" ")}`);
-          }
         } else if (act === "say-reminder") {
           if (state.lastReminder) {
-            speak(`Saved answer reminder: ${state.lastReminder.question}. The answer is ${state.lastReminder.answer}.`);
+            speak(`${state.lastReminder.question} The answer is ${state.lastReminder.answer}.`);
           }
         } else if (act === "clear-reminder") {
           state.lastReminder = null;
           saveState();
           refreshCurrentView();
+        } else if (act === "mix") {
+          startSession("20-Question Quest", pickIds(allIds(), 20), false);
+        } else if (act === "test") {
+          startSession("Indiana IREAD-3 Practice (400)", buildTest400(), true);
+        } else if (act === "fix") {
+          const ids = Object.keys(state.missed).map(Number);
+          if (ids.length) startSession("Fix My Mistakes", liveShuffle(ids), false);
+        } else if (act === "cat") {
+          const cat = target.dataset.cat;
+          const pool = byCat(cat).map((q) => q.id);
+          startSession(CATS[cat][0], pickIds(pool, Math.min(20, pool.length)), false);
+        } else if (act === "story-set") {
+          startStorySet(target.dataset.story);
+        } else if (act === "say-story") {
+          const p = PASSAGES[Q[session.ids[session.index]].p];
+          if (p) speak(`${p.title}. ${p.body.join(" ")}`);
+        } else if (act === "say-q") {
+          speak(Q[session.ids[session.index]].q);
+        } else if (act === "pick") {
+          handlePick(Number(target.dataset.idx));
+        } else if (act === "next") {
+          goNext();
+        } else if (act === "retry-missed") {
+          startSession("Practice Missed", liveShuffle(session.missedList), false);
         } else if (act === "ask-reset") {
           confirmResetOpen = true;
           renderHome();
@@ -4497,47 +4687,66 @@
           confirmResetOpen = false;
           renderHome();
         } else if (act === "confirm-reset") {
-          state = {
-            mastered: {},
-            missed: {},
-            catStats: {},
-            name: state.name,
-            stars: 0,
-            xp: 0,
-            streak: 0,
-            lastPlayDate: "",
-            lastReminder: null
-          };
-          saveState();
           confirmResetOpen = false;
+          state.mastered = {};
+          state.missed = {};
+          state.catStats = {};
+          state.stars = 0;
+          state.xp = 0;
+          state.streak = 0;
+          state.lastPlayDate = "";
+          state.lastReminder = null;
+          saveState();
           renderHome();
         }
       });
 
       document.addEventListener("input", (e) => {
-        if (e.target && e.target.id === "storySearchInput") {
+        if (e.target && e.target.id === "playerName") {
+          state.name = e.target.value.trim();
+          saveState();
+          const titleEl = document.querySelector(".kid-name-title");
+          if (titleEl) {
+            titleEl.textContent = state.name ? state.name : "Hoosier Explorer";
+          }
+        } else if (e.target && e.target.id === "storySearchInput") {
           storySearch = e.target.value;
-          const pos = e.target.selectionStart;
+          const caret = e.target.selectionStart;
           renderHome();
-          const nextInput = $("#storySearchInput");
-          if (nextInput) {
-            nextInput.focus();
-            if (typeof pos === "number") nextInput.setSelectionRange(pos, pos);
+          const updatedInput = document.getElementById("storySearchInput");
+          if (updatedInput) {
+            updatedInput.focus();
+            if (typeof caret === "number") {
+              updatedInput.setSelectionRange(caret, caret);
+            }
           }
         }
       });
 
       document.addEventListener("change", (e) => {
-        if (e.target && e.target.id === "playerName") {
-          state.name = e.target.value.trim();
-          saveState();
-          renderHome();
-        } else if (e.target && e.target.id === "vocabWeekSelect") {
+        if (e.target && e.target.id === "vocabWeekSelect") {
           vocabWeekFilter = e.target.value;
           flashIndex = 0;
           flashFlipped = false;
-          resetVocabQuizSession();
+          if (vocabMode === "quiz") {
+            resetVocabQuizSession();
+          }
           renderHome();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+        if (!session) return;
+        if (session.picked === null && ["1", "2", "3", "4"].includes(e.key)) {
+          const btn = document.querySelectorAll(".option-card")[Number(e.key) - 1];
+          if (btn && !btn.disabled) btn.click();
+        } else if (session.picked !== null && (e.key === "Enter" || e.key === " ")) {
+          const cont = document.querySelector(".continue-btn");
+          if (cont) {
+            e.preventDefault();
+            cont.click();
+          }
         }
       });
 
