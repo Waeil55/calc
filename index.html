@@ -4,31 +4,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1A3A78" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IREAD-3 IN" />
+  <meta name="description" content="Indiana Grade 3 IREAD-3 Reading Adventure – 650+ Indiana-focused questions, scores, and offline PWA." />
   <title>Indiana IREAD-3 Reading Adventure</title>
+  <link id="pwa-manifest" rel="manifest" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
   <style>
     :root {
-      --navy: #1A3A78;
-      --sky: #2B82F6;
-      --sunny: #FFC815;
-      --sunny-dark: #D99B00;
-      --sunny-soft: #FFF8D6;
-      --grass: #24B45E;
-      --grass-dark: #188A45;
+      --navy: #142B5E;
+      --navy-mid: #1E429F;
+      --sky: #2563EB;
+      --sky-soft: #DBEAFE;
+      --sunny: #FACC15;
+      --sunny-dark: #CA8A04;
+      --sunny-soft: #FEF9C3;
+      --grass: #16A34A;
+      --grass-dark: #15803D;
+      --grass-soft: #DCFCE7;
       --grape: #7C3AED;
       --grape-soft: #EDE9FE;
-      --coral: #F97316;
+      --coral: #EA580C;
       --coral-soft: #FFEDD5;
-      --bg: #EBF5FF;
+      --bg: #F1F5F9;
       --card: #FFFFFF;
-      --ink: #14213D;
-      --muted: #4A5D7A;
-      --line: #C9DCF2;
-      --ok: #157347;
-      --ok-bg: #E3F7EC;
-      --no: #C92A2A;
-      --no-bg: #FDEAEA;
-      --radius-card: 20px;
-      --radius-btn: 16px;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #CBD5E1;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --no: #DC2626;
+      --no-bg: #FEE2E2;
+      --radius-box: 16px;
+      --radius-tile: 14px;
       --radius-pill: 999px;
     }
 
@@ -39,37 +49,37 @@
 
     body {
       margin: 0;
-      background:
-        radial-gradient(circle at 10% 8%, rgba(255, 200, 21, 0.22) 0, transparent 26%),
-        radial-gradient(circle at 90% 14%, rgba(43, 130, 246, 0.16) 0, transparent 28%),
-        radial-gradient(circle at 82% 85%, rgba(36, 180, 94, 0.14) 0, transparent 30%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(#CBD5E1 1px, transparent 1px),
+        linear-gradient(180deg, #E2E8F0 0%, #F8FAFC 240px);
+      background-size: 22px 22px, 100% 100%;
       color: var(--ink);
-      font-family: "Nunito", "Comic Sans MS", "Trebuchet MS", system-ui, -apple-system, sans-serif;
-      font-size: 17px;
-      line-height: 1.55;
+      font-family: "Nunito", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.5;
       min-height: 100vh;
     }
 
     h1, h2, h3 {
       font-family: "Fredoka", "Nunito", "Trebuchet MS", system-ui, sans-serif;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
     }
 
     .icon-svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       display: inline-block;
       vertical-align: -4px;
       flex: none;
     }
 
+    /* Slim Modern App Bar */
     .kid-header {
-      background: linear-gradient(135deg, var(--navy) 0%, #2453A6 65%, var(--sky) 100%);
+      background: linear-gradient(125deg, var(--navy) 0%, var(--navy-mid) 55%, var(--sky) 100%);
       color: #FFFFFF;
       padding: 10px 14px;
       border-bottom: 4px solid var(--sunny);
-      box-shadow: 0 3px 10px rgba(26, 58, 120, 0.14);
     }
 
     .kid-header-inner {
@@ -91,32 +101,31 @@
     .mascot-badge {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--sunny);
       border: 2px solid #FFFFFF;
-      box-shadow: 0 2px 0 var(--sunny-dark);
+      box-shadow: 0 3px 0 var(--sunny-dark);
       display: grid;
       place-items: center;
       flex: none;
-      transform: rotate(-3deg);
     }
 
     .mascot-badge svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
     }
 
     .kid-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .kid-sub {
       margin: 1px 0 0;
-      font-size: 0.76rem;
-      color: #E6F1FF;
+      font-size: 0.74rem;
+      color: #E0F2FE;
       font-weight: 700;
     }
 
@@ -132,13 +141,13 @@
       align-items: center;
       gap: 4px;
       padding: 4px 10px;
-      border-radius: var(--radius-pill);
+      border-radius: 10px;
       background: #FFFFFF;
       color: var(--ink);
       border: 2px solid var(--line);
-      border-bottom: 3px solid var(--line);
+      border-bottom: 3px solid #94A3B8;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       line-height: 1.1;
     }
 
@@ -152,7 +161,7 @@
       background: var(--sunny-soft);
       border-color: var(--sunny);
       border-bottom-color: var(--sunny-dark);
-      color: #7A5400;
+      color: #713F12;
     }
 
     .toy-pill.grape {
@@ -169,6 +178,26 @@
       color: #9A3412;
     }
 
+    .install-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 10px;
+      background: var(--grass);
+      color: #FFFFFF;
+      border: 2px solid #86EFAC;
+      border-bottom: 3px solid var(--grass-dark);
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .install-pill-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    /* Quiz Top Bar */
     .quiz-kid-bar {
       background: #FFFFFF;
       border-bottom: 3px solid var(--line);
@@ -176,7 +205,7 @@
     }
 
     .quiz-kid-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -188,35 +217,35 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #F4F8FF;
+      background: #F8FAFC;
       color: var(--navy);
       border: 2px solid var(--line);
-      border-bottom: 3px solid #A8C2E4;
-      border-radius: var(--radius-pill);
-      padding: 6px 12px;
+      border-bottom: 3px solid #94A3B8;
+      border-radius: 11px;
+      padding: 5px 11px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
     .home-pill-btn:hover {
-      background: #E7F0FF;
+      background: #EFF6FF;
     }
 
     .track-wrap {
       flex: 1;
       min-width: 110px;
-      height: 14px;
-      background: #E2ECF9;
-      border-radius: var(--radius-pill);
-      border: 2px solid #C3D6EE;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
       overflow: hidden;
     }
 
     .track-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--grass) 0%, #4ADE80 100%);
-      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--grass) 0%, #22C55E 100%);
+      border-radius: 6px;
       transition: width 0.25s ease;
     }
 
@@ -224,52 +253,57 @@
       background: var(--navy);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 0.82rem;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 9px;
     }
 
     .score-badge {
       background: var(--sunny-soft);
-      color: #7A5400;
+      color: #713F12;
       border: 2px solid var(--sunny);
       font-weight: 800;
-      font-size: 0.82rem;
-      padding: 3px 11px;
-      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 9px;
     }
 
+    /* Main Page & Bento Grid */
     .page {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 16px 14px 44px;
+      padding: 16px 14px 48px;
     }
 
     .page.wide {
-      max-width: 1080px;
+      max-width: 1100px;
     }
 
-    .kid-card {
-      background: var(--card);
-      border: 2.5px solid var(--line);
-      border-bottom: 5px solid #B6CCE8;
-      border-radius: var(--radius-card);
-      padding: 16px;
+    .bento-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .profile-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    @media (max-width: 720px) {
+      .bento-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bento-box {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-bottom: 4px solid #94A3B8;
+      border-radius: var(--radius-box);
+      padding: 14px 16px;
     }
 
     .name-label {
       display: block;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: var(--navy);
       margin-bottom: 6px;
     }
@@ -277,13 +311,12 @@
     .name-input {
       font: inherit;
       font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 14px;
-      border: 2.5px solid var(--line);
-      background: #F9FCFF;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 2px solid var(--line);
+      background: #F8FAFC;
       color: var(--ink);
       width: 100%;
-      max-width: 300px;
     }
 
     .name-input:focus {
@@ -293,285 +326,296 @@
     }
 
     .progress-box {
-      margin-top: 12px;
-      background: #F4F9FF;
-      border: 2px solid #D5E4F7;
-      border-radius: 14px;
-      padding: 10px 12px;
+      margin-top: 10px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 11px;
+      padding: 8px 10px;
     }
 
     .progress-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--navy);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .big-bar {
-      height: 14px;
-      background: #DCE8F7;
-      border-radius: var(--radius-pill);
+      height: 11px;
+      background: #E2E8F0;
+      border-radius: 6px;
       overflow: hidden;
     }
 
     .big-bar > i {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, var(--grass) 0%, #34D399 100%);
-      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--grass) 0%, #22C55E 100%);
+      border-radius: 6px;
       transition: width 0.3s ease;
     }
 
-    .guide-strip {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: linear-gradient(120deg, #FFFDF2 0%, #EDF6FF 100%);
-      border: 2.5px solid #BBD5F5;
-      border-bottom: 4px solid #9EC0EC;
-      border-radius: var(--radius-card);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .guide-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--grass);
-      border: 2px solid var(--grass-dark);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      flex: none;
-    }
-
-    .guide-copy strong {
-      display: block;
-      font-size: 0.95rem;
-      color: var(--navy);
-    }
-
-    .guide-copy span {
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .play-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 640px) {
-      .play-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .toy-btn {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      text-align: left;
-      border-radius: var(--radius-btn);
-      padding: 14px 16px;
-      cursor: pointer;
-      transition: transform 0.08s ease;
-    }
-
-    .toy-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .toy-btn:active {
-      transform: translateY(2px);
-    }
-
-    .toy-btn.go {
-      background: var(--grass);
-      color: #FFFFFF;
-      border: 2.5px solid var(--grass-dark);
-      border-bottom: 6px solid var(--grass-dark);
-    }
-
-    .toy-btn.blue {
-      background: var(--sky);
-      color: #FFFFFF;
-      border: 2.5px solid #1A5EC4;
-      border-bottom: 6px solid #1A5EC4;
-    }
-
-    .toy-btn.fix {
-      grid-column: 1 / -1;
-      background: var(--sunny-soft);
-      color: var(--ink);
-      border: 2.5px solid var(--sunny);
-      border-bottom: 6px solid var(--sunny-dark);
-    }
-
-    .toy-btn-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.22);
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      display: grid;
-      place-items: center;
-      flex: none;
-    }
-
-    .toy-btn.fix .toy-btn-badge {
-      background: var(--sunny);
-      border-color: var(--sunny-dark);
-      color: var(--ink);
-    }
-
-    .toy-btn strong {
-      display: block;
-      font-size: 1.04rem;
-      line-height: 1.2;
-    }
-
-    .toy-btn small {
-      display: block;
-      font-size: 0.82rem;
-      opacity: 0.94;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .zone-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 18px 0 10px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      border: 2.5px solid var(--line);
-      border-bottom: 4px solid #B6CCE8;
-      background: #FFFFFF;
-    }
-
-    .zone-banner.z-f {
-      border-left: 7px solid var(--sky);
-    }
-
-    .zone-banner.z-v {
-      border-left: 7px solid var(--grape);
-    }
-
-    .zone-banner.z-r {
-      border-left: 7px solid var(--grass);
-    }
-
-    .zone-banner h2 {
-      margin: 0;
-      font-size: 1.08rem;
-      color: var(--navy);
-    }
-
-    .zone-std {
-      font-size: 0.76rem;
-      font-weight: 800;
-      background: #EEF5FF;
-      color: var(--navy);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid #C8DDF8;
-    }
-
-    .sticker-grid {
+    /* Square-tile Quest Launchers */
+    .quest-squares {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    @media (max-width: 640px) {
-      .sticker-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .sticker-card {
+    .quest-square {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #FFFFFF;
-      border: 2.5px solid var(--line);
-      border-bottom: 5px solid #B6CCE8;
-      border-radius: 18px;
-      padding: 12px 14px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
       text-align: left;
+      border-radius: var(--radius-box);
+      padding: 13px 14px;
       cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.14s ease;
+      transition: transform 0.08s ease;
     }
 
-    .sticker-card:hover {
+    .quest-square:hover {
       transform: translateY(-2px);
-      border-color: var(--sky);
     }
 
-    .sticker-card.done-all {
-      background: #F4FDF8;
-      border-color: #86EFAC;
-      border-bottom-color: var(--grass);
+    .quest-square:active {
+      transform: translateY(2px);
     }
 
-    .sticker-token {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: #EAF3FF;
-      border: 2px solid #BED7F7;
-      color: var(--navy);
-      font-family: "Fredoka", sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
+    .quest-square.go {
+      background: linear-gradient(145deg, #22C55E 0%, var(--grass) 100%);
+      color: #FFFFFF;
+      border: 2px solid var(--grass-dark);
+      border-bottom: 5px solid var(--grass-dark);
+    }
+
+    .quest-square.blue {
+      background: linear-gradient(145deg, #3B82F6 0%, var(--sky) 100%);
+      color: #FFFFFF;
+      border: 2px solid #1D4ED8;
+      border-bottom: 5px solid #1D4ED8;
+    }
+
+    .quest-square.fix {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      background: var(--sunny-soft);
+      color: var(--ink);
+      border: 2px solid var(--sunny);
+      border-bottom: 5px solid var(--sunny-dark);
+    }
+
+    .sq-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
       display: grid;
       place-items: center;
       flex: none;
     }
 
-    .sticker-card.done-all .sticker-token {
-      background: var(--sunny-soft);
-      border-color: var(--sunny);
-      color: #7A5400;
+    .quest-square.fix .sq-icon-box {
+      background: var(--sunny);
+      border-color: var(--sunny-dark);
+      color: var(--ink);
     }
 
-    .sticker-body {
-      flex: 1;
-      min-width: 0;
+    .quest-square strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.2;
     }
 
-    .sticker-top {
+    .quest-square small {
+      display: block;
+      font-size: 0.78rem;
+      opacity: 0.95;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Modern Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-chip {
+      background: #FFFFFF;
+      color: var(--muted);
+      border: 2px solid var(--line);
+      border-bottom: 3px solid #94A3B8;
+      border-radius: 11px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      border-bottom-color: #0B1938;
+    }
+
+    /* Zone Containers */
+    .zone-section {
+      background: #FFFFFF;
+      border: 2px solid var(--line);
+      border-bottom: 4px solid #94A3B8;
+      border-radius: var(--radius-box);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #F1F5F9;
+    }
+
+    .zone-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .zone-dot {
+      width: 12px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--sky);
+    }
+
+    .zone-section.z-v .zone-dot {
+      background: var(--grape);
+    }
+
+    .zone-section.z-r .zone-dot {
+      background: var(--grass);
+    }
+
+    .zone-header h2 {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--navy);
+    }
+
+    .zone-std {
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+    }
+
+    /* Modern Square-ish Skill Tiles */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .tile-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .tile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-square {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-bottom: 4px solid #94A3B8;
+      border-radius: var(--radius-tile);
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .skill-square:hover {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+      border-color: var(--sky);
+    }
+
+    .skill-square.done-all {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+      border-bottom-color: var(--grass);
+    }
+
+    .sq-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 2px;
     }
 
-    .sticker-body strong {
-      font-size: 0.98rem;
-      color: var(--ink);
+    .sq-code {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--sky-soft);
+      border: 1.5px solid #93C5FD;
+      color: var(--navy);
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .zone-section.z-v .sq-code {
+      background: var(--grape-soft);
+      border-color: #C4B5FD;
+      color: #4C1D95;
+    }
+
+    .zone-section.z-r .sq-code {
+      background: var(--grass-soft);
+      border-color: #86EFAC;
+      color: #14532D;
+    }
+
+    .skill-square.done-all .sq-code {
+      background: var(--sunny-soft);
+      border-color: var(--sunny);
+      color: #713F12;
     }
 
     .score-chip {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: #F1F5FB;
+      border-radius: 7px;
+      background: #E2E8F0;
       color: var(--muted);
-      white-space: nowrap;
     }
 
     .score-chip.good {
@@ -579,29 +623,37 @@
       color: var(--ok);
     }
 
-    .sticker-body small {
+    .sq-mid strong {
       display: block;
-      color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.94rem;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .sq-mid small {
+      display: block;
+      font-size: 0.76rem;
       font-weight: 700;
+      color: var(--muted);
     }
 
-    .mini-bar {
-      width: 58px;
-      height: 9px;
-      background: #E2ECF9;
-      border-radius: var(--radius-pill);
+    .sq-bar {
+      width: 100%;
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 5px;
       overflow: hidden;
-      flex: none;
     }
 
-    .mini-bar > i {
+    .sq-bar > i {
       display: block;
       height: 100%;
       background: var(--grass);
-      border-radius: var(--radius-pill);
+      border-radius: 5px;
     }
 
+    /* Quiz Stage */
     .stage-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -621,30 +673,30 @@
 
     .story-panel {
       background: #FFFFFF;
-      border: 2.5px solid var(--line);
-      border-top: 6px solid var(--sunny);
-      border-bottom: 5px solid #B6CCE8;
-      border-radius: var(--radius-card);
+      border: 2px solid var(--line);
+      border-top: 5px solid var(--sunny);
+      border-bottom: 4px solid #94A3B8;
+      border-radius: var(--radius-box);
       padding: 16px 18px;
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       line-height: 1.65;
     }
 
     .story-tag {
       display: inline-block;
       background: var(--sunny-soft);
-      color: #7A5400;
+      color: #713F12;
       border: 1.5px solid var(--sunny);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 800;
-      padding: 2px 10px;
-      border-radius: var(--radius-pill);
+      padding: 2px 9px;
+      border-radius: 8px;
       text-transform: uppercase;
     }
 
     .story-title {
       margin: 8px 0 10px;
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       color: var(--navy);
     }
 
@@ -658,9 +710,9 @@
 
     .q-panel {
       background: #FFFFFF;
-      border: 2.5px solid var(--line);
-      border-bottom: 5px solid #B6CCE8;
-      border-radius: var(--radius-card);
+      border: 2px solid var(--line);
+      border-bottom: 4px solid #94A3B8;
+      border-radius: var(--radius-box);
       padding: 16px 18px;
     }
 
@@ -674,37 +726,37 @@
     }
 
     .cat-tag {
-      background: #EAF3FF;
+      background: var(--sky-soft);
       color: var(--navy);
-      border: 1.5px solid #C2D9F6;
-      font-size: 0.78rem;
+      border: 1.5px solid #93C5FD;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      border-radius: 8px;
     }
 
     .listen-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: #F4F9FF;
+      background: #F8FAFC;
       color: var(--navy);
-      border: 2px solid #BBD4F4;
-      border-bottom: 3px solid #96BBE9;
-      border-radius: var(--radius-pill);
-      padding: 4px 12px;
-      font-size: 0.82rem;
+      border: 2px solid #CBD5E1;
+      border-bottom: 3px solid #94A3B8;
+      border-radius: 10px;
+      padding: 4px 11px;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .listen-btn:hover {
-      background: #E6F0FF;
+      background: #EFF6FF;
     }
 
     .q-prompt {
       margin: 6px 0 14px;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       line-height: 1.42;
       color: var(--ink);
     }
@@ -714,16 +766,16 @@
       align-items: center;
       gap: 12px;
       width: 100%;
-      min-height: 54px;
+      min-height: 52px;
       text-align: left;
-      background: #FFFFFF;
+      background: #F8FAFC;
       color: var(--ink);
-      border: 2.5px solid var(--line);
-      border-bottom: 4px solid #B6CCE8;
-      border-radius: 15px;
-      padding: 9px 14px;
+      border: 2px solid #CBD5E1;
+      border-bottom: 4px solid #94A3B8;
+      border-radius: 13px;
+      padding: 9px 13px;
       margin-bottom: 9px;
-      font-size: 1rem;
+      font-size: 0.99rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.06s ease, border-color 0.12s ease;
@@ -731,7 +783,7 @@
 
     .choice-btn:hover:not(:disabled) {
       border-color: var(--sky);
-      background: #F6FAFF;
+      background: #FFFFFF;
     }
 
     .choice-btn:active:not(:disabled) {
@@ -739,13 +791,13 @@
     }
 
     .choice-letter {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       background: var(--navy);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: grid;
       place-items: center;
       flex: none;
@@ -778,23 +830,23 @@
     }
 
     .hint-box {
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 11px 13px;
       margin: 8px 0 12px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
     .hint-box.right {
       background: var(--ok-bg);
       color: var(--ok);
-      border: 2px solid #8CE0B0;
+      border: 2px solid #86EFAC;
     }
 
     .hint-box.wrong {
       background: var(--no-bg);
       color: var(--no);
-      border: 2px solid #F5A3A3;
+      border: 2px solid #FCA5A5;
     }
 
     .next-step-btn {
@@ -805,19 +857,20 @@
       width: 100%;
       background: var(--grass);
       color: #FFFFFF;
-      border: 2.5px solid var(--grass-dark);
-      border-bottom: 5px solid var(--grass-dark);
-      border-radius: var(--radius-btn);
-      padding: 13px 16px;
-      font-size: 1rem;
+      border: 2px solid var(--grass-dark);
+      border-bottom: 4px solid var(--grass-dark);
+      border-radius: 13px;
+      padding: 12px 16px;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .next-step-btn:hover {
-      background: #1FA354;
+      filter: brightness(1.05);
     }
 
+    /* Summary */
     .summary-hero {
       text-align: center;
       padding: 18px 12px;
@@ -825,7 +878,7 @@
 
     .summary-score {
       font-family: "Fredoka", sans-serif;
-      font-size: 2.8rem;
+      font-size: 2.6rem;
       font-weight: 700;
       color: var(--navy);
       margin: 6px 0;
@@ -833,26 +886,26 @@
 
     .summary-tag {
       display: inline-block;
-      padding: 5px 14px;
-      border-radius: var(--radius-pill);
+      padding: 4px 13px;
+      border-radius: 9px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .summary-tag.pass {
       background: var(--ok-bg);
       color: var(--ok);
-      border: 2px solid #8CE0B0;
+      border: 2px solid #86EFAC;
     }
 
     .summary-tag.try {
       background: var(--sunny-soft);
-      color: #7A5400;
+      color: #713F12;
       border: 2px solid var(--sunny);
     }
 
     .review-item {
-      border-top: 1.5px solid #E2ECF9;
+      border-top: 1.5px solid #E2E8F0;
       padding: 9px 0;
       font-size: 0.92rem;
     }
@@ -861,21 +914,25 @@
       border-top: 0;
     }
 
-    .footer-note {
-      margin-top: 20px;
+    .footer-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
       color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
     .reset-btn {
-      margin-top: 8px;
       background: #FFFFFF;
       color: var(--muted);
       border: 2px solid var(--line);
-      border-radius: var(--radius-pill);
-      padding: 6px 14px;
-      font-size: 0.82rem;
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -888,7 +945,7 @@
     .dialog-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 33, 61, 0.45);
+      background: rgba(15, 23, 42, 0.45);
       display: grid;
       place-items: center;
       padding: 16px;
@@ -897,9 +954,9 @@
 
     .dialog-box {
       background: #FFFFFF;
-      border: 2.5px solid var(--line);
-      border-bottom: 6px solid #B6CCE8;
-      border-radius: var(--radius-card);
+      border: 2px solid var(--line);
+      border-bottom: 5px solid #94A3B8;
+      border-radius: var(--radius-box);
       max-width: 390px;
       width: 100%;
       padding: 18px;
@@ -915,11 +972,11 @@
     .dialog-btns button {
       flex: 1;
       padding: 10px 12px;
-      border-radius: 13px;
+      border-radius: 11px;
       font-weight: 800;
       cursor: pointer;
       border: 2px solid var(--line);
-      background: #F6FAFF;
+      background: #F8FAFC;
       color: var(--ink);
     }
 
@@ -935,6 +992,96 @@
 
   <script>
     (() => {
+      /* =====================================================================
+         PWA SETUP: Dynamic Web App Manifest, App Icon & Offline Service Worker
+         ===================================================================== */
+      let deferredInstallPrompt = null;
+      let isAppInstalled = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+      function initPWA() {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="112" fill="#142B5E"/>
+          <rect x="44" y="44" width="424" height="424" rx="88" fill="#1E429F" stroke="#FACC15" stroke-width="18"/>
+          <circle cx="256" cy="240" r="118" fill="#FACC15"/>
+          <circle cx="218" cy="222" r="16" fill="#142B5E"/>
+          <circle cx="294" cy="222" r="16" fill="#142B5E"/>
+          <path d="M212 276c24 24 64 24 88 0" fill="none" stroke="#142B5E" stroke-width="18" stroke-linecap="round"/>
+          <text x="256" y="422" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="54" fill="#FFFFFF">IREAD-3</text>
+        </svg>`;
+        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+
+        const appleIcon = document.getElementById("apple-touch-icon");
+        if (appleIcon) appleIcon.href = iconUrl;
+
+        const manifestObj = {
+          name: "Indiana IREAD-3 Reading Adventure",
+          short_name: "IREAD-3 IN",
+          description: "Indiana Grade 3 IREAD-3 Reading Practice with 650+ Indiana questions, scores, and progress tracking.",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          orientation: "portrait-primary",
+          background_color: "#F1F5F9",
+          theme_color: "#142B5E",
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+            { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestLink = document.getElementById("pwa-manifest");
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+
+        if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+          const swCode = `
+            const CACHE_NAME = 'iread3-indiana-pwa-v1';
+            self.addEventListener('install', (event) => {
+              event.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
+              );
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(
+                caches.keys().then((keys) =>
+                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                )
+              );
+              self.clients.claim();
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                fetch(event.request)
+                  .then((res) => {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                    return res;
+                  })
+                  .catch(() => caches.match(event.request))
+              );
+            });
+          `;
+          const swUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!session) renderHome();
+      });
+
+      window.addEventListener("appinstalled", () => {
+        isAppInstalled = true;
+        deferredInstallPrompt = null;
+        if (!session) renderHome();
+      });
+
+      initPWA();
+
       const $ = (sel) => document.querySelector(sel);
       const esc = (str) =>
         String(str).replace(/[&<>"]/g, (ch) => ({
@@ -962,11 +1109,11 @@
       };
 
       const ICONS = {
-        mascot: `<svg viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7" fill="#FFFFFF"/><circle cx="9.5" cy="12" r="1.2" fill="#14213D"/><circle cx="14.5" cy="12" r="1.2" fill="#14213D"/><path d="M9.5 15.5c1.4 1.3 3.6 1.3 5 0"/><path d="M7 7l5-3 5 3"/></svg>`,
+        mascot: `<svg viewBox="0 0 24 24" fill="none" stroke="#142B5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7" fill="#FFFFFF"/><circle cx="9.5" cy="12" r="1.2" fill="#142B5E"/><circle cx="14.5" cy="12" r="1.2" fill="#142B5E"/><path d="M9.5 15.5c1.4 1.3 3.6 1.3 5 0"/><path d="M7 7l5-3 5 3"/></svg>`,
         star: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>`,
         bolt: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>`,
         flame: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.5 3.5 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.4-4.7 3-6.5-.2 2.1.8 3.2 2 3.2 0-2.4 0-4.7 0-6.7z"/></svg>`,
-        buddy: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        install: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>`,
         play: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7-11-7z"/></svg>`,
         test: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>`,
         fix: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
@@ -977,6 +1124,8 @@
 
       const Q = [];
       const PASSAGES = {};
+      let activeDomainFilter = "ALL";
+      let showInstallHelp = false;
 
       function add(cat, q, correct, wrongs, passageId = null, tip = "") {
         const cleanWrongs = [...new Set(wrongs)].filter((w) => w && w !== correct).slice(0, 3);
@@ -1702,6 +1851,9 @@
 
       function renderHeader() {
         const level = Math.floor(state.xp / 100) + 1;
+        const installBtnHtml = !isAppInstalled
+          ? `<button class="install-pill-btn" data-act="install-pwa">${ICONS.install} Install App</button>`
+          : "";
         return `
           <header class="kid-header">
             <div class="kid-header-inner">
@@ -1709,13 +1861,14 @@
                 <div class="mascot-badge">${ICONS.mascot}</div>
                 <div>
                   <h1 class="kid-title">Hoosier Reading Quest</h1>
-                  <p class="kid-sub">Indiana Grade 3 IREAD-3 • ${Q.length} Questions</p>
+                  <p class="kid-sub">Indiana Grade 3 IREAD-3 • ${Q.length} Questions • PWA</p>
                 </div>
               </div>
               <div class="kid-kpis">
                 <span class="toy-pill grape">${ICONS.bolt} Lvl ${level} • ${state.xp} XP</span>
                 <span class="toy-pill sunny">${ICONS.star} ${state.stars} Stars</span>
                 <span class="toy-pill coral">${ICONS.flame} ${state.streak}d</span>
+                ${installBtnHtml}
               </div>
             </div>
           </header>
@@ -1733,106 +1886,109 @@
         html += `<main class="page">`;
 
         html += `
-          <section class="kid-card">
-            <div class="profile-row">
-              <div style="flex:1; min-width:220px;">
-                <label class="name-label" for="playerName">
-                  ${state.name ? `Hi, ${esc(state.name)}! Ready for Indiana reading?` : "What is your name, 3rd grader?"}
-                </label>
-                <input id="playerName" class="name-input" type="text" maxlength="24" value="${esc(state.name)}" placeholder="Type your name" />
-              </div>
-            </div>
+          <div class="bento-top">
+            <section class="bento-box">
+              <label class="name-label" for="playerName">
+                ${state.name ? `Hi, ${esc(state.name)}! Indiana Grade 3 Reader` : "What is your name, 3rd grader?"}
+              </label>
+              <input id="playerName" class="name-input" type="text" maxlength="24" value="${esc(state.name)}" placeholder="Type your name" />
 
-            <div class="progress-box">
-              <div class="progress-top">
-                <span>Mastered: ${masteredCount} / ${totalQ}</span>
-                <span>${pct}%</span>
+              <div class="progress-box">
+                <div class="progress-top">
+                  <span>Overall Mastery: ${masteredCount} / ${totalQ}</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="big-bar"><i style="width:${pct}%"></i></div>
               </div>
-              <div class="big-bar"><i style="width:${pct}%"></i></div>
-            </div>
-          </section>
+            </section>
 
-          <div class="guide-strip">
-            <div class="guide-icon">${ICONS.buddy}</div>
-            <div class="guide-copy">
-              <strong>Indiana 3rd Grade Reading Fun</strong>
-              <span>Tap any skill card below or start a quest. Every question gives instant score &amp; progress!</span>
+            <div class="quest-squares">
+              <button class="quest-square go" data-act="mix">
+                <span class="sq-icon-box">${ICONS.play}</span>
+                <div>
+                  <strong>20-Question Quest</strong>
+                  <small>Indiana mix • +15 XP</small>
+                </div>
+              </button>
+              <button class="quest-square blue" data-act="test">
+                <span class="sq-icon-box">${ICONS.test}</span>
+                <div>
+                  <strong>IREAD-3 Test (40)</strong>
+                  <small>Instant feedback + score</small>
+                </div>
+              </button>
+              ${
+                fixIds.length
+                  ? `<button class="quest-square fix" data-act="fix">
+                      <span class="sq-icon-box">${ICONS.fix}</span>
+                      <div>
+                        <strong>Fix My Mistakes (${fixIds.length})</strong>
+                        <small>Practice missed items to earn stars</small>
+                      </div>
+                    </button>`
+                  : ""
+              }
             </div>
           </div>
 
-          <div class="play-grid">
-            <button class="toy-btn go" data-act="mix">
-              <span class="toy-btn-badge">${ICONS.play}</span>
-              <div>
-                <strong>20-Question Quest</strong>
-                <small>Fun Indiana mix • +15 XP each</small>
-              </div>
-            </button>
-            <button class="toy-btn blue" data-act="test">
-              <span class="toy-btn-badge">${ICONS.test}</span>
-              <div>
-                <strong>IREAD-3 Practice Test</strong>
-                <small>40 questions • Instant feedback + score report</small>
-              </div>
-            </button>
-            ${
-              fixIds.length
-                ? `<button class="toy-btn fix" data-act="fix">
-                    <span class="toy-btn-badge">${ICONS.fix}</span>
-                    <div>
-                      <strong>Fix My Mistakes (${fixIds.length})</strong>
-                      <small>Try missed questions again to earn stars!</small>
-                    </div>
-                  </button>`
-                : ""
-            }
+          <div class="filter-tabs">
+            <button class="tab-chip ${activeDomainFilter === "ALL" ? "active" : ""}" data-act="filter" data-dom="ALL">All Skills (14)</button>
+            <button class="tab-chip ${activeDomainFilter === "F" ? "active" : ""}" data-act="filter" data-dom="F">Word Sounds &amp; Parts (8)</button>
+            <button class="tab-chip ${activeDomainFilter === "V" ? "active" : ""}" data-act="filter" data-dom="V">Word Power (4)</button>
+            <button class="tab-chip ${activeDomainFilter === "R" ? "active" : ""}" data-act="filter" data-dom="R">Indiana Stories &amp; Facts (2)</button>
           </div>
         `;
 
-        Object.keys(AREAS).forEach((areaKey) => {
-          const area = AREAS[areaKey];
-          html += `
-            <div class="zone-banner ${area.zoneClass}">
-              <h2>${esc(area.title)}</h2>
-              <span class="zone-std">${esc(area.std)}</span>
-            </div>
-            <div class="sticker-grid">
-          `;
-
-          Object.keys(CATS)
-            .filter((cKey) => CATS[cKey][2] === areaKey)
-            .forEach((cKey) => {
-              const [label, badgeText] = CATS[cKey];
-              const list = byCat(cKey);
-              const done = list.filter((item) => state.mastered[item.id]).length;
-              const catPct = Math.round((done / list.length) * 100);
-              const st = state.catStats[cKey] || { right: 0, total: 0 };
-              const acc = st.total > 0 ? Math.round((st.right / st.total) * 100) : null;
-              const isAllDone = done === list.length;
-
-              html += `
-                <button class="sticker-card ${isAllDone ? "done-all" : ""}" data-act="cat" data-cat="${cKey}">
-                  <div class="sticker-token">${isAllDone ? "★" : esc(badgeText)}</div>
-                  <div class="sticker-body">
-                    <div class="sticker-top">
-                      <strong>${esc(label)}</strong>
-                      <span class="score-chip ${acc !== null && acc >= 70 ? "good" : ""}">${acc !== null ? `${acc}% score` : "Start"}</span>
-                    </div>
-                    <small>${done} / ${list.length} mastered (${catPct}%)</small>
+        Object.keys(AREAS)
+          .filter((areaKey) => activeDomainFilter === "ALL" || activeDomainFilter === areaKey)
+          .forEach((areaKey) => {
+            const area = AREAS[areaKey];
+            html += `
+              <section class="zone-section ${area.zoneClass}">
+                <div class="zone-header">
+                  <div class="zone-title-wrap">
+                    <span class="zone-dot"></span>
+                    <h2>${esc(area.title)}</h2>
                   </div>
-                  <div class="mini-bar"><i style="width:${catPct}%"></i></div>
-                </button>
-              `;
-            });
+                  <span class="zone-std">${esc(area.std)}</span>
+                </div>
+                <div class="tile-grid">
+            `;
 
-          html += `</div>`;
-        });
+            Object.keys(CATS)
+              .filter((cKey) => CATS[cKey][2] === areaKey)
+              .forEach((cKey) => {
+                const [label, badgeText] = CATS[cKey];
+                const list = byCat(cKey);
+                const done = list.filter((item) => state.mastered[item.id]).length;
+                const catPct = Math.round((done / list.length) * 100);
+                const st = state.catStats[cKey] || { right: 0, total: 0 };
+                const acc = st.total > 0 ? Math.round((st.right / st.total) * 100) : null;
+                const isAllDone = done === list.length;
+
+                html += `
+                  <button class="skill-square ${isAllDone ? "done-all" : ""}" data-act="cat" data-cat="${cKey}">
+                    <div class="sq-top-row">
+                      <span class="sq-code">${isAllDone ? "★" : esc(badgeText)}</span>
+                      <span class="score-chip ${acc !== null && acc >= 70 ? "good" : ""}">${acc !== null ? `${acc}%` : "Start"}</span>
+                    </div>
+                    <div class="sq-mid">
+                      <strong>${esc(label)}</strong>
+                      <small>${done}/${list.length} (${catPct}%)</small>
+                    </div>
+                    <div class="sq-bar"><i style="width:${catPct}%"></i></div>
+                  </button>
+                `;
+              });
+
+            html += `</div></section>`;
+          });
 
         html += `
-          <p class="footer-note">
-            Indiana Grade 3 IREAD-3 reading practice with ${totalQ} questions across phonics, vocabulary, stories, and Indiana facts.
-          </p>
-          <button class="reset-btn" data-act="ask-reset">Reset Progress</button>
+          <div class="footer-bar">
+            <span>Indiana Grade 3 IREAD-3 • ${totalQ} Questions • Works Offline (PWA)</span>
+            <button class="reset-btn" data-act="ask-reset">Reset Progress</button>
+          </div>
         </main>
         `;
 
@@ -1841,10 +1997,26 @@
             <div class="dialog-backdrop">
               <div class="dialog-box">
                 <h3 style="margin:0 0 6px; color:var(--navy);">Reset Progress?</h3>
-                <p style="margin:0; color:var(--muted); font-size:0.92rem;">This clears your stars, XP, streak, and mastered questions.</p>
+                <p style="margin:0; color:var(--muted); font-size:0.9rem;">This clears your stars, XP, streak, and mastered questions.</p>
                 <div class="dialog-btns">
                   <button data-act="cancel-reset">Cancel</button>
                   <button class="danger" data-act="confirm-reset">Reset</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (showInstallHelp) {
+          html += `
+            <div class="dialog-backdrop">
+              <div class="dialog-box">
+                <h3 style="margin:0 0 6px; color:var(--navy);">Install Hoosier Reading Quest</h3>
+                <p style="margin:0; color:var(--muted); font-size:0.9rem; line-height:1.45;">
+                  To install as an app on your tablet or phone: tap your browser’s <strong>Share</strong> or <strong>Menu (⋮)</strong> button and select <strong>Add to Home Screen</strong> or <strong>Install App</strong>.
+                </p>
+                <div class="dialog-btns">
+                  <button data-act="close-install">Got It</button>
                 </div>
               </div>
             </div>
@@ -1993,7 +2165,7 @@
         $("#app").innerHTML = `
           ${renderHeader()}
           <main class="page">
-            <section class="kid-card summary-hero">
+            <section class="bento-box summary-hero" style="margin-bottom:14px;">
               <span class="summary-tag ${passed ? "pass" : "try"}">
                 ${pct >= 85 ? "Super 3rd Grade Score!" : passed ? "Great Reading Work!" : "Keep Practicing!"}
               </span>
@@ -2005,8 +2177,8 @@
 
             ${
               session.missedList.length
-                ? `<section class="kid-card">
-                    <h2 style="margin:0 0 8px; font-size:1.08rem; color:var(--navy);">Review These Questions</h2>
+                ? `<section class="bento-box" style="margin-bottom:14px;">
+                    <h2 style="margin:0 0 8px; font-size:1.06rem; color:var(--navy);">Review These Questions</h2>
                     ${session.missedList
                       .map((id) => {
                         const item = Q[id];
@@ -2019,8 +2191,8 @@
                       })
                       .join("")}
                   </section>
-                  <button class="toy-btn go" style="margin-bottom:12px;" data-act="retry-missed">
-                    <span class="toy-btn-badge">${ICONS.fix}</span>
+                  <button class="quest-square go" style="width:100%; margin-bottom:12px;" data-act="retry-missed">
+                    <span class="sq-icon-box">${ICONS.fix}</span>
                     <div>
                       <strong>Practice Missed (${session.missedList.length})</strong>
                       <small>Try again to earn more stars</small>
@@ -2029,8 +2201,8 @@
                 : ""
             }
 
-            <button class="toy-btn blue" data-act="home">
-              <span class="toy-btn-badge">${ICONS.home}</span>
+            <button class="quest-square blue" style="width:100%;" data-act="home">
+              <span class="sq-icon-box">${ICONS.home}</span>
               <div>
                 <strong>Back to Reading Skills</strong>
                 <small>Choose another Indiana 3rd-grade topic</small>
@@ -2049,13 +2221,29 @@
         window.speechSynthesis.speak(utter);
       }
 
-      document.addEventListener("click", (e) => {
+      document.addEventListener("click", async (e) => {
         const target = e.target.closest("[data-act]");
         if (!target) return;
         const act = target.dataset.act;
 
         if (act === "home") {
           if (window.speechSynthesis) window.speechSynthesis.cancel();
+          renderHome();
+        } else if (act === "filter") {
+          activeDomainFilter = target.dataset.dom || "ALL";
+          renderHome();
+        } else if (act === "install-pwa") {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice.catch(() => {});
+            deferredInstallPrompt = null;
+            renderHome();
+          } else {
+            showInstallHelp = true;
+            renderHome();
+          }
+        } else if (act === "close-install") {
+          showInstallHelp = false;
           renderHome();
         } else if (act === "mix") {
           startSession("20-Question Quest", pickIds(allIds(), 20), false);
