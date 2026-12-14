@@ -80,13 +80,47 @@
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 16px;
       line-height: 1.55;
-      padding-bottom: 86px;
+      padding-bottom: 48px;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 100px;
+      }
     }
 
     h1, h2, h3, h4 {
       font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
       letter-spacing: -0.015em;
       margin: 0;
+    }
+
+    /* Modern Geometric Shape Icons */
+    .geo-shape {
+      display: inline-block;
+      flex: none;
+    }
+
+    .geo-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.35);
+    }
+
+    .pastel-art-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: var(--shadow-xs);
     }
 
     /* Fun Learning Header & Mobile App Frame Styling */
@@ -185,9 +219,15 @@
     /* Pastel Fun Learning Cards */
     .pastel-card-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
       margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .pastel-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 640px) {
@@ -233,6 +273,11 @@
     .pastel-tile.peach {
       background: linear-gradient(135deg, #FFEDD5 0%, #FFF7ED 100%);
       border-color: #FED7AA;
+    }
+
+    .pastel-tile.iris {
+      background: linear-gradient(135deg, #EDE9FE 0%, #F5F3FF 100%);
+      border-color: #DDD6FE;
     }
 
     .pastel-tile-text strong {
@@ -304,27 +349,35 @@
       box-shadow: 0 6px 14px -4px rgba(29, 78, 216, 0.4);
     }
 
-    /* Mobile Bottom Navigation Bar */
+    /* Floating Mobile Bottom Navigation Bar (Mobile Only) */
     .bottom-nav-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 45;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid #E2E8F0;
-      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .bottom-nav-bar {
+        display: block;
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        z-index: 45;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid #CBD5E1;
+        border-radius: 24px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      }
     }
 
     .bottom-nav-inner {
-      max-width: 640px;
+      max-width: 560px;
       margin: 0 auto;
-      padding: 7px 14px;
+      padding: 6px 10px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
 
     .bottom-nav-btn {
@@ -332,27 +385,218 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 6px 4px;
-      border-radius: 12px;
+      gap: 3px;
+      padding: 7px 2px;
+      border-radius: 16px;
       border: 0;
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       cursor: pointer;
       transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .bottom-nav-btn span.b-ico {
-      font-size: 1.05rem;
-      line-height: 1;
-    }
-
     .bottom-nav-btn.active {
       background: #EFF6FF;
       color: #1D4ED8;
+    }
+
+    /* Vocabulary Studio Styles */
+    .vocab-studio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .vocab-mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vocab-mode-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .vocab-mode-btn.active {
+      background: var(--violet-600);
+      border-color: var(--violet-600);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px -4px rgba(124, 58, 237, 0.35);
+    }
+
+    .week-filter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .week-select {
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .vocab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vocab-word-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vocab-word-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vocab-term {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .vocab-pos-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--violet-50);
+      color: var(--violet-600);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .vocab-week-pill {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-50);
+      color: var(--blue-700);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .vocab-def {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .vocab-rel-row {
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--line);
+    }
+
+    .vocab-rel-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .vocab-rel-tag.same {
+      background: var(--emerald-100);
+      color: var(--emerald-700);
+    }
+
+    .vocab-rel-tag.opp {
+      background: var(--rose-100);
+      color: var(--rose-600);
+    }
+
+    .vocab-ex {
+      margin: 0;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .flashcard-box {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .flashcard-face {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, #F5F3FF 0%, #EFF6FF 100%);
+      border: 1px solid #DDD6FE;
+      margin: 14px 0 18px;
+    }
+
+    .flashcard-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .icon-svg {
@@ -1476,19 +1720,113 @@
       };
 
       const ICONS = {
-        book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-        star: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>`,
-        bolt: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>`,
-        flame: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.5 3.5 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.4-4.7 3-6.5-.2 2.1.8 3.2 2 3.2 0-2.4 0-4.7 0-6.7z"/></svg>`,
-        install: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>`,
-        play: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7-11-7z"/></svg>`,
-        test: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>`,
-        fix: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
-        back: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>`,
-        home: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>`,
-        speaker: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`,
-        next: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>`
+        book: `<svg class="geo-shape" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/></svg>`,
+        star: `<svg class="geo-shape" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9.5 16.5,14.2 18.2,21 12,17.2 5.8,21 7.5,14.2 2,9.5 9,9"/></svg>`,
+        bolt: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>`,
+        flame: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="13" r="8"/><polygon points="12,2 16,8 8,8"/></svg>`,
+        install: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="15"/><polyline points="7,10 12,15 17,10"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`,
+        play: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,5 20,12 7,19"/></svg>`,
+        test: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg>`,
+        fix: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><polygon points="12,3 21,19 3,19"/></svg>`,
+        back: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>`,
+        home: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><polygon points="12,3 22,11 2,11"/></svg>`,
+        speaker: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="4,9 10,9 15,5 15,19 10,15 4,15"/><circle cx="19" cy="12" r="2"/></svg>`,
+        next: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg>`,
+        search: `<svg class="geo-shape" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="21" y2="21" stroke-linecap="round"/></svg>`,
+        bell: `<svg class="geo-shape" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><circle cx="12" cy="20" r="2" fill="currentColor"/></svg>`,
+        shapeMint: `<svg class="geo-shape" width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="4" width="11" height="11" rx="3" fill="#059669"/><circle cx="20" cy="19" r="6" fill="#10B981"/></svg>`,
+        shapeButter: `<svg class="geo-shape" width="28" height="28" viewBox="0 0 28 28"><polygon points="14,3 25,22 3,22" fill="#D97706"/><circle cx="14" cy="15" r="3" fill="#FEF08A"/></svg>`,
+        shapeSky: `<svg class="geo-shape" width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="9" fill="#0284C7"/><rect x="10" y="10" width="8" height="8" rx="2" fill="#E0F2FE"/></svg>`,
+        shapePeach: `<svg class="geo-shape" width="28" height="28" viewBox="0 0 28 28"><polygon points="14,3 24,14 14,25 4,14" fill="#EA580C"/></svg>`,
+        shapeIris: `<svg class="geo-shape" width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="5" width="20" height="6" rx="3" fill="#7C3AED"/><rect x="4" y="13" width="14" height="6" rx="3" fill="#8B5CF6"/><circle cx="21" cy="16" r="3" fill="#6D28D9"/></svg>`
       };
+
+      /* =====================================================================
+         FULL WORDS & VOCABULARY BANK (35 Words Across Weeks 1, 2, and 5–6)
+         ===================================================================== */
+      const VOCAB_BANK = [
+        { word: "gradually", pos: "adverb", week: "week1", weekLabel: "Week 1", def: "Moving or changing very slowly", same: "slowly, slightly", opposite: "fast, quickly", example: "We will gradually learn our multiplication facts during the school year." },
+        { word: "merchant", pos: "noun", week: "week1", weekLabel: "Week 1", def: "Someone who sells goods to earn money", same: "salesperson, clerk", opposite: "customer, buyer", example: "She will give the store merchant the money and he will place her groceries in a bag." },
+        { word: "essential", pos: "adjective", week: "week1", weekLabel: "Week 1", def: "Something that is very important", same: "necessary, required", opposite: "unnecessary, unimportant", example: "It is essential that you put your name at the top of your homework." },
+        { word: "fortunate", pos: "adjective", week: "week1", weekLabel: "Week 1", def: "Having good luck", same: "lucky, favorable, blessed", opposite: "unlucky, unfavorable", example: "He was fortunate that his mom brought his lunch when he forgot it." },
+        { word: "immense", pos: "adjective", week: "week1", weekLabel: "Week 1", def: "Very great in size or amount", same: "large, gigantic", opposite: "small, tiny", example: "An immense crowd gathered to watch the parade." },
+        { word: "lob", pos: "verb", week: "week1", weekLabel: "Week 1", def: "To throw", same: "throw, toss", opposite: "catch, hold", example: "The pitcher will lob the ball to the first baseman for the out." },
+        { word: "tremble", pos: "verb", week: "week1", weekLabel: "Week 1", def: "To shake uncontrollably", same: "shake, shiver", opposite: "freeze, still", example: "He began to tremble as he walked into the haunted house." },
+        { word: "skeptic", pos: "noun", week: "week1", weekLabel: "Week 1", def: "Someone who is slow to believe something", same: "doubter, unbeliever", opposite: "believer, follower", example: "I have always been a skeptic when it comes to the fortunes in fortune cookies." },
+        { word: "propose", pos: "verb", week: "week1", weekLabel: "Week 1", def: "To make a suggestion or share an idea", same: "suggest, recommend", opposite: "demand, order", example: "I propose that we order pizza since you are too tired to cook dinner." },
+        { word: "inflate", pos: "verb", week: "week1", weekLabel: "Week 1", def: "To fill with air or gas", same: "expand, fill", opposite: "deflate, shrink", example: "Dad will inflate the balloons before the party." },
+        { word: "oppose", pos: "verb", week: "week1", weekLabel: "Week 1", def: "To be against something", same: "disagree, fight", opposite: "agree, consent", example: "Dad doesn't like sand, so he will oppose mom's idea to go to the beach." },
+        { word: "snide", pos: "adjective", week: "week1", weekLabel: "Week 1", def: "To do something in a mean or nasty way", same: "nasty, mean", opposite: "kind, nice", example: "Her snide look made it clear that she did not trip me on accident." },
+
+        { word: "heap", pos: "noun", week: "week2", weekLabel: "Week 2", def: "A large collection of things thrown into a pile", same: "pile, stack", opposite: "one, little", example: "The laundry lay in a heap on the floor." },
+        { word: "diverse", pos: "adjective", week: "week2", weekLabel: "Week 2", def: "Different from one another", same: "different, unlike", opposite: "same, alike", example: "The restaurant has a very diverse menu with many kinds of food." },
+        { word: "origin", pos: "noun", week: "week2", weekLabel: "Week 2", def: "The start or beginning of something", same: "beginning, start", opposite: "finish, end", example: "The origin of the river was a spring high in the mountains." },
+        { word: "assemble", pos: "verb", week: "week2", weekLabel: "Week 2", def: "To put together", same: "build, construct", opposite: "dismantle, break", example: "Can you assemble the puzzle pieces on the rug?" },
+        { word: "grumble", pos: "verb", week: "week2", weekLabel: "Week 2", def: "To complain about something in a quiet voice", same: "mutter, whine", opposite: "praise, cheer", example: "He will grumble when asked to clean his bedroom." },
+        { word: "calculate", pos: "verb", week: "week2", weekLabel: "Week 2", def: "To determine the answer", same: "compute, figure out", opposite: "guess, estimate", example: "We must calculate the total cost before buying tickets." },
+        { word: "elegant", pos: "adjective", week: "week2", weekLabel: "Week 2", def: "Something that is high quality and fancy", same: "graceful, stylish", opposite: "plain, crude", example: "The dining room had an elegant chandelier." },
+        { word: "privilege", pos: "noun", week: "week2", weekLabel: "Week 2", def: "A special benefit enjoyed under certain conditions", same: "advantage, honor", opposite: "penalty, restriction", example: "Staying up late on Friday is a privilege." },
+        { word: "fragile", pos: "adjective", week: "week2", weekLabel: "Week 2", def: "Easily broken or damaged", same: "delicate, breakable", opposite: "sturdy, strong", example: "Glass cups are fragile and must be handled gently." },
+        { word: "research", pos: "verb", week: "week2", weekLabel: "Week 2", def: "To study a specific subject", same: "investigate, examine", opposite: "ignore, neglect", example: "We went to the library to research sea turtles." },
+        { word: "defend", pos: "verb", week: "week2", weekLabel: "Week 2", def: "To prove by giving evidence", same: "justify, protect", opposite: "oppose, surrender", example: "Use quotes from the book to defend your answer." },
+        { word: "specific", pos: "adjective", week: "week2", weekLabel: "Week 2", def: "To be particular or precise", same: "exact, definite", opposite: "vague, general", example: "Give a specific time when the bus arrives." },
+
+        { word: "pledge", pos: "noun", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "A promise or agreement to do or not do something", same: "vow, promise", opposite: "break, violate", example: "We made a pledge to keep our playground clean." },
+        { word: "redundant", pos: "adjective", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "More than what is needed", same: "repetitive, wordy", opposite: "limited, incomplete", example: "Her speech was redundant since she kept repeating herself." },
+        { word: "gesture", pos: "noun", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "A movement of the body that shows an idea or feeling", same: "movement, sign", opposite: "motionless, stationary", example: 'The common gesture for "hello" is a wave of the hand.' },
+        { word: "acknowledge", pos: "verb", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "To recognize", same: "recognize, respond", opposite: "ignore, overlook", example: "The teacher will acknowledge you when you raise your hand." },
+        { word: "clutch", pos: "verb", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "To tightly hold something", same: "hold, grasp", opposite: "drop, throw", example: "The woman had a firm clutch on her purse." },
+        { word: "persevere", pos: "verb", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "To keep working on something even though it is difficult", same: "persist, endure", opposite: "quit, stop", example: "The math homework is difficult, but I will persevere and finish the assignment." },
+        { word: "literal", pos: "adjective", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "Following the usual meaning of words", same: "exact, actual", opposite: "figurative, symbolic", example: "The word cold has a literal meaning of low temperature." },
+        { word: "dialogue", pos: "noun", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "A conversation between two or more people", same: "conversation, talk", opposite: "silence, monologue", example: "The two characters had an interesting dialogue in the story." },
+        { word: "rival", pos: "noun", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "Someone who is competing to earn or win something", same: "competitor, opponent", opposite: "teammate, partner", example: "The team practiced hard to defeat their rival in the game." },
+        { word: "passion", pos: "noun", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "A strong liking for something", same: "enthusiasm, love", opposite: "dislike, apathy", example: "She has a deep passion for science and art." },
+        { word: "claim", pos: "verb", week: "weeks5_6", weekLabel: "Weeks 5–6 word bank", def: "To state as a fact", same: "state, declare", opposite: "deny, doubt", example: "He will claim that his answer is the correct one." }
+      ];
+
+      let vocabWeekFilter = "all";
+      let vocabMode = "wordlist";
+      let flashIndex = 0;
+      let flashFlipped = false;
+      let vocabQuizIndex = 0;
+      let vocabQuizScore = 0;
+      let vocabQuizAnswered = 0;
+      let vocabQuizPicked = null;
+      let vocabQuizPool = [];
+      let workbookSelections = {};
+
+      function getVocabWordsByWeek() {
+        if (vocabWeekFilter === "all") return VOCAB_BANK;
+        return VOCAB_BANK.filter((w) => w.week === vocabWeekFilter);
+      }
+
+      function buildVocabQuizSet() {
+        const source = getVocabWordsByWeek();
+        const allDefs = VOCAB_BANK.map((w) => w.def);
+        return liveShuffle(source).map((item) => {
+          const wrongs = pickDistractors(allDefs, 3, item.def);
+          const options = liveShuffle([item.def, ...wrongs]);
+          return {
+            word: item.word,
+            pos: item.pos,
+            weekLabel: item.weekLabel,
+            example: item.example,
+            same: item.same,
+            opposite: item.opposite,
+            question: `What does “${item.word}” (${item.pos}) mean?`,
+            options,
+            answerIndex: options.indexOf(item.def)
+          };
+        });
+      }
+
+      function resetVocabQuizSession() {
+        vocabQuizPool = buildVocabQuizSet();
+        vocabQuizIndex = 0;
+        vocabQuizScore = 0;
+        vocabQuizAnswered = 0;
+        vocabQuizPicked = null;
+      }
 
       const Q = [];
       const PASSAGES = {};
@@ -1532,6 +1870,12 @@
           std: "Indiana Grade 3 • 3.RC.11 & 3.RC.12",
           desc: "Build vocabulary with synonyms, antonyms, multiple-meaning words, and context clues in Indiana sentences.",
           badge: "Vocabulary"
+        },
+        W: {
+          title: "Words & Vocabulary Studio",
+          std: "Weekly Word Bank • Word List, Flashcards, Smart Review, Quiz & Workbook",
+          desc: "Explore all 35 words across All weeks, Week 1, Week 2, and Weeks 5–6 word bank with definitions, SAME, OPPOSITE, and example sentences.",
+          badge: "Words & Vocabulary"
         },
         R: {
           title: "Indiana Stories & Facts",
@@ -2610,7 +2954,12 @@
           <header class="kid-header">
             <div class="kid-header-inner">
               <div class="kid-greeting-wrap">
-                <div class="kid-avatar" aria-hidden="true">🦊</div>
+                <div class="geo-avatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <polygon points="12,7 16,15 8,15" fill="#FFFFFF"/>
+                  </svg>
+                </div>
                 <div>
                   <div class="kid-hello">Hello • Lvl ${level} (${state.xp} XP) • ${state.streak}d</div>
                   <h1 class="kid-name-title">${esc(displayName)}</h1>
@@ -2618,8 +2967,8 @@
               </div>
               <div class="kid-header-actions">
                 <span class="star-badge-pill">${ICONS.star} ${state.stars}</span>
-                <button class="circle-icon-btn" data-act="open-section" data-sec="R" title="Search Passages">🔍</button>
-                <button class="circle-icon-btn" data-act="mix" title="Quick Quest">🔔</button>
+                <button class="circle-icon-btn" data-act="open-section" data-sec="W" title="Words & Vocabulary">${ICONS.search}</button>
+                <button class="circle-icon-btn" data-act="mix" title="Quick Quest">${ICONS.bell}</button>
                 ${installBtnHtml}
               </div>
             </div>
@@ -2629,22 +2978,26 @@
 
       function renderBottomNav(activeTab = "home") {
         return `
-          <nav class="bottom-nav-bar" aria-label="Bottom Navigation">
+          <nav class="bottom-nav-bar" aria-label="Floating Mobile Navigation">
             <div class="bottom-nav-inner">
               <button class="bottom-nav-btn ${activeTab === "home" ? "active" : ""}" data-act="home">
-                <span class="b-ico">🏠</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="10" width="16" height="10" rx="2"/><polygon points="12,3 22,11 2,11"/></svg>
                 <span>Home</span>
               </button>
               <button class="bottom-nav-btn ${activeTab === "F" ? "active" : ""}" data-act="open-section" data-sec="F">
-                <span class="b-ico">🔤</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="4" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="4"/></svg>
                 <span>Sounds</span>
               </button>
+              <button class="bottom-nav-btn ${activeTab === "W" ? "active" : ""}" data-act="open-section" data-sec="W">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="4" y1="7" x2="20" y2="7" stroke-linecap="round"/><line x1="4" y1="12" x2="15" y2="12" stroke-linecap="round"/><circle cx="18.5" cy="16.5" r="3"/></svg>
+                <span>Vocab</span>
+              </button>
               <button class="bottom-nav-btn ${activeTab === "V" ? "active" : ""}" data-act="open-section" data-sec="V">
-                <span class="b-ico">✨</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="12,3 21,19 3,19"/></svg>
                 <span>Words</span>
               </button>
               <button class="bottom-nav-btn ${activeTab === "R" ? "active" : ""}" data-act="open-section" data-sec="R">
-                <span class="b-ico">📖</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="3" width="16" height="18" rx="3"/><line x1="8" y1="8" x2="16" y2="8"/></svg>
                 <span>Stories</span>
               </button>
             </div>
@@ -2675,48 +3028,261 @@
           <div class="section-switch-pills" role="navigation" aria-label="Sections">
             <button class="switch-pill ${activeSec === "F" ? "active" : ""}" data-act="open-section" data-sec="F">Sounds &amp; Parts</button>
             <button class="switch-pill ${activeSec === "V" ? "active" : ""}" data-act="open-section" data-sec="V">Word Power</button>
+            <button class="switch-pill ${activeSec === "W" ? "active" : ""}" data-act="open-section" data-sec="W">Words &amp; Vocabulary</button>
             <button class="switch-pill ${activeSec === "R" ? "active" : ""}" data-act="open-section" data-sec="R">Stories &amp; Facts</button>
           </div>
         `;
       }
+      function renderVocabStudioContent() {
+        const words = getVocabWordsByWeek();
+        let out = `
+          <div class="vocab-studio-bar">
+            <div class="vocab-mode-tabs" role="tablist" aria-label="Vocabulary Modes">
+              <button class="vocab-mode-btn ${vocabMode === "wordlist" ? "active" : ""}" data-act="vocab-mode" data-mode="wordlist">Word list</button>
+              <button class="vocab-mode-btn ${vocabMode === "flashcards" ? "active" : ""}" data-act="vocab-mode" data-mode="flashcards">Flashcards</button>
+              <button class="vocab-mode-btn ${vocabMode === "smart" ? "active" : ""}" data-act="vocab-mode" data-mode="smart">Smart review</button>
+              <button class="vocab-mode-btn ${vocabMode === "quiz" ? "active" : ""}" data-act="vocab-mode" data-mode="quiz">Quiz</button>
+              <button class="vocab-mode-btn ${vocabMode === "workbook" ? "active" : ""}" data-act="vocab-mode" data-mode="workbook">Workbook</button>
+            </div>
 
-      function renderSkillGrid(catKeys, zoneClass) {
-        let grid = `<div class="tiles-grid">`;
-        catKeys.forEach((catKey) => {
-          const [label, code] = CATS[catKey];
-          const pool = byCat(catKey);
-          const done = pool.filter((q) => state.mastered[q.id]).length;
-          const pct = pool.length ? Math.round((done / pool.length) * 100) : 0;
-          const complete = done === pool.length && pool.length > 0;
-          grid += `
-            <button class="skill-tile ${zoneClass} ${complete ? "mastered" : ""}" data-act="cat" data-cat="${catKey}">
-              <div class="skill-top">
-                <span class="code-badge">${code}</span>
-                <span class="count-tag ${complete ? "complete" : ""}">${done}/${pool.length}</span>
+            <div class="week-filter-wrap">
+              <label for="vocabWeekSelect" style="font-size:0.8rem; font-weight:800; color:var(--ink-secondary);">Week</label>
+              <select id="vocabWeekSelect" class="week-select">
+                <option value="all" ${vocabWeekFilter === "all" ? "selected" : ""}>All weeks (${VOCAB_BANK.length})</option>
+                <option value="week1" ${vocabWeekFilter === "week1" ? "selected" : ""}>Week 1 (12)</option>
+                <option value="week2" ${vocabWeekFilter === "week2" ? "selected" : ""}>Week 2 (12)</option>
+                <option value="weeks5_6" ${vocabWeekFilter === "weeks5_6" ? "selected" : ""}>Weeks 5–6 word bank (11)</option>
+              </select>
+            </div>
+          </div>
+        `;
+
+        if (!words.length) {
+          return out + `<div class="modern-card"><p style="margin:0; font-weight:700;">No words in this week filter.</p></div>`;
+        }
+
+        if (vocabMode === "wordlist") {
+          out += `<div class="vocab-grid">`;
+          words.forEach((item) => {
+            out += `
+              <article class="vocab-word-card">
+                <div class="vocab-word-head">
+                  <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+                    <span class="vocab-term">${esc(item.word)}</span>
+                    <span class="vocab-pos-pill">${esc(item.pos)}</span>
+                  </div>
+                  <span class="vocab-week-pill">${esc(item.weekLabel)}</span>
+                </div>
+                <p class="vocab-def">${esc(item.def)}</p>
+                <div class="vocab-rel-row">
+                  <div><span class="vocab-rel-tag same">SAME</span><strong>${esc(item.same)}</strong></div>
+                  <div><span class="vocab-rel-tag opp">OPPOSITE</span><strong>${esc(item.opposite)}</strong></div>
+                </div>
+                <p class="vocab-ex">“${esc(item.example)}”</p>
+              </article>
+            `;
+          });
+          out += `</div>`;
+        } else if (vocabMode === "flashcards") {
+          const safeIdx = flashIndex % words.length;
+          const card = words[safeIdx];
+          out += `
+            <div class="flashcard-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="vocab-week-pill">${esc(card.weekLabel)} • ${esc(card.pos)}</span>
+                <span style="font-size:0.82rem; font-weight:800; color:var(--ink-muted);">Card ${safeIdx + 1} of ${words.length}</span>
               </div>
-              <div class="skill-body">
-                <strong>${esc(label)}</strong>
-                <small>${pool.length} Indiana items (${pct}%)</small>
+
+              <div class="flashcard-face">
+                ${
+                  !flashFlipped
+                    ? `<div style="font-family:'Fredoka',sans-serif; font-size:2.1rem; font-weight:700; color:var(--ink);">${esc(card.word)}</div>
+                       <div style="font-size:0.85rem; font-weight:700; color:var(--violet-600);">Part of speech: ${esc(card.pos)}</div>
+                       <p style="margin:6px 0 0; font-size:0.9rem; font-style:italic; color:var(--ink-secondary);">“${esc(card.example)}”</p>`
+                    : `<div style="font-family:'Fredoka',sans-serif; font-size:1.5rem; font-weight:700; color:var(--ink);">${esc(card.word)}</div>
+                       <p style="margin:0; font-size:1rem; font-weight:700; color:var(--ink);">${esc(card.def)}</p>
+                       <div style="font-size:0.84rem; color:var(--emerald-700); font-weight:800;">SAME: ${esc(card.same)}</div>
+                       <div style="font-size:0.84rem; color:var(--rose-600); font-weight:800;">OPPOSITE: ${esc(card.opposite)}</div>
+                       <p style="margin:4px 0 0; font-size:0.86rem; font-style:italic; color:var(--ink-secondary);">“${esc(card.example)}”</p>`
+                }
               </div>
-              <div class="mini-bar"><i style="width:${pct}%"></i></div>
-            </button>
+
+              <div style="margin-bottom:14px;">
+                <button class="continue-btn" style="max-width:260px; margin:0 auto;" data-act="vocab-flip">
+                  ${flashFlipped ? "Show Word Front" : "Flip for Meaning, SAME & OPPOSITE"}
+                </button>
+              </div>
+
+              <div class="flashcard-nav">
+                <button class="back-btn" data-act="vocab-prev">${ICONS.back} Previous</button>
+                <button class="mini-pill-btn" data-act="vocab-say-card">${ICONS.speaker} Hear Word</button>
+                <button class="back-btn" data-act="vocab-next">Next ${ICONS.next}</button>
+              </div>
+            </div>
           `;
-        });
-        grid += `</div>`;
-        return grid;
-      }
+        } else if (vocabMode === "smart") {
+          const sorted = [...words].sort((a, b) => {
+            const aKey = `vw_${a.word}`;
+            const bKey = `vw_${b.word}`;
+            const aScore = (state.mastered[aKey] ? 2 : 0) - (state.missed[aKey] ? 2 : 0);
+            const bScore = (state.mastered[bKey] ? 2 : 0) - (state.missed[bKey] ? 2 : 0);
+            return aScore - bScore;
+          });
+          out += `
+            <div class="modern-card" style="margin-bottom:14px;">
+              <h3 style="font-size:1.15rem; color:var(--ink);">Smart Review Priority Queue</h3>
+              <p style="margin:4px 0 0; font-size:0.88rem; color:var(--ink-secondary);">
+                Words needing practice appear first. Mark each word as <strong>Needs Review</strong> or <strong>Mastered</strong>.
+              </p>
+            </div>
+            <div class="vocab-grid">
+          `;
+          sorted.forEach((item) => {
+            const key = `vw_${item.word}`;
+            const isMastered = !!state.mastered[key];
+            const isNeeds = !!state.missed[key];
+            out += `
+              <article class="vocab-word-card">
+                <div class="vocab-word-head">
+                  <div>
+                    <span class="vocab-term">${esc(item.word)}</span>
+                    <span class="vocab-pos-pill" style="margin-left:6px;">${esc(item.pos)}</span>
+                  </div>
+                  <span class="count-tag ${isMastered ? "complete" : ""}">${isMastered ? "Mastered" : isNeeds ? "Needs Review" : "Queued"}</span>
+                </div>
+                <p class="vocab-def">${esc(item.def)}</p>
+                <div style="font-size:0.82rem; font-weight:700; color:var(--ink-secondary);">
+                  SAME: ${esc(item.same)} • OPPOSITE: ${esc(item.opposite)}
+                </div>
+                <div style="display:flex; gap:8px; margin-top:4px; flex-wrap:wrap;">
+                  <button class="mini-pill-btn danger" data-act="vocab-mark-review" data-word="${esc(item.word)}">Needs Review</button>
+                  <button class="mini-pill-btn" style="background:var(--emerald-50); border-color:#A7F3D0; color:var(--emerald-700);" data-act="vocab-mark-mastered" data-word="${esc(item.word)}">Mark Mastered</button>
+                </div>
+              </article>
+            `;
+          });
+          out += `</div>`;
+        } else if (vocabMode === "quiz") {
+          if (!vocabQuizPool.length) {
+            vocabQuizPool = buildVocabQuizSet();
+          }
+          if (vocabQuizIndex >= vocabQuizPool.length) {
+            const pct = vocabQuizPool.length ? Math.round((vocabQuizScore / vocabQuizPool.length) * 100) : 0;
+            out += `
+              <div class="modern-card score-center">
+                <span class="status-pill ${pct >= 70 ? "pass" : "try"}">Vocabulary Quiz Complete</span>
+                <div class="score-big">${vocabQuizScore} / ${vocabQuizPool.length} (${pct}%)</div>
+                <p style="margin:6px 0 16px; color:var(--ink-secondary);">Great job practicing your weekly vocabulary words!</p>
+                <button class="continue-btn" style="max-width:260px; margin:0 auto;" data-act="vocab-quiz-restart">Start New Vocabulary Quiz</button>
+              </div>
+            `;
+          } else {
+            const qItem = vocabQuizPool[vocabQuizIndex];
+            const letters = ["A", "B", "C", "D"];
+            out += `
+              <section class="question-card">
+                <div class="question-meta">
+                  <span class="topic-pill">${esc(qItem.weekLabel)} • Question ${vocabQuizIndex + 1} of ${vocabQuizPool.length}</span>
+                  <span class="pill-counter">Score: ${vocabQuizScore}/${vocabQuizAnswered}</span>
+                </div>
+                <h3 class="question-stem">${esc(qItem.question)}</h3>
+                <p style="margin:0 0 14px; font-size:0.88rem; font-style:italic; color:var(--ink-secondary);">Context clue: “${esc(qItem.example)}”</p>
+                <div>
+                  ${qItem.options
+                    .map((opt, idx) => {
+                      let cls = "option-card";
+                      let badgeText = letters[idx];
+                      if (vocabQuizPicked !== null) {
+                        if (idx === qItem.answerIndex) {
+                          cls += " correct";
+                          badgeText = "✓";
+                        } else if (idx === vocabQuizPicked) {
+                          cls += " wrong";
+                          badgeText = "✕";
+                        }
+                      }
+                      return `
+                        <button class="${cls}" ${vocabQuizPicked !== null ? "disabled" : ""} data-act="vocab-quiz-pick" data-idx="${idx}">
+                          <span class="option-key">${badgeText}</span>
+                          <span>${esc(opt)}</span>
+                        </button>
+                      `;
+                    })
+                    .join("")}
+                </div>
+                ${
+                  vocabQuizPicked !== null
+                    ? `<div class="feedback-callout ${vocabQuizPicked === qItem.answerIndex ? "correct" : "wrong"}">
+                        <div>${vocabQuizPicked === qItem.answerIndex ? "Correct! (+10 XP)" : `Answer: “${esc(qItem.options[qItem.answerIndex])}”`}</div>
+                        <div style="font-size:0.83rem; font-weight:700; margin-top:4px;">SAME: ${esc(qItem.same)} • OPPOSITE: ${esc(qItem.opposite)}</div>
+                      </div>
+                      <button class="continue-btn" data-act="vocab-quiz-next">
+                        <span>${vocabQuizIndex + 1 >= vocabQuizPool.length ? "See Quiz Score" : "Next Word"}</span>
+                        ${ICONS.next}
+                      </button>`
+                    : ""
+                }
+              </section>
+            `;
+          }
+        } else if (vocabMode === "workbook") {
+          out += `
+            <div class="modern-card" style="margin-bottom:14px;">
+              <h3 style="font-size:1.15rem; color:var(--ink);">Interactive Vocabulary Workbook</h3>
+              <p style="margin:4px 0 0; font-size:0.88rem; color:var(--ink-secondary);">
+                Match each word’s <strong>SAME</strong> or <strong>OPPOSITE</strong> clue and check your workbook answers.
+              </p>
+            </div>
+            <div class="vocab-grid">
+          `;
+          words.forEach((item, idx) => {
+            const askSame = idx % 2 === 0;
+            const targetCue = askSame ? item.same : item.opposite;
+            const cueLabel = askSame ? "SAME as" : "OPPOSITE of";
+            const choicePool = liveShuffle(
+              VOCAB_BANK.filter((w) => w.word !== item.word).map((w) => w.word)
+            ).slice(0, 2);
+            const choices = detShuffle([item.word, ...choicePool]);
+            const selKey = `${item.word}_${askSame ? "s" : "o"}`;
+            const pickedVal = workbookSelections[selKey] || "";
+            const isCorrect = pickedVal === item.word;
 
-      function getFilteredPassages() {
-        const qTerm = storySearch.trim().toLowerCase();
-        return PASSAGE_DATA.filter((p) => {
-          if (storyFilter !== "all" && p.cat !== storyFilter) return false;
-          if (!qTerm) return true;
-          return (
-            p.title.toLowerCase().includes(qTerm) ||
-            p.tag.toLowerCase().includes(qTerm) ||
-            p.difficultyLabel.toLowerCase().includes(qTerm)
-          );
-        });
+            out += `
+              <article class="vocab-word-card">
+                <div class="vocab-word-head">
+                  <span class="vocab-week-pill">${esc(item.weekLabel)} • ${esc(item.pos)}</span>
+                  <span class="diff-tag">${cueLabel}</span>
+                </div>
+                <p class="vocab-def">Which word is <strong>${cueLabel}</strong> “${esc(targetCue)}”?</p>
+                <p class="vocab-ex">Sentence: “${esc(item.example)}”</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  ${choices
+                    .map((ch) => {
+                      const activeCls = pickedVal === ch ? (ch === item.word ? "active" : "") : "";
+                      const btnStyle =
+                        pickedVal === ch
+                          ? ch === item.word
+                            ? "background:var(--emerald-600); border-color:var(--emerald-600); color:#FFF;"
+                            : "background:var(--rose-600); border-color:var(--rose-600); color:#FFF;"
+                          : "";
+                      return `<button class="vocab-mode-btn ${activeCls}" style="${btnStyle}" data-act="wb-pick" data-wkey="${esc(selKey)}" data-ans="${esc(item.word)}" data-val="${esc(ch)}">${esc(ch)}</button>`;
+                    })
+                    .join("")}
+                </div>
+                ${
+                  pickedVal
+                    ? `<div style="font-size:0.82rem; font-weight:800; color:${isCorrect ? "var(--emerald-700)" : "var(--rose-600)"};">
+                        ${isCorrect ? `Correct! “${esc(item.word)}” means: ${esc(item.def)}` : `Try again! Hint: ${esc(item.def)}`}
+                      </div>`
+                    : ""
+                }
+              </article>
+            `;
+          });
+          out += `</div>`;
+        }
+
+        return out;
       }
 
       function renderSectionPage(sectionCode) {
@@ -2748,6 +3314,8 @@
           html += renderSkillGrid(["sounds", "syl", "aff", "comp", "plur", "spell", "cont", "homo"], "");
         } else if (sectionCode === "V") {
           html += renderSkillGrid(["syn", "ant", "mm", "ctx"], "violet-zone");
+        } else if (sectionCode === "W") {
+          html += renderVocabStudioContent();
         } else if (sectionCode === "R") {
           const filtered = getFilteredPassages();
           html += `
@@ -2833,6 +3401,7 @@
             <button class="fun-tab-pill active" data-act="home">All</button>
             <button class="fun-tab-pill" data-act="mix">New Quest</button>
             <button class="fun-tab-pill" data-act="open-section" data-sec="F">Sounds &amp; Parts</button>
+            <button class="fun-tab-pill" data-act="open-section" data-sec="W">Words &amp; Vocabulary</button>
             <button class="fun-tab-pill" data-act="open-section" data-sec="V">Word Power</button>
             <button class="fun-tab-pill" data-act="open-section" data-sec="R">Indiana Stories</button>
           </div>
@@ -2844,7 +3413,7 @@
                 <small>Vowel sounds, syllables, prefixes &amp; spelling.</small>
                 <em>${fDone}/${fTotal} mastered</em>
               </div>
-              <div class="pastel-art-box" aria-hidden="true">🧩</div>
+              <div class="pastel-art-box" aria-hidden="true">${ICONS.shapeMint}</div>
             </button>
 
             <button class="pastel-tile butter" data-act="open-section" data-sec="V">
@@ -2853,7 +3422,16 @@
                 <small>Synonyms, opposites, word clues &amp; meanings.</small>
                 <em>${vDone}/${vTotal} mastered</em>
               </div>
-              <div class="pastel-art-box" aria-hidden="true">🔤</div>
+              <div class="pastel-art-box" aria-hidden="true">${ICONS.shapeButter}</div>
+            </button>
+
+            <button class="pastel-tile iris" data-act="open-section" data-sec="W">
+              <div class="pastel-tile-text">
+                <strong>Words &amp; Vocabulary</strong>
+                <small>Word list, flashcards, smart review, quiz &amp; workbook.</small>
+                <em>${VOCAB_BANK.length} weekly words</em>
+              </div>
+              <div class="pastel-art-box" aria-hidden="true">${ICONS.shapeIris}</div>
             </button>
 
             <button class="pastel-tile sky" data-act="open-section" data-sec="R">
@@ -2862,7 +3440,7 @@
                 <small>Leveled tales from Level 1 to Level ${PASSAGE_DATA.length}.</small>
                 <em>${rDone}/${rTotal} mastered</em>
               </div>
-              <div class="pastel-art-box" aria-hidden="true">📚</div>
+              <div class="pastel-art-box" aria-hidden="true">${ICONS.shapeSky}</div>
             </button>
 
             <button class="pastel-tile peach" data-act="test">
@@ -2871,7 +3449,7 @@
                 <small>Full 400-question Hoosier practice challenge.</small>
                 <em>400 Questions</em>
               </div>
-              <div class="pastel-art-box" aria-hidden="true">🦊</div>
+              <div class="pastel-art-box" aria-hidden="true">${ICONS.shapePeach}</div>
             </button>
           </section>
 
@@ -3225,8 +3803,92 @@
           if (window.speechSynthesis) window.speechSynthesis.cancel();
           renderHome();
         } else if (act === "open-section") {
-          navigateTo(target.dataset.sec || "HOME", true);
+          const sec = target.dataset.sec || "HOME";
+          if (sec === "W") {
+            resetVocabQuizSession();
+          }
+          navigateTo(sec, true);
           renderHome();
+        } else if (act === "vocab-mode") {
+          vocabMode = target.dataset.mode || "wordlist";
+          flashFlipped = false;
+          if (vocabMode === "quiz") {
+            resetVocabQuizSession();
+          }
+          renderHome();
+        } else if (act === "vocab-flip") {
+          flashFlipped = !flashFlipped;
+          renderHome();
+        } else if (act === "vocab-prev") {
+          const words = getVocabWordsByWeek();
+          flashIndex = (flashIndex - 1 + words.length) % words.length;
+          flashFlipped = false;
+          renderHome();
+        } else if (act === "vocab-next") {
+          const words = getVocabWordsByWeek();
+          flashIndex = (flashIndex + 1) % words.length;
+          flashFlipped = false;
+          renderHome();
+        } else if (act === "vocab-say-card") {
+          const words = getVocabWordsByWeek();
+          const card = words[flashIndex % words.length];
+          if (card) speak(`${card.word}. ${card.def}. ${card.example}`);
+        } else if (act === "vocab-mark-review") {
+          const w = target.dataset.word;
+          if (w) {
+            state.missed[`vw_${w}`] = 1;
+            delete state.mastered[`vw_${w}`];
+            saveState();
+            renderHome();
+          }
+        } else if (act === "vocab-mark-mastered") {
+          const w = target.dataset.word;
+          if (w) {
+            state.mastered[`vw_${w}`] = 1;
+            delete state.missed[`vw_${w}`];
+            state.stars += 1;
+            state.xp += 10;
+            saveState();
+            renderHome();
+          }
+        } else if (act === "vocab-quiz-pick") {
+          const idx = Number(target.dataset.idx);
+          const qItem = vocabQuizPool[vocabQuizIndex];
+          if (qItem && vocabQuizPicked === null) {
+            vocabQuizPicked = idx;
+            vocabQuizAnswered += 1;
+            if (idx === qItem.answerIndex) {
+              vocabQuizScore += 1;
+              state.xp += 10;
+              state.stars += 1;
+              state.mastered[`vw_${qItem.word}`] = 1;
+              delete state.missed[`vw_${qItem.word}`];
+            } else {
+              state.missed[`vw_${qItem.word}`] = 1;
+            }
+            saveState();
+            renderHome();
+          }
+        } else if (act === "vocab-quiz-next") {
+          vocabQuizIndex += 1;
+          vocabQuizPicked = null;
+          renderHome();
+        } else if (act === "vocab-quiz-restart") {
+          resetVocabQuizSession();
+          renderHome();
+        } else if (act === "wb-pick") {
+          const wkey = target.dataset.wkey;
+          const ans = target.dataset.ans;
+          const val = target.dataset.val;
+          if (wkey) {
+            workbookSelections[wkey] = val;
+            if (val === ans) {
+              state.xp += 5;
+              state.mastered[`vw_${ans}`] = 1;
+              saveState();
+            }
+            renderHome();
+          }
         } else if (act === "story-filter") {
           storyFilter = target.dataset.val || "all";
           renderHome();
@@ -3325,6 +3987,12 @@
         if (e.target && e.target.id === "playerName") {
           state.name = e.target.value.trim();
           saveState();
+          renderHome();
+        } else if (e.target && e.target.id === "vocabWeekSelect") {
+          vocabWeekFilter = e.target.value;
+          flashIndex = 0;
+          flashFlipped = false;
+          resetVocabQuizSession();
           renderHome();
         }
       });
