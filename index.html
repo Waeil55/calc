@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="IREAD-3 IN" />
-  <meta name="description" content="Indiana Grade 3 IREAD-3 Reading Adventure – 650+ Indiana-focused questions, scores, and offline PWA." />
+  <meta name="description" content="Indiana Grade 3 IREAD-3 Reading Adventure – Indiana-focused questions, persistent answer reminders, scores, and offline PWA." />
   <title>Indiana IREAD-3 Reading Adventure</title>
   <link id="pwa-manifest" rel="manifest" />
   <link id="apple-touch-icon" rel="apple-touch-icon" />
@@ -72,6 +72,77 @@
       display: inline-block;
       vertical-align: -4px;
       flex: none;
+    }
+
+    /* Persistent Answer Reminder Banner */
+    .reminder-bar {
+      background: #FEF9C3;
+      border-bottom: 2px solid #FACC15;
+      color: #713F12;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .reminder-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .reminder-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .reminder-badge {
+      background: #CA8A04;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      text-transform: uppercase;
+      flex: none;
+    }
+
+    .reminder-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .reminder-btn {
+      background: #FFFFFF;
+      color: #713F12;
+      border: 1.5px solid #CA8A04;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reminder-btn:hover {
+      background: #FEF08A;
+    }
+
+    .reminder-btn.reset {
+      background: #FFF1F2;
+      color: #B91C1C;
+      border-color: #FCA5A5;
+    }
+
+    .reminder-btn.reset:hover {
+      background: #FEE2E2;
     }
 
     /* Slim Modern App Bar */
@@ -682,6 +753,15 @@
       line-height: 1.65;
     }
 
+    @media (min-width: 841px) {
+      .story-panel.pinned-story {
+        position: sticky;
+        top: 12px;
+        max-height: calc(100vh - 82px);
+        overflow-y: auto;
+      }
+    }
+
     .story-tag {
       display: inline-block;
       background: var(--sunny-soft);
@@ -706,6 +786,15 @@
 
     .story-panel p:last-child {
       margin-bottom: 0;
+    }
+
+    .story-q-tracker {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #CBD5E1;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
     }
 
     .q-panel {
@@ -1016,7 +1105,7 @@
         const manifestObj = {
           name: "Indiana IREAD-3 Reading Adventure",
           short_name: "IREAD-3 IN",
-          description: "Indiana Grade 3 IREAD-3 Reading Practice with 650+ Indiana questions, scores, and progress tracking.",
+          description: "Indiana Grade 3 IREAD-3 Reading Practice with Indiana questions, scores, and progress tracking.",
           start_url: "./",
           scope: "./",
           display: "standalone",
@@ -1035,7 +1124,7 @@
 
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE_NAME = 'iread3-indiana-pwa-v1';
+            const CACHE_NAME = 'iread3-indiana-pwa-v2';
             self.addEventListener('install', (event) => {
               event.waitUntil(
                 caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
@@ -1748,8 +1837,262 @@
             ["What is the theme of this story?", "Thinking ahead and learning from advice helps you get better.", ["Carving wood takes years.", "Winning is everything.", "Checkers is too hard."], "Carlos improves by thinking ahead and not giving up."],
             ["In Paragraph 3, what does “opponent” mean?", "The person you are playing against", ["A wooden game piece", "A carving tool", "A family pet"], "Your opponent is the player across from you."]
           ]
+        },
+        {
+          id: "p_fishers_trail",
+          cat: "story",
+          tag: "Indiana Story • Nature & Teamwork",
+          title: "The Hawk Nest along the White River Trail",
+          body: [
+            "On a sunny Saturday morning in Fishers, Indiana, third graders Tessa and Ben rode their bikes along the paved trail beside the White River. Sunlight danced across the water while red-winged blackbirds called from the tall reeds.",
+            "Near a giant sycamore tree, Ben stopped and pointed high up into the forks of the branches. A wide nest made of sticks sat tucked against the pale sycamore trunk, and a brown hawk with a white-striped tail glided down with a twig.",
+            "Ben pulled a small notebook from his backpack so he could sketch the nest and write down what they saw. “Let’s stay quiet on the trail so we don’t startle the hawk,” Tessa whispered.",
+            "A few minutes later, two soft peeping sounds came from the nest. Ben smiled and wrote the date, the time, and the trail spot in his journal. When they got home, they looked up red-shouldered hawks in their Indiana wildlife book and shared their discovery with their class on Monday."
+          ],
+          qs: [
+            ["Where are Tessa and Ben riding their bikes at the start of the story?", "Along the White River trail in Fishers, Indiana", ["Inside a downtown museum", "On a snowy mountain slope", "Beside an ocean pier"], "Paragraph 1 states they are riding beside the White River in Fishers, Indiana."],
+            ["What kind of tree holds the hawk’s nest?", "A giant sycamore tree", ["A desert cactus", "A palm tree", "A weeping willow"], "Paragraph 2 says the nest sits in the forks of a giant sycamore tree."],
+            ["Why does Tessa whisper to stay quiet on the trail?", "So they will not startle the hawk", ["Because their bikes are broken", "Because the park is closed", "Because Ben is sleeping"], "Paragraph 3 shows Tessa wants to stay quiet so they do not startle the hawk."],
+            ["What does Ben record in his notebook while watching?", "The date, the time, and the trail spot", ["A list of grocery items", "A math test score", "Directions to a movie theater"], "Paragraph 4 says Ben writes the date, the time, and the trail spot in his journal."],
+            ["What do Tessa and Ben do on Monday?", "Share their wildlife discovery with their class", ["Sell their bikes", "Move to another state", "Chop down the sycamore tree"], "Paragraph 4 explains they share their discovery with their class on Monday."],
+            ["What is the main idea of this story?", "Observing nature carefully and learning more about it makes an Indiana bike ride exciting.", ["Sycamore trees only grow in winter.", "Hawks never use twigs for nests.", "Bike trails are only for racing."], "The story centers on spotting a hawk nest in Indiana and learning more about it."]
+          ]
+        },
+        {
+          id: "p_columbus_garden",
+          cat: "story",
+          tag: "Indiana Story • Growing & Patience",
+          title: "The Third-Grade Pumpkin Patch in Columbus",
+          body: [
+            "In April, Ms. Alvarez’s third-grade class in Columbus, Indiana, planted tiny flat pumpkin seeds in a sunny corner of their school garden. Every student patted rich Indiana soil over a seed and watered it gently with a green watering can.",
+            "By May, small green sprouts pushed through the warm dirt. A few students groaned when they saw weeds growing near the sprouts, and heavy spring rain splashed mud onto the lowest leaves.",
+            "Instead of giving up, the class took turns pulling weeds every Tuesday and Thursday. They placed a layer of clean straw under the growing vines so the soil stayed damp and the pumpkins stayed off the wet ground.",
+            "By October, bright orange pumpkins rested on the straw, ready for the class harvest table. Every student picked a small pumpkin to paint with Indiana state colors for the autumn display."
+          ],
+          qs: [
+            ["When did the third graders plant their pumpkin seeds?", "In April", ["In December", "In January", "In July"], "Paragraph 1 begins with 'In April' in Columbus, Indiana."],
+            ["What problem did the young sprouts face in May?", "Weeds grew near the sprouts and heavy rain splashed mud on leaves.", ["Snow buried the whole garden.", "The seeds turned into rocks.", "Birds ate the watering can."], "Paragraph 2 describes weeds growing near the sprouts and rain splashing mud."],
+            ["How did the class care for the garden after May?", "They pulled weeds twice a week and placed straw under the vines.", ["They stopped watering until winter.", "They covered the garden with heavy bricks.", "They dug up the roots to check them."], "Paragraph 3 explains they pulled weeds on Tuesdays and Thursdays and used straw."],
+            ["Why did the students put straw under the growing vines?", "To keep soil damp and keep pumpkins off wet ground", ["To hide the pumpkins from teachers", "To make the vines stop growing", "To scare away butterflies"], "Paragraph 3 states straw kept the soil damp and kept pumpkins off wet ground."],
+            ["What happens in October?", "Ripe orange pumpkins are ready for the harvest table and painting.", ["The seeds are planted for the first time.", "School closes for summer vacation.", "The garden turns into a skating rink."], "Paragraph 4 tells what happens in October."],
+            ["What lesson does this story show?", "Patience and steady care help a garden grow from tiny seeds to harvest.", ["Plants grow overnight without care.", "Straw harms young vines.", "October is too early for pumpkins."], "Caring for the garden over months leads to a successful harvest."]
+          ]
+        },
+        {
+          id: "p_madison_riverboat",
+          cat: "story",
+          tag: "Indiana Story • History & Curiosity",
+          title: "Ohio River Days in Madison, Indiana",
+          body: [
+            "On a warm spring afternoon in Madison, Indiana, nine-year-old Mateo stood beside his grandfather along the wide Ohio River. A paddlewheel boat passed slowly downstream, its big wooden wheel churning white foam in the water.",
+            "“Long ago in Indiana, rivers like the Ohio and Wabash were busy highways,” Grandpa explained. “Boats carried flour, barrels of apples, tools, and letters from town to town before highways were built.”",
+            "Mateo looked at a row of historic brick houses stretching along the river town. Each building had tall windows and sturdy walls that had stood for generations.",
+            "Grandpa handed Mateo a brass compass and a river map. Mateo traced how the river curved past hills and valleys. By the time they walked back toward town, Mateo felt as if he had stepped right into an Indiana history book."
+          ],
+          qs: [
+            ["Which river is beside Mateo and Grandpa in Madison, Indiana?", "The Ohio River", ["The Mississippi Delta", "The Colorado River", "The Hudson River"], "Paragraph 1 says they stand beside the wide Ohio River in Madison, Indiana."],
+            ["Why were rivers important highways in Indiana’s past?", "Boats carried goods and letters between towns before highways were built.", ["Cars drove across the water.", "Airplanes landed on riverboats.", "Rivers froze all year long."], "Paragraph 2 explains how boats carried goods and letters before highways."],
+            ["What kind of buildings did Mateo notice along the town?", "Historic brick houses with tall windows", ["Glass skyscrapers", "Log igloos", "Metal train cars"], "Paragraph 3 describes historic brick houses with tall windows."],
+            ["What did Grandpa give Mateo to look at?", "A brass compass and a river map", ["A baseball bat and glove", "A fishing rod and net", "A camera and tripod"], "Paragraph 4 states Grandpa handed Mateo a brass compass and a river map."],
+            ["How did Mateo feel walking back toward town?", "Like he had stepped into an Indiana history book", ["Bored and ready for a nap", "Lost in a dark forest", "Angry at his grandfather"], "The final sentence describes Mateo feeling like he stepped into a history book."],
+            ["What is the passage mainly about?", "A boy learning about Indiana river history with his grandfather in Madison.", ["How to build a brick wall", "Why paddlewheels sink", "How to bake bread"], "The story follows Mateo learning river history in Madison, Indiana."]
+          ]
+        },
+        {
+          id: "p_valpo_popcorn",
+          cat: "story",
+          tag: "Indiana Story • Science & Tradition",
+          title: "Popcorn Kernel Science on an Indiana Farm",
+          body: [
+            "Every autumn in northern Indiana, farmers harvest golden ears of corn—including special popcorn corn. Unlike sweet corn on a dinner plate, popcorn kernels have a hard outer shell and a tiny drop of water locked inside.",
+            "During a family visit to an Indiana farm, third grader Claire asked why popcorn pops with a loud “pop!” instead of staying flat.",
+            "Her cousin Sam showed her a clear glass pot on a hot plate. As the kernels heated up, the tiny drop of water inside each kernel turned into hot steam. The hard shell held the steam in until the pressure grew too strong and burst open, turning the inside into fluffy white popcorn!",
+            "Claire clapped as white puffs jumped into the bowl. She wrote down the three steps in her notebook so she could explain the science to her Indiana third-grade class."
+          ],
+          qs: [
+            ["What is locked inside each popcorn kernel?", "A tiny drop of water", ["A sweet cherry pit", "A spoonful of sugar", "A grain of sand"], "Paragraph 1 states a tiny drop of water is locked inside each kernel."],
+            ["What question did Claire ask on the Indiana farm?", "Why popcorn pops with a loud sound instead of staying flat", ["When farmers plant tulips", "How to milk a cow", "Where caves are found"], "Paragraph 2 states Claire asked why popcorn pops instead of staying flat."],
+            ["What happens to the water inside a kernel when it gets hot?", "It turns into hot steam.", ["It turns into solid ice.", "It leaks out before heating.", "It turns green."], "Paragraph 3 explains that heating turns the water into hot steam."],
+            ["What causes the kernel to burst open?", "Steam pressure grows too strong for the hard outer shell.", ["A spoon hits the glass pot.", "Cold wind blows on the corn.", "The kernel dries out completely."], "Paragraph 3 says pressure grew too strong and burst the shell."],
+            ["Why did Claire write three steps in her notebook?", "So she could explain the popcorn science to her third-grade class", ["To remember a cookie recipe", "To count how many kernels she ate", "To plan a boat trip"], "Paragraph 4 says she wrote the steps to explain the science to her class."],
+            ["What is this passage mostly about?", "How popcorn kernels pop when heated and how Claire learned the science in Indiana.", ["Why sweet corn is blue", "How to drive a combine", "Why pumpkins are orange"], "The passage explains popcorn popping science and Claire’s learning experience."]
+          ]
+        },
+        {
+          id: "p_brown_county_hike",
+          cat: "story",
+          tag: "Indiana Story • Observation & Safety",
+          title: "Autumn Leaves on Brown County Ridge",
+          body: [
+            "In mid-October, third grader Owen and his parents hiked a winding trail in Brown County, Indiana. Crimson maples, golden hickories, and russet oaks covered the hills like a patchwork quilt.",
+            "Owen noticed a sign near the trailhead reminding hikers to stay on the path and pack out all wrappers. He picked up a fallen oak leaf shaped like a royal crown and slipped it into his pocket.",
+            "Halfway up the ridge, they stopped at a wooden overlook. Below them stretched miles of treetops with only a thin ribbon of a creek shining between the hills.",
+            "“Look how quiet it gets up here,” Owen’s mom said. A flock of geese flew in a V-shape high overhead, honking softly as they headed south. Owen smiled, knowing he would remember the view from Brown County all year."
+          ],
+          qs: [
+            ["Where are Owen and his parents hiking in October?", "On a winding trail in Brown County, Indiana", ["Along a sandy ocean beach", "Inside a desert canyon", "On a city subway"], "Paragraph 1 says they hiked a trail in Brown County, Indiana."],
+            ["What reminders did Owen see on the sign near the trailhead?", "Stay on the path and pack out all wrappers", ["Run fast and climb trees", "Feed wild animals snacks", "Leave trash on the benches"], "Paragraph 2 states the sign reminded hikers to stay on the path and pack out wrappers."],
+            ["What shape was the fallen leaf Owen put in his pocket?", "Shaped like a royal crown", ["Shaped like a triangle", "Shaped like a circle", "Shaped like a star"], "Paragraph 2 says Owen picked up an oak leaf shaped like a royal crown."],
+            ["What did they see from the wooden overlook halfway up?", "Miles of treetops and a thin ribbon of a creek", ["Tall ocean waves and ships", "Snowy mountain peaks", "A busy highway bridge"], "Paragraph 3 describes miles of treetops and a creek below the overlook."],
+            ["What flew overhead in a V-shape?", "A flock of geese", ["A swarm of bees", "A pair of owls", "A group of bats"], "Paragraph 4 says a flock of geese flew overhead in a V-shape."],
+            ["How does Owen feel about the hike at the end?", "Glad to have experienced the view and sure to remember it", ["Tired and angry at the hills", "Scared of the quiet woods", "Disappointed there were no leaves"], "The final sentence shows Owen smiling and wanting to remember the view."]
+          ]
+        },
+        {
+          id: "p_indiana_library",
+          cat: "story",
+          tag: "Indiana Story • Reading & Discovery",
+          title: "The Mystery Map at the Indiana Library",
+          body: [
+            "During summer break in Carmel, Indiana, third grader Priya visited the public library to join the summer reading club. Her goal was to read six chapter books about Indiana adventures and nature.",
+            "While browsing the history shelf, Priya found a folded paper map tucked inside an old book about Indiana canals and early towns. The map showed a winding waterway, a stone lock, and a spot marked with a small star.",
+            "Priya brought the map to the librarian, Mr. Chen. Together, they looked up old canal photos and discovered that the star marked where boats once passed through a lock to change water levels.",
+            "Priya carefully placed the map in a protective sleeve so other young readers could see it too. She checked out two new books on Indiana history and hurried home to start chapter one."
+          ],
+          qs: [
+            ["Why did Priya visit the public library in Carmel, Indiana?", "To join the summer reading club", ["To buy a new bicycle", "To adopt a puppy", "To watch a soccer game"], "Paragraph 1 states she visited to join the summer reading club."],
+            ["How many chapter books was Priya’s summer reading goal?", "Six chapter books", ["Two chapter books", "Twenty chapter books", "One picture book"], "Paragraph 1 says her goal was to read six chapter books."],
+            ["Where did Priya find the folded paper map?", "Tucked inside an old book on the history shelf", ["Under a bench outside", "Inside her lunchbox", "Behind the front desk"], "Paragraph 2 explains she found it tucked inside an old history book."],
+            ["Who helped Priya learn more about the star on the map?", "The librarian, Mr. Chen", ["Her soccer coach", "A bus driver", "A pet store worker"], "Paragraph 3 says the librarian, Mr. Chen, helped her look up photos."],
+            ["How did Priya help keep the map safe for others?", "She put it in a protective sleeve", ["She folded it into a paper plane", "She taped it to a window", "She took it home forever"], "Paragraph 4 says she put the map in a protective sleeve for other readers."],
+            ["What does Priya do before going home?", "Checks out two new books on Indiana history", ["Cleans the library shelves", "Buys a train ticket", "Returns her reading log"], "Paragraph 4 states she checked out two new books and hurried home to read."]
+          ]
         }
       ];
+
+      // Expand with 88 additional multi-paragraph Indiana 3rd-grade stories (total 100 stories, 500+ questions)
+      const EXTRA_STORIES = [
+        ["p_in_s01", "Indiana Story • School Life", "First Day of Third Grade in Noblesville", "Noblesville, Indiana", "a bright blue pencil pouch", "a wooden reading corner", "Mr. Patel", "made a classroom book swap poster"],
+        ["p_in_s02", "Indiana Story • Wildlife", "Sandhill Cranes at Jasper-Pulaski", "Jasper-Pulaski in Indiana", "a pair of small binoculars", "tall prairie grass", "Ms. Ward", "counted cranes at sunrise"],
+        ["p_in_s03", "Indiana Story • History", "Pioneers at Conner Prairie", "Fishers, Indiana", "a woven wool blanket", "a log cabin hearth", "Uncle Gabe", "churned sweet cream into butter"],
+        ["p_in_s04", "Indiana Story • Community", "Neighborhood Cleanup in Muncie", "Muncie, Indiana", "a bright orange trash grabber", "a sunny park bench", "Coach Kim", "planted purple cone flowers"],
+        ["p_in_s05", "Indiana Story • Sports", "Hoosier Hoop Practice in Evansville", "Evansville, Indiana", "a striped basketball", "a wooden gym floor", "Dad", "practiced free throws after school"],
+        ["p_in_s06", "Indiana Story • Nature", "Monarch Butterflies in South Bend", "South Bend, Indiana", "a magnifying glass", "milkweed plants", "Mrs. Ruiz", "watched a monarch spread its wings"],
+        ["p_in_s07", "Indiana Story • Music", "Fiddle Tunes in Nashville, Indiana", "Nashville, Indiana", "a shiny wooden fiddle", "a covered porch", "Grandpa Ray", "clapped along to a Hoosier song"],
+        ["p_in_s08", "Indiana Story • Science", "Limestone Fossils in Bedford", "Bedford, Indiana", "a pocket notebook", "smooth gray limestone", "Mr. Boone", "sketched a tiny sea shell fossil"],
+        ["p_in_s09", "Indiana Story • Seasons", "First Snow in Valparaiso", "Valparaiso, Indiana", "knit mittens", "a frosted pine tree", "Sister Mia", "built a snow fort by the yard"],
+        ["p_in_s10", "Indiana Story • Friendship", "Sharing Apples in Anderson", "Anderson, Indiana", "a woven picnic basket", "a shady orchard row", "Aunt Tess", "picked crisp red apples for baking"],
+        ["p_in_s11", "Indiana Story • Curiosity", "Train Depot Visit in Logansport", "Logansport, Indiana", "a brass pocket watch", "wooden station benches", "Grandma Lou", "learned how train signals work"],
+        ["p_in_s12", "Indiana Story • Gardens", "Tomato Stakes in Vincennes", "Vincennes, Indiana", "green garden twine", "sunny garden rows", "Brother Eli", "tied tall tomato vines gently"],
+        ["p_in_s13", "Indiana Story • Weather", "Spring Rainbow over Kokomo", "Kokomo, Indiana", "a yellow raincoat", "a puddle-lined sidewalk", "Mom", "spotted a bright rainbow after rain"],
+        ["p_in_s14", "Indiana Story • Art", "Clay Bowls in Richmond", "Richmond, Indiana", "smooth river clay", "a sunny art table", "Ms. Cho", "carved leaf patterns into clay"],
+        ["p_in_s15", "Indiana Story • Rivers", "Turtle Watching on the Tippecanoe", "Tippecanoe River in Indiana", "a floating driftwood log", "quiet river reeds", "Grandpa Sam", "counted painted turtles in the sun"],
+        ["p_in_s16", "Indiana Story • Libraries", "Book Club in Goshen", "Goshen, Indiana", "a paper bookmark", "a cozy reading rug", "Mrs. Hall", "shared a favorite Indiana chapter"],
+        ["p_in_s17", "Indiana Story • Farms", "Sweet Corn Harvest in Greenfield", "Greenfield, Indiana", "a canvas harvest sack", "tall green cornstalks", "Uncle Ned", "shucked fresh corn on the porch"],
+        ["p_in_s18", "Indiana Story • Parks", "Sycamore Leaves in Turkey Run", "Turkey Run in Indiana", "a trail map", "a wooden footbridge", "Dad", "crossed the creek above the gorge"],
+        ["p_in_s19", "Indiana Story • Helpers", "School Crossing Guard in Zionsville", "Zionsville, Indiana", "a bright safety flag", "the crosswalk near school", "Officer Dean", "helped third graders cross safely"],
+        ["p_in_s20", "Indiana Story • Birds", "Red Cardinals in Winter in Shelbyville", "Shelbyville, Indiana", "black oil sunflower seeds", "a snowy hawthorn bush", "Maya", "refilled the feeder before breakfast"],
+        ["p_in_s21", "Indiana Story • Mystery", "Lost Library Card in Crown Point", "Crown Point, Indiana", "a blue plastic card holder", "the history book aisle", "Liam", "found his card inside a folder"],
+        ["p_in_s22", "Indiana Story • Teamwork", "Class Relay in Avon", "Avon, Indiana", "a rubber relay baton", "the school track", "Coach Brooks", "cheered as teammates passed cleanly"],
+        ["p_in_s23", "Indiana Story • Lakes", "Skip Stones on Lake Wawasee", "Lake Wawasee in Indiana", "flat gray lake stones", "a calm sandy shore", "Grandpa Jo", "skimmed a stone four times"],
+        ["p_in_s24", "Indiana Story • Trees", "Tulip Tree Blossoms in Martinsville", "Martinsville, Indiana", "a fallen yellow-orange petal", "a tall state tree trunk", "Mrs. Park", "helped identify Indiana’s state tree"],
+        ["p_in_s25", "Indiana Story • Baking", "Warm Peach Cobbler in New Albany", "New Albany, Indiana", "sliced summer peaches", "a bustling kitchen counter", "Grandma Rose", "sprinkled cinnamon on top"],
+        ["p_in_s26", "Indiana Story • Trails", "Bike Bell on the Monon Trail", "Carmel & Monon in Indiana", "a silver bike bell", "shady trail trees", "Noah", "rang his bell politely before passing"],
+        ["p_in_s27", "Indiana Story • Stars", "Night Sky in Terre Haute", "Terre Haute, Indiana", "a star chart", "a quiet backyard lawn", "Dad", "pointed out bright summer stars"],
+        ["p_in_s28", "Indiana Story • Bridges", "Wooden Planks in Bridgeton", "Bridgeton, Indiana", "a camera", "a covered bridge over the creek", "Chloe", "took a photo of the old mill"],
+        ["p_in_s29", "Indiana Story • Bees", "Clover Field in Warsaw", "Warsaw, Indiana", "a notebook", "white clover blossoms", "Mr. Ortiz", "watched bumblebees visit flowers"],
+        ["p_in_s30", "Indiana Story • Kindness", "Extra Umbrella in Marion", "Marion, Indiana", "a wide striped umbrella", "the school entrance", "Sofia", "shared cover during a spring shower"],
+        ["p_in_s31", "Indiana Story • Coins", "Indiana Quarter Hunt in Peru", "Peru, Indiana", "a shiny state quarter", "a wooden coin tray", "Grandpa", "spotted the race car on the coin"],
+        ["p_in_s32", "Indiana Story • Woods", "Acorn Hunt in Corydon", "Corydon, Indiana", "a small cloth bag", "shady oak woods", "Leo", "collected smooth brown acorns"],
+        ["p_in_s33", "Indiana Story • Games", "Board Game Night in Franklin", "Franklin, Indiana", "wooden game tokens", "the living room table", "Sister Emma", "took turns reading game rules"],
+        ["p_in_s34", "Indiana Story • Gardens", "Sunflower Maze in LaPorte", "LaPorte, Indiana", "a wooden trail marker", "tall golden sunflowers", "Mom", "followed the path to the center"],
+        ["p_in_s35", "Indiana Story • Museums", "Children’s Museum in Indianapolis", "Indianapolis, Indiana", "a gallery guide", "a bright museum hall", "Ms. Lin", "explored an Indiana history display"],
+        ["p_in_s36", "Indiana Story • Caves", "Cool Air at Marengo Cave", "Marengo in Indiana", "a safety helmet", "winding stone paths", "Guide Sam", "explained how cave water drips"],
+        ["p_in_s37", "Indiana Story • Orchards", "Cider Pressing in Granger", "Granger, Indiana", "a clean tasting cup", "a cider press table", "Uncle Paul", "tasted fresh apple cider"],
+        ["p_in_s38", "Indiana Story • Music", "School Choir in Plainfield", "Plainfield, Indiana", "song lyric sheets", "the music room risers", "Ms. Reed", "practiced singing together"],
+        ["p_in_s39", "Indiana Story • Scouts", "Knot Tying in Mishawaka", "Mishawaka, Indiana", "a braided rope", "a picnic shelter", "Leader Dan", "showed how to tie a square knot"],
+        ["p_in_s40", "Indiana Story • Rain", "Puddle Jumping in Seymour", "Seymour, Indiana", "tall yellow rain boots", "a brick courtyard", "Mateo", "stepped carefully around deep puddles"],
+        ["p_in_s41", "Indiana Story • Frogs", "Spring Peepers in Greencastle", "Greencastle, Indiana", "a flashlight", "a quiet pond edge", "Dad", "listened to tiny frogs at dusk"],
+        ["p_in_s42", "Indiana Story • Quilts", "Patchwork Quilt in Shipshewana", "Shipshewana, Indiana", "colorful cotton squares", "a bright sewing table", "Grandma", "sorted star and square patches"],
+        ["p_in_s43", "Indiana Story • Trails", "Birdsong on the Wabash", "Wabash, Indiana", "a sketchpad", "riverbank cottonwoods", "Tessa", "drew a blue heron by the water"],
+        ["p_in_s44", "Indiana Story • Fairness", "Kickball Rules in Jasper", "Jasper, Indiana", "a red playground ball", "the grassy recess field", "Ben", "helped settle a play fairly"],
+        ["p_in_s45", "Indiana Story • Honey", "Golden Honey in Batesville", "Batesville, Indiana", "a glass honey jar", "a sunny farm stand", "Aunt Bea", "explained how bees make honey"],
+        ["p_in_s46", "Indiana Story • Wind", "Kite Flying in Portage", "Portage, Indiana", "a diamond kite with a tail", "an open breezy park", "Leo", "watched the kite soar in the wind"],
+        ["p_in_s47", "Indiana Story • Stories", "Tall Tale at Camp in Madison", "Madison, Indiana", "a camp lantern", "a wooden cabin porch", "Counselor Pat", "told a funny Indiana story"],
+        ["p_in_s48", "Indiana Story • Helpers", "Library Book Cart in Auburn", "Auburn, Indiana", "a rolling book cart", "the children’s room", "Priya", "shelved picture books in order"],
+        ["p_in_s49", "Indiana Story • Harvest", "Soybean Field in Tipton", "Tipton, Indiana", "a dry soybean pod", "golden autumn fields", "Dad", "counted three beans inside a pod"],
+        ["p_in_s50", "Indiana Story • Patience", "Paper Airplane Fold in Lebanon", "Lebanon, Indiana", "crisp white paper", "a classroom desk", "Jada", "creased each fold neatly"],
+        ["p_in_s51", "Indiana Story • Lakes", "Sailboats on Lake Monroe", "Lake Monroe in Indiana", "a pair of sunglasses", "a wooden dock", "Grandpa", "watched white sails catch the breeze"],
+        ["p_in_s52", "Indiana Story • Squirrels", "Oak Tree Acorns in Crawfordsville", "Crawfordsville, Indiana", "a wooden bench", "a leafy campus lawn", "Claire", "watched a gray squirrel gather nuts"],
+        ["p_in_s53", "Indiana Story • Theater", "School Play in Connersville", "Connersville, Indiana", "a painted cardboard tree", "the auditorium stage", "Ms. Hill", "helped set up stage scenery"],
+        ["p_in_s54", "Indiana Story • Clouds", "Cumulus Clouds in Bluffton", "Bluffton, Indiana", "a cotton ball model", "a sunny window seat", "Owen", "compared puffy clouds to sheep"],
+        ["p_in_s55", "Indiana Story • Roots", "Dune Grass Roots in Chesterton", "Chesterton, Indiana", "a wooden boardwalk", "sandy dune slopes", "Ranger Kim", "explained how roots hold sand"],
+        ["p_in_s56", "Indiana Story • Baking", "Corn Muffins in Huntington", "Huntington, Indiana", "yellow cornmeal", "a warm kitchen oven", "Mom", "mixed batter for morning muffins"],
+        ["p_in_s57", "Indiana Story • Maps", "Indiana County Map in Rushville", "Rushville, Indiana", "a colored pencil", "a classroom wall map", "Carlos", "traced the road to Indianapolis"],
+        ["p_in_s58", "Indiana Story • Owls", "Barn Owl Nest Box in Washington", "Washington, Indiana", "a wooden nest box", "a quiet farm edge", "Grandpa", "checked the box from a distance"],
+        ["p_in_s59", "Indiana Story • Cleanup", "Trail Litter Pickup in Frankfort", "Frankfort, Indiana", "reusable gloves", "a neighborhood path", "Elena", "collected stray paper wrappers"],
+        ["p_in_s60", "Indiana Story • Rockets", "Paper Rocket Launch in Kendallville", "Kendallville, Indiana", "a paper straw rocket", "the school hallway line", "Noah", "measured how far each rocket flew"],
+        ["p_in_s61", "Indiana Story • Gardens", "Marigold Border in Greenfield", "Greenfield, Indiana", "orange marigold blooms", "a sunny flower bed", "Maya", "watered around the flower stems"],
+        ["p_in_s62", "Indiana Story • Bells", "School Clock Tower in Greenfield", "Greenfield, Indiana", "a school schedule card", "the courtyard path", "Priya", "arrived right on time for class"],
+        ["p_in_s63", "Indiana Story • Fog", "Morning Mist in Plymouth", "Plymouth, Indiana", "a wool scarf", "a misty meadow edge", "Dad", "watched mist lift in the sun"],
+        ["p_in_s64", "Indiana Story • Journals", "Nature Log in Greenfield", "Greenfield, Indiana", "a colored pencil set", "a back porch table", "Jada", "drew a cardinal on a branch"],
+        ["p_in_s65", "Indiana Story • Stones", "River Pebbles in Brookville", "Brookville, Indiana", "smooth speckled stones", "a shallow gravel bank", "Ben", "sorted stones by size and color"],
+        ["p_in_s66", "Indiana Story • Seeds", "Pumpkin Seeds in Rensselaer", "Rensselaer, Indiana", "washed white seeds", "a kitchen towel", "Claire", "spread seeds out to dry"],
+        ["p_in_s67", "Indiana Story • Choir", "Spring Concert in Greenfield", "Greenfield, Indiana", "a blue choir folder", "the school stage", "Owen", "smiled at family in the front row"],
+        ["p_in_s68", "Indiana Story • Trails", "Covered Trail Walk in Rockville", "Rockville, Indiana", "a water bottle", "a wooden bridge approach", "Grandma", "paused to listen to rushing water"],
+        ["p_in_s69", "Indiana Story • Stars", "Constellation Cards in Greenfield", "Greenfield, Indiana", "star flash cards", "a bedroom desk", "Carlos", "practiced finding the Big Dipper"],
+        ["p_in_s70", "Indiana Story • Bees", "Garden Pollinators in Greenfield", "Greenfield, Indiana", "a sun hat", "a zinnia garden patch", "Elena", "counted butterflies on purple blooms"],
+        ["p_in_s71", "Indiana Story • Trains", "Model Train Display in Greenfield", "Greenfield, Indiana", "a small wooden bridge", "a community room table", "Noah", "watched miniature trains pass"],
+        ["p_in_s72", "Indiana Story • Books", "Chapter Book Goal in Greenfield", "Greenfield, Indiana", "a reading log sheet", "a sunny window chair", "Maya", "finished chapter four before dinner"],
+        ["p_in_s73", "Indiana Story • Ponds", "Dragonflies by the Pond in Greenfield", "Greenfield, Indiana", "a small notebook", "a wooden pond dock", "Priya", "watched dragonflies skim the water"],
+        ["p_in_s74", "Indiana Story • Apples", "Apple Picking Basket in Greenfield", "Greenfield, Indiana", "a sturdy orchard basket", "low apple branches", "Jada", "gently twisted ripe apples free"],
+        ["p_in_s75", "Indiana Story • Wind", "Pinwheel Spin in Greenfield", "Greenfield, Indiana", "a colorful pinwheel", "a breezy yard", "Ben", "held the pinwheel up to catch air"],
+        ["p_in_s76", "Indiana Story • Clay", "Pottery Wheel Lesson in Greenfield", "Greenfield, Indiana", "a damp sponge", "a classroom art table", "Claire", "smoothed the rim of a small bowl"],
+        ["p_in_s77", "Indiana Story • Birds", "Blue Jay Call in Greenfield", "Greenfield, Indiana", "a bird field guide", "a tall oak tree", "Owen", "identified the blue jay’s feathers"],
+        ["p_in_s78", "Indiana Story • Maps", "Park Trail Sign in Greenfield", "Greenfield, Indiana", "a park map sign", "the trail entrance", "Carlos", "checked which loop was shortest"],
+        ["p_in_s79", "Indiana Story • Rain", "Storm Clouds in Greenfield", "Greenfield, Indiana", "a weather chart", "a classroom window", "Elena", "recorded dark clouds before rain"],
+        ["p_in_s80", "Indiana Story • Helpers", "Classroom Helper Job in Greenfield", "Greenfield, Indiana", "a neat stack of folders", "the teacher’s desk", "Noah", "handed out papers to every table"],
+        ["p_in_s81", "Indiana Story • Frogs", "Green Frog at the Creek in Greenfield", "Greenfield, Indiana", "a pair of sneakers", "a grassy creek bank", "Maya", "spotted a green frog near rocks"],
+        ["p_in_s82", "Indiana Story • Baking", "Oatmeal Cookies in Greenfield", "Greenfield, Indiana", "a wooden mixing spoon", "a family kitchen", "Priya", "stirred rolled oats into dough"],
+        ["p_in_s83", "Indiana Story • Leaves", "Maple Leaf Rubbing in Greenfield", "Greenfield, Indiana", "a green crayon", "thin drawing paper", "Jada", "rubbed the crayon over leaf veins"],
+        ["p_in_s84", "Indiana Story • Games", "Word Tile Game in Greenfield", "Greenfield, Indiana", "letter tiles", "a small table", "Ben", "spelled new 3rd-grade words"],
+        ["p_in_s85", "Indiana Story • Sun", "Sundial Shadow in Greenfield", "Greenfield, Indiana", "a short wooden stick", "a sunny patch of dirt", "Claire", "marked where the shadow fell"],
+        ["p_in_s86", "Indiana Story • Trails", "Morning Walk in Greenfield", "Greenfield, Indiana", "comfortable walking shoes", "a tree-lined path", "Owen", "greeted a neighbor walking a dog"],
+        ["p_in_s87", "Indiana Story • Seeds", "Bean Sprout Cup in Greenfield", "Greenfield, Indiana", "a clear plastic cup", "a sunny windowsill", "Carlos", "saw a tiny green shoot appear"],
+        ["p_in_s88", "Indiana Story • Stories", "Read-Aloud Circle in Greenfield", "Greenfield, Indiana", "an illustrated storybook", "the classroom carpet", "Elena", "listened closely to the ending"]
+      ];
+
+      EXTRA_STORIES.forEach(([id, tag, title, place, item, spot, helper, action]) => {
+        const body = [
+          `On a crisp 3rd-grade day in ${place}, a curious student carried ${item} out toward ${spot}. Bright Hoosier sunlight shone across the neighborhood as ${helper} walked nearby to help.`,
+          `At first, the task took patience because the breeze picked up and the path had a few tricky spots. Instead of rushing, the student paused, checked the plan, and worked step by step with ${helper}.`,
+          `Soon the student ${action} and noticed how much easier everything went when staying careful and focused. It felt good to learn something new in Indiana.`,
+          `Before heading inside, the student wrote a short note about the day’s adventure so they could share what they learned with their 3rd-grade classmates.`
+        ];
+        const qs = [
+          [
+            `Where does this Indiana story take place?`,
+            `In ${place}`,
+            ["On an ocean cruise ship", "In a snowy mountain desert", "Inside a space station"],
+            `Paragraph 1 states the story takes place in ${place}.`
+          ],
+          [
+            `What item did the student bring toward ${spot}?`,
+            `${item.charAt(0).toUpperCase() + item.slice(1)}`,
+            ["A pair of ice skates", "A heavy metal anchor", "A bowl of hot soup"],
+            `Paragraph 1 says the student carried ${item} toward ${spot}.`
+          ],
+          [
+            `Who helped or walked nearby during the activity?`,
+            `${helper}`,
+            ["A space astronaut", "A sea captain", "A desert camel"],
+            `Paragraph 1 mentions ${helper} nearby to help.`
+          ],
+          [
+            `What did the student do when things felt tricky?`,
+            `Paused, checked the plan, and worked step by step`,
+            ["Quit and threw everything away", "Shouted at everyone nearby", "Went to sleep on the ground"],
+            `Paragraph 2 explains the student paused, checked the plan, and worked step by step.`
+          ],
+          [
+            `What did the student do before heading inside?`,
+            `Wrote a short note to share with 3rd-grade classmates`,
+            ["Packed a suitcase to move away", "Built a giant brick wall", "Painted the ceiling blue"],
+            `Paragraph 4 says the student wrote a short note to share with classmates.`
+          ]
+        ];
+        PASSAGE_DATA.push({ id, cat: "story", tag, title, body, qs });
+      });
 
       PASSAGE_DATA.forEach((p) => {
         PASSAGES[p.id] = { title: p.title, tag: p.tag, body: p.body };
@@ -1763,25 +2106,42 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
       };
 
+      const STORAGE_KEY = "iread3_kid_v5";
+
+      function defaultState() {
+        return {
+          mastered: {},
+          missed: {},
+          catStats: {},
+          name: "",
+          stars: 0,
+          xp: 0,
+          streak: 0,
+          lastPlayDate: "",
+          lastAnswerReminder: null
+        };
+      }
+
       let state;
       try {
-        state = JSON.parse(localStorage.getItem("iread3_kid_v4"));
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(localStorage.getItem("iread3_kid_v4"));
+        state = { ...defaultState(), ...(parsed || {}) };
       } catch (e) {
-        state = null;
+        state = defaultState();
       }
-      state = state || {};
       state.mastered = state.mastered || {};
       state.missed = state.missed || {};
       state.catStats = state.catStats || {};
       state.name = state.name || "";
-      state.stars = state.stars || 0;
-      state.xp = state.xp || 0;
-      state.streak = state.streak || 0;
+      state.stars = Number(state.stars) || 0;
+      state.xp = Number(state.xp) || 0;
+      state.streak = Number(state.streak) || 0;
       state.lastPlayDate = state.lastPlayDate || "";
+      state.lastAnswerReminder = state.lastAnswerReminder || null;
 
       const saveState = () => {
         try {
-          localStorage.setItem("iread3_kid_v4", JSON.stringify(state));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
       };
 
@@ -1796,6 +2156,7 @@
 
       let session = null;
       let confirmResetOpen = false;
+      let currentView = "home"; // "home" | "quiz" | "summary"
 
       const allIds = () => Q.map((q) => q.id);
       const byCat = (cat) => Q.filter((q) => q.c === cat);
@@ -1831,13 +2192,14 @@
         return [...fPart, ...vPart, ...rPart];
       }
 
-      function startSession(title, ids, exam = false) {
+      function startSession(title, ids, exam = false, storyId = null) {
         if (window.speechSynthesis) window.speechSynthesis.cancel();
         bumpStreak();
         saveState();
         session = {
           title,
           ids,
+          storyId,
           index: 0,
           rightCount: 0,
           askedCount: 0,
@@ -1849,19 +2211,52 @@
         renderQuiz();
       }
 
+      // Fixes missing startStorySet function so every single story tile opens cleanly
+      function startStorySet(storyId) {
+        const passageObj = PASSAGE_DATA.find((p) => p.id === storyId);
+        if (!passageObj) return;
+        const storyQuestionIds = Q.filter((q) => q.p === storyId).map((q) => q.id);
+        if (!storyQuestionIds.length) return;
+        startSession(passageObj.title, storyQuestionIds, false, storyId);
+      }
+
+      function renderAnswerReminderBanner() {
+        const rem = state.lastAnswerReminder;
+        if (!rem || !rem.questionText) return "";
+        const statusLabel = rem.isRight ? "Correct Answer Saved" : "Answer Reminder Saved";
+        return `
+          <div class="reminder-bar" role="region" aria-label="Saved Answer Reminder">
+            <div class="reminder-bar-inner">
+              <div class="reminder-text">
+                <span class="reminder-badge">${esc(statusLabel)}</span>
+                <span>
+                  <strong>${esc(rem.questionText)}</strong> — Answer: <strong>“${esc(rem.correctAnswer)}”</strong>
+                  ${rem.tip ? `<span style="opacity:0.9;"> (${esc(rem.tip)})</span>` : ""}
+                </span>
+              </div>
+              <div class="reminder-actions">
+                <button class="reminder-btn" data-act="open-reminded" data-qid="${Number(rem.questionId)}">Practice Question</button>
+                <button class="reminder-btn reset" data-act="clear-reminder">Reset Reminder</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       function renderHeader() {
         const level = Math.floor(state.xp / 100) + 1;
         const installBtnHtml = !isAppInstalled
           ? `<button class="install-pill-btn" data-act="install-pwa">${ICONS.install} Install App</button>`
           : "";
         return `
+          ${renderAnswerReminderBanner()}
           <header class="kid-header">
             <div class="kid-header-inner">
               <div class="kid-brand">
                 <div class="mascot-badge">${ICONS.mascot}</div>
                 <div>
                   <h1 class="kid-title">Hoosier Reading Quest</h1>
-                  <p class="kid-sub">Indiana Grade 3 IREAD-3 • ${Q.length} Questions • PWA</p>
+                  <p class="kid-sub">Indiana Grade 3 IREAD-3 • ${Q.length} Questions • ${PASSAGE_DATA.length} Stories • PWA</p>
                 </div>
               </div>
               <div class="kid-kpis">
@@ -1876,6 +2271,7 @@
       }
 
       function renderHome() {
+        currentView = "home";
         session = null;
         const totalQ = Q.length;
         const masteredCount = Object.keys(state.mastered).length;
@@ -1932,80 +2328,124 @@
           </div>
 
           <div class="filter-tabs">
-            <button class="tab-chip ${activeDomainFilter === "ALL" ? "active" : ""}" data-act="filter" data-dom="ALL">All Skills (14)</button>
+            <button class="tab-chip ${activeDomainFilter === "ALL" ? "active" : ""}" data-act="filter" data-dom="ALL">All Stories &amp; Skills</button>
+            <button class="tab-chip ${activeDomainFilter === "R" ? "active" : ""}" data-act="filter" data-dom="R">Indiana Stories &amp; Facts (${PASSAGE_DATA.length})</button>
             <button class="tab-chip ${activeDomainFilter === "F" ? "active" : ""}" data-act="filter" data-dom="F">Word Sounds &amp; Parts (8)</button>
             <button class="tab-chip ${activeDomainFilter === "V" ? "active" : ""}" data-act="filter" data-dom="V">Word Power (4)</button>
-            <button class="tab-chip ${activeDomainFilter === "R" ? "active" : ""}" data-act="filter" data-dom="R">Indiana Stories &amp; Facts (2)</button>
           </div>
         `;
 
-        Object.keys(AREAS)
-          .filter((areaKey) => activeDomainFilter === "ALL" || activeDomainFilter === areaKey)
-          .forEach((areaKey) => {
-            const area = AREAS[areaKey];
-            html += `
-              <section class="zone-section ${area.zoneClass}">
-                <div class="zone-header">
-                  <div class="zone-title-wrap">
-                    <span class="zone-dot"></span>
-                    <h2>${esc(area.title)}</h2>
-                  </div>
-                  <span class="zone-std">${esc(area.std)}</span>
+        if (activeDomainFilter === "ALL" || activeDomainFilter === "R") {
+          html += `
+            <section class="zone-section z-r">
+              <div class="zone-header">
+                <div class="zone-title-wrap">
+                  <span class="zone-dot"></span>
+                  <h2>Indiana Stories &amp; Facts (${PASSAGE_DATA.length}) • One-by-One Questions</h2>
                 </div>
-                <div class="tile-grid">
+                <span class="zone-std">Story Stays Visible While You Answer</span>
+              </div>
+              <div class="tile-grid">
+          `;
+          PASSAGE_DATA.forEach((p, idx) => {
+            const pQs = Q.filter((q) => q.p === p.id);
+            const doneCount = pQs.filter((q) => state.mastered[q.id]).length;
+            const pPct = pQs.length ? Math.round((doneCount / pQs.length) * 100) : 0;
+            html += `
+              <button class="skill-square ${doneCount === pQs.length && pQs.length > 0 ? "done-all" : ""}" data-act="story-set" data-story="${esc(p.id)}">
+                <div class="sq-top-row">
+                  <span class="sq-code">S${idx + 1}</span>
+                  <span class="score-chip ${doneCount === pQs.length && pQs.length > 0 ? "good" : ""}">${pQs.length} Qs</span>
+                </div>
+                <div class="sq-mid">
+                  <strong>${esc(p.title)}</strong>
+                  <small>${doneCount}/${pQs.length} answered (${pPct}%)</small>
+                </div>
+                <div class="sq-bar"><i style="width:${pPct}%"></i></div>
+              </button>
             `;
-
-            Object.keys(CATS)
-              .filter((cKey) => CATS[cKey][2] === areaKey)
-              .forEach((cKey) => {
-                const [label, badgeText] = CATS[cKey];
-                const list = byCat(cKey);
-                const done = list.filter((item) => state.mastered[item.id]).length;
-                const catPct = Math.round((done / list.length) * 100);
-                const st = state.catStats[cKey] || { right: 0, total: 0 };
-                const acc = st.total > 0 ? Math.round((st.right / st.total) * 100) : null;
-                const isAllDone = done === list.length;
-
-                html += `
-                  <button class="skill-square ${isAllDone ? "done-all" : ""}" data-act="cat" data-cat="${cKey}">
-                    <div class="sq-top-row">
-                      <span class="sq-code">${isAllDone ? "★" : esc(badgeText)}</span>
-                      <span class="score-chip ${acc !== null && acc >= 70 ? "good" : ""}">${acc !== null ? `${acc}%` : "Start"}</span>
-                    </div>
-                    <div class="sq-mid">
-                      <strong>${esc(label)}</strong>
-                      <small>${done}/${list.length} (${catPct}%)</small>
-                    </div>
-                    <div class="sq-bar"><i style="width:${catPct}%"></i></div>
-                  </button>
-                `;
-              });
-
-            html += `</div></section>`;
           });
+          html += `</div></section>`;
+        }
+
+        if (activeDomainFilter === "ALL" || activeDomainFilter === "F") {
+          const fCats = ["sounds", "syl", "aff", "comp", "plur", "spell", "cont", "homo"];
+          html += `
+            <section class="zone-section z-f">
+              <div class="zone-header">
+                <div class="zone-title-wrap">
+                  <span class="zone-dot"></span>
+                  <h2>${AREAS.F.title}</h2>
+                </div>
+                <span class="zone-std">${AREAS.F.std}</span>
+              </div>
+              <div class="tile-grid">
+          `;
+          fCats.forEach((catKey) => {
+            const [label, code] = CATS[catKey];
+            const items = byCat(catKey);
+            const doneCount = items.filter((q) => state.mastered[q.id]).length;
+            const cPct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+            html += `
+              <button class="skill-square ${doneCount === items.length && items.length > 0 ? "done-all" : ""}" data-act="cat" data-cat="${esc(catKey)}">
+                <div class="sq-top-row">
+                  <span class="sq-code">${esc(code)}</span>
+                  <span class="score-chip ${doneCount === items.length && items.length > 0 ? "good" : ""}">${items.length} Qs</span>
+                </div>
+                <div class="sq-mid">
+                  <strong>${esc(label)}</strong>
+                  <small>${doneCount}/${items.length} mastered (${cPct}%)</small>
+                </div>
+                <div class="sq-bar"><i style="width:${cPct}%"></i></div>
+              </button>
+            `;
+          });
+          html += `</div></section>`;
+        }
+
+        if (activeDomainFilter === "ALL" || activeDomainFilter === "V") {
+          const vCats = ["syn", "ant", "mm", "ctx"];
+          html += `
+            <section class="zone-section z-v">
+              <div class="zone-header">
+                <div class="zone-title-wrap">
+                  <span class="zone-dot"></span>
+                  <h2>${AREAS.V.title}</h2>
+                </div>
+                <span class="zone-std">${AREAS.V.std}</span>
+              </div>
+              <div class="tile-grid">
+          `;
+          vCats.forEach((catKey) => {
+            const [label, code] = CATS[catKey];
+            const items = byCat(catKey);
+            const doneCount = items.filter((q) => state.mastered[q.id]).length;
+            const cPct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+            html += `
+              <button class="skill-square ${doneCount === items.length && items.length > 0 ? "done-all" : ""}" data-act="cat" data-cat="${esc(catKey)}">
+                <div class="sq-top-row">
+                  <span class="sq-code">${esc(code)}</span>
+                  <span class="score-chip ${doneCount === items.length && items.length > 0 ? "good" : ""}">${items.length} Qs</span>
+                </div>
+                <div class="sq-mid">
+                  <strong>${esc(label)}</strong>
+                  <small>${doneCount}/${items.length} mastered (${cPct}%)</small>
+                </div>
+                <div class="sq-bar"><i style="width:${cPct}%"></i></div>
+              </button>
+            `;
+          });
+          html += `</div></section>`;
+        }
 
         html += `
           <div class="footer-bar">
-            <span>Indiana Grade 3 IREAD-3 • ${totalQ} Questions • Works Offline (PWA)</span>
-            <button class="reset-btn" data-act="ask-reset">Reset Progress</button>
+            <span>Saved automatically • Answer reminders &amp; progress stay even after refresh or closing</span>
+            <button class="reset-btn" data-act="ask-reset">Reset All Progress &amp; Reminders</button>
           </div>
-        </main>
         `;
 
-        if (confirmResetOpen) {
-          html += `
-            <div class="dialog-backdrop">
-              <div class="dialog-box">
-                <h3 style="margin:0 0 6px; color:var(--navy);">Reset Progress?</h3>
-                <p style="margin:0; color:var(--muted); font-size:0.9rem;">This clears your stars, XP, streak, and mastered questions.</p>
-                <div class="dialog-btns">
-                  <button data-act="cancel-reset">Cancel</button>
-                  <button class="danger" data-act="confirm-reset">Reset</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }
+        html += `</main>`;
 
         if (showInstallHelp) {
           html += `
@@ -2023,31 +2463,54 @@
           `;
         }
 
+        if (confirmResetOpen) {
+          html += `
+            <div class="dialog-backdrop">
+              <div class="dialog-box">
+                <h3 style="margin:0 0 6px; color:var(--navy);">Reset All Progress?</h3>
+                <p style="margin:0; color:var(--muted); font-size:0.9rem; line-height:1.45;">
+                  This will clear your saved answer reminders, stars, XP, streaks, and mastered questions. Your name will stay saved.
+                </p>
+                <div class="dialog-btns">
+                  <button data-act="cancel-reset">Keep Progress</button>
+                  <button class="danger" data-act="confirm-reset">Yes, Reset</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
         $("#app").innerHTML = html;
       }
 
       function renderQuiz() {
+        currentView = "quiz";
         const q = Q[session.ids[session.index]];
         const total = session.ids.length;
         const pct = Math.round((session.index / total) * 100);
         const [catLabel] = CATS[q.c];
-        const passage = q.p ? PASSAGES[q.p] : null;
+        const passageId = q.p || session.storyId;
+        const passage = passageId ? PASSAGES[passageId] : null;
         const letters = ["A", "B", "C", "D"];
 
         const storyHtml = passage
           ? `
-            <article class="story-panel">
+            <article class="story-panel pinned-story">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span class="story-tag">${esc(passage.tag)}</span>
                 <button class="listen-btn" data-act="say-story">${ICONS.speaker} Read Story</button>
               </div>
               <h2 class="story-title">${esc(passage.title)}</h2>
               ${passage.body.map((p) => `<p>${esc(p)}</p>`).join("")}
+              <div class="story-q-tracker">
+                Reading Question ${session.index + 1} of ${total} • Keep reading the story while you answer
+              </div>
             </article>
           `
           : "";
 
         $("#app").innerHTML = `
+          ${renderAnswerReminderBanner()}
           <header class="quiz-kid-bar">
             <div class="quiz-kid-inner">
               <button class="home-pill-btn" data-act="home">${ICONS.home} Home</button>
@@ -2112,6 +2575,16 @@
           session.missedList.push(q.id);
         }
         state.catStats[q.c] = st;
+
+        // Persist answer reminder so it stays visible even after refreshing or closing the app
+        state.lastAnswerReminder = {
+          questionId: q.id,
+          questionText: q.q,
+          correctAnswer: q.o[q.a],
+          tip: q.tip || "",
+          isRight,
+          updatedAt: Date.now()
+        };
         saveState();
 
         const liveScoreEl = document.querySelector(".score-badge");
@@ -2134,7 +2607,7 @@
         const fb = $("#feedbackArea");
         fb.innerHTML = `
           <div class="hint-box ${isRight ? "right" : "wrong"}">
-            <div>${isRight ? "Great job! Correct! (+15 XP)" : `Not quite! The correct answer is “${esc(q.o[q.a])}”. (+5 XP)`}</div>
+            <div>${isRight ? "Great job! Correct! (+15 XP) — Reminder saved." : `Not quite! The correct answer is “${esc(q.o[q.a])}”. (+5 XP) — Reminder saved.`}</div>
             ${q.tip ? `<div style="font-weight:600; margin-top:4px;">${esc(q.tip)}</div>` : ""}
           </div>
           <button class="next-step-btn" data-act="next">
@@ -2157,6 +2630,7 @@
       }
 
       function renderSummary() {
+        currentView = "summary";
         const total = session.ids.length;
         const right = session.rightCount;
         const pct = Math.round((right / total) * 100);
@@ -2212,6 +2686,16 @@
         `;
       }
 
+      function rerenderCurrentView() {
+        if (currentView === "quiz" && session) {
+          renderQuiz();
+        } else if (currentView === "summary" && session) {
+          renderSummary();
+        } else {
+          renderHome();
+        }
+      }
+
       function speak(text) {
         if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
@@ -2256,6 +2740,18 @@
           const catKey = target.dataset.cat;
           const ids = byCat(catKey).map((q) => q.id);
           startSession(CATS[catKey][0], pickIds(ids, 10), false);
+        } else if (act === "story-set") {
+          startStorySet(target.dataset.story);
+        } else if (act === "open-reminded") {
+          const qId = Number(target.dataset.qid);
+          if (Number.isFinite(qId) && Q[qId]) {
+            const qObj = Q[qId];
+            startSession("Saved Answer Reminder", [qId], false, qObj.p || null);
+          }
+        } else if (act === "clear-reminder") {
+          state.lastAnswerReminder = null;
+          saveState();
+          rerenderCurrentView();
         } else if (act === "pick") {
           handlePick(Number(target.dataset.idx));
         } else if (act === "next") {
@@ -2268,8 +2764,9 @@
           speak(`${q.q}. ${q.o.map((opt, i) => `${letters[i]}. ${opt}`).join(". ")}`);
         } else if (act === "say-story") {
           const q = Q[session.ids[session.index]];
-          if (q.p && PASSAGES[q.p]) {
-            const p = PASSAGES[q.p];
+          const pId = q.p || session.storyId;
+          if (pId && PASSAGES[pId]) {
+            const p = PASSAGES[pId];
             speak(`${p.title}. ${p.body.join(" ")}`);
           }
         } else if (act === "ask-reset") {
@@ -2287,7 +2784,8 @@
             stars: 0,
             xp: 0,
             streak: 0,
-            lastPlayDate: ""
+            lastPlayDate: "",
+            lastAnswerReminder: null
           };
           saveState();
           confirmResetOpen = false;
