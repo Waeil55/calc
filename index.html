@@ -1772,7 +1772,7 @@
               <span class="toy-btn-badge">${ICONS.test}</span>
               <div>
                 <strong>IREAD-3 Practice Test</strong>
-                <small>40 questions • Score report at end</small>
+                <small>40 questions • Instant feedback + score report</small>
               </div>
             </button>
             ${
@@ -1942,9 +1942,9 @@
         state.catStats[q.c] = st;
         saveState();
 
-        if (session.exam) {
-          goNext();
-          return;
+        const liveScoreEl = document.querySelector(".score-badge");
+        if (liveScoreEl) {
+          liveScoreEl.textContent = `Score: ${session.rightCount}/${session.askedCount}`;
         }
 
         document.querySelectorAll(".choice-btn").forEach((btn, i) => {
@@ -1962,7 +1962,7 @@
         const fb = $("#feedbackArea");
         fb.innerHTML = `
           <div class="hint-box ${isRight ? "right" : "wrong"}">
-            <div>${isRight ? "Great job! Correct! (+15 XP)" : `Nice try! Answer: “${esc(q.o[q.a])}” (+5 XP)`}</div>
+            <div>${isRight ? "Great job! Correct! (+15 XP)" : `Not quite! The correct answer is “${esc(q.o[q.a])}”. (+5 XP)`}</div>
             ${q.tip ? `<div style="font-weight:600; margin-top:4px;">${esc(q.tip)}</div>` : ""}
           </div>
           <button class="next-step-btn" data-act="next">
@@ -2060,7 +2060,7 @@
         } else if (act === "mix") {
           startSession("20-Question Quest", pickIds(allIds(), 20), false);
         } else if (act === "test") {
-          startSession("IREAD-3 Practice Test", buildTest40(), true);
+          startSession("IREAD-3 Practice Test", buildTest40(), false);
         } else if (act === "fix") {
           const ids = liveShuffle(Object.keys(state.missed).map(Number)).slice(0, 20);
           startSession("Fix My Mistakes", ids, false);
