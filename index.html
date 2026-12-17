@@ -1612,95 +1612,64 @@
         const appleIcon = document.getElementById("apple-touch-icon");
         if (appleIcon) appleIcon.href = iconUrl;
 
-        // Helper to generate real PNG icons from SVG for desktop Chrome/Edge PWA installability
-        function makePngIconUrl(size, svgMarkup) {
-          return new Promise((resolve) => {
-            try {
-              const canvas = document.createElement("canvas");
-              canvas.width = size;
-              canvas.height = size;
-              const ctx = canvas.getContext("2d");
-              const img = new Image();
-              img.onload = () => {
-                ctx.drawImage(img, 0, 0, size, size);
-                resolve(canvas.toDataURL("image/png"));
-              };
-              img.onerror = () => resolve(iconUrl);
-              img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
-            } catch (e) {
-              resolve(iconUrl);
-            }
-          });
+        // Inline manifest merged into this single HTML file
+        const manifestObj = {
+          id: "/",
+          name: "Hoosier Reading Quest • Indiana IREAD-3",
+          short_name: "Hoosier Reading",
+          description: "Kid-friendly Indiana Grade 3 IREAD-3 reading practice, leveled stories, downloadable PDF packets, and progress.",
+          start_url: location.href,
+          display: "standalone",
+          orientation: "any",
+          background_color: "#EEF6FF",
+          theme_color: "#2563EB",
+          categories: ["education", "kids"],
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+            { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+        const manifestEl = document.getElementById("pwa-manifest");
+        if (manifestEl) {
+          manifestEl.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
         }
 
-        const buildManifest = (png192, png512) => {
-          const manifestObj = {
-            id: "./hoosier-reading-quest",
-            name: "Hoosier Reading Quest • Indiana IREAD-3",
-            short_name: "Hoosier Reading",
-            description: "Kid-friendly Indiana Grade 3 IREAD-3 reading practice, leveled stories, downloadable PDF packets, and progress.",
-            start_url: "./",
-            scope: "./",
-            display: "standalone",
-            display_override: ["window-controls-overlay", "standalone"],
-            orientation: "any",
-            categories: ["education", "kids"],
-            background_color: "#EEF6FF",
-            theme_color: "#2563EB",
-            icons: [
-              { src: png192, sizes: "192x192", type: "image/png", purpose: "any" },
-              { src: png512, sizes: "512x512", type: "image/png", purpose: "any" },
-              { src: png512, sizes: "512x512", type: "image/png", purpose: "maskable" },
-              { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
-            ]
-          };
-
-          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-          const manifestLink = document.getElementById("pwa-manifest");
-          if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
-        };
-
-        // Immediately attach SVG-backed manifest, then upgrade to PNG icons once ready
-        buildManifest(iconUrl, iconUrl);
-        Promise.all([makePngIconUrl(192, iconSvg), makePngIconUrl(512, iconSvg)]).then(([p192, p512]) => {
-          if (p192 && p512) {
-            if (appleIcon) appleIcon.href = p192;
-            buildManifest(p192, p512);
-          }
-        });
-
+        // Inline Service Worker merged into this single HTML file
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE_NAME = 'iread3-indiana-kid-v6';
-            self.addEventListener('install', (event) => {
-              event.waitUntil(
-                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
-              );
+            const CACHE_NAME = 'hoosier-reading-quest-v1';
+            self.addEventListener('install', (e) => {
+              e.waitUntil(caches.open(CACHE_NAME));
               self.skipWaiting();
             });
-            self.addEventListener('activate', (event) => {
-              event.waitUntil(
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(
                 caches.keys().then((keys) =>
                   Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
                 )
               );
               self.clients.claim();
             });
-            self.addEventListener('fetch', (event) => {
-              if (event.request.method !== 'GET') return;
-              event.respondWith(
-                fetch(event.request)
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request)
                   .then((res) => {
-                    const copy = res.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                    const clone = res.clone();
+                    caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
                     return res;
                   })
-                  .catch(() => caches.match(event.request))
+                  .catch(() => caches.match(e.request))
               );
             });
           `;
-          const swUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
-          navigator.serviceWorker.register(swUrl).catch(() => {});
+          try {
+            const swBlob = new Blob([swCode], { type: "text/javascript" });
+            const swUrl = URL.createObjectURL(swBlob);
+            window.addEventListener("load", () => {
+              navigator.serviceWorker.register(swUrl).catch(() => {});
+            });
+          } catch (err) {}
         }
       }
 
