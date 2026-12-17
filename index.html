@@ -1612,29 +1612,66 @@
         const appleIcon = document.getElementById("apple-touch-icon");
         if (appleIcon) appleIcon.href = iconUrl;
 
-        const manifestObj = {
-          name: "Hoosier Reading Quest • Indiana IREAD-3",
-          short_name: "Hoosier Reading",
-          description: "Kid-friendly Indiana Grade 3 IREAD-3 reading practice, leveled stories, downloadable PDF packets, and progress.",
-          start_url: "./",
-          scope: "./",
-          display: "standalone",
-          orientation: "portrait-primary",
-          background_color: "#EEF6FF",
-          theme_color: "#2563EB",
-          icons: [
-            { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-            { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-          ]
+        // Helper to generate real PNG icons from SVG for desktop Chrome/Edge PWA installability
+        function makePngIconUrl(size, svgMarkup) {
+          return new Promise((resolve) => {
+            try {
+              const canvas = document.createElement("canvas");
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext("2d");
+              const img = new Image();
+              img.onload = () => {
+                ctx.drawImage(img, 0, 0, size, size);
+                resolve(canvas.toDataURL("image/png"));
+              };
+              img.onerror = () => resolve(iconUrl);
+              img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+            } catch (e) {
+              resolve(iconUrl);
+            }
+          });
+        }
+
+        const buildManifest = (png192, png512) => {
+          const manifestObj = {
+            id: "./hoosier-reading-quest",
+            name: "Hoosier Reading Quest • Indiana IREAD-3",
+            short_name: "Hoosier Reading",
+            description: "Kid-friendly Indiana Grade 3 IREAD-3 reading practice, leveled stories, downloadable PDF packets, and progress.",
+            start_url: "./",
+            scope: "./",
+            display: "standalone",
+            display_override: ["window-controls-overlay", "standalone"],
+            orientation: "any",
+            categories: ["education", "kids"],
+            background_color: "#EEF6FF",
+            theme_color: "#2563EB",
+            icons: [
+              { src: png192, sizes: "192x192", type: "image/png", purpose: "any" },
+              { src: png512, sizes: "512x512", type: "image/png", purpose: "any" },
+              { src: png512, sizes: "512x512", type: "image/png", purpose: "maskable" },
+              { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
+            ]
+          };
+
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const manifestLink = document.getElementById("pwa-manifest");
+          if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
         };
 
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-        const manifestLink = document.getElementById("pwa-manifest");
-        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+        // Immediately attach SVG-backed manifest, then upgrade to PNG icons once ready
+        buildManifest(iconUrl, iconUrl);
+        Promise.all([makePngIconUrl(192, iconSvg), makePngIconUrl(512, iconSvg)]).then(([p192, p512]) => {
+          if (p192 && p512) {
+            if (appleIcon) appleIcon.href = p192;
+            buildManifest(p192, p512);
+          }
+        });
 
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE_NAME = 'iread3-indiana-kid-v5';
+            const CACHE_NAME = 'iread3-indiana-kid-v6';
             self.addEventListener('install', (event) => {
               event.waitUntil(
                 caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
@@ -3779,8 +3816,10 @@
             <div class="modal-scrim">
               <div class="modal-panel">
                 <h3>Install Hoosier Reading Quest</h3>
-                <p style="margin:8px 0 0; color:var(--ink-secondary); font-size:0.92rem;">
-                  Open your browser’s <strong>Share</strong> or <strong>Menu (⋮)</strong> button and choose <strong>Add to Home Screen</strong> or <strong>Install App</strong>.
+                <p style="margin:8px 0 0; color:var(--ink-secondary); font-size:0.92rem; line-height:1.55;">
+                  <strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install icon</strong> in the right side of the address bar, or open <strong>Menu (⋮ / ⋯) → Save and share / Apps → Install Hoosier Reading Quest</strong>.<br/><br/>
+                  <strong>Desktop (Safari on Mac):</strong> Click <strong>File → Add to Dock</strong>.<br/><br/>
+                  <strong>Mobile / Tablet:</strong> Open <strong>Share</strong> or <strong>Menu (⋮)</strong> and choose <strong>Add to Home Screen</strong>.
                 </p>
                 <div class="modal-actions">
                   <button data-act="close-install">Got It</button>
